@@ -1,0 +1,585 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Cómo llegué a la investigación</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; }
+
+  :root {
+    --bg: #f1e8da;
+    --card: #faf3e6;
+    --maroon: #632738;
+    --olive: #cfc46e;
+    --blue: #bed8fc;
+    --pink: #f5bbb9;
+    --rose: #b85c6b;
+    --ink: #3d3733;
+    --line: #e0d3ba;
+  }
+
+  html, body {
+    margin: 0; padding: 0;
+    background: var(--bg);
+    font-family: Arial, 'Avenir Next', Avenir, Helvetica, sans-serif;
+    color: var(--ink);
+  }
+  body {
+    padding: 22px 0 40px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 26px;
+  }
+
+  .page {
+    width: 210mm;
+    max-width: 96vw;
+    background: var(--card);
+    border-radius: 20px;
+    position: relative;
+    padding: 20mm 18mm 24mm 18mm;
+    box-shadow: 0 10px 26px rgba(60,45,20,0.10);
+    border: 1.6px solid var(--line);
+  }
+
+  .content { position: relative; z-index: 1; }
+
+  .tag {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    max-width: 300px;
+    font-family: 'Lato', Arial, sans-serif;
+    font-weight: 900;
+    font-size: 11.5px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--maroon);
+    margin-bottom: 16px;
+  }
+  .tag::after { content: ''; flex: 1; height: 1px; background: var(--maroon); opacity: 0.35; }
+
+  h1.headline {
+    font-family: 'Lato', Arial, sans-serif;
+    font-weight: 900;
+    font-size: 38px;
+    line-height: 1.12;
+    margin: 0 0 14px 0;
+    max-width: 150mm;
+    color: var(--ink);
+  }
+  h1.headline .hi {
+    color: var(--maroon);
+  }
+
+  p.lede {
+    font-size: 14.5px;
+    line-height: 1.6;
+    max-width: 140mm;
+    margin: 0 0 20px 0;
+    font-weight: 400;
+  }
+
+  h2.section {
+    font-family: 'Lato', Arial, sans-serif;
+    font-weight: 700;
+    font-size: 24px;
+    margin: 0 0 4px 0;
+    color: var(--ink);
+  }
+  p.section-sub {
+    font-size: 13px;
+    margin: 0 0 16px 0;
+    color: var(--ink);
+    opacity: 0.75;
+  }
+
+  /* ---------- timeline ---------- */
+  .timeline { margin-top: 10px; }
+  .t-row { display: flex; gap: 16px; align-items: flex-start; }
+  .t-rail { display: flex; flex-direction: column; align-items: center; width: 40px; flex-shrink: 0; }
+  .t-num {
+    width: 38px; height: 38px;
+    border-radius: 50%;
+    color: #fdf6ea;
+    font-family: 'Lato', Arial, sans-serif;
+    font-weight: 900;
+    font-size: 15px;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+  .t-row:nth-child(odd) .t-num { background: var(--maroon); }
+  .t-row:nth-child(even) .t-num { background: var(--pink); color: var(--maroon); }
+  .t-line { flex: 1; width: 2.4px; background: repeating-linear-gradient(var(--ink) 0 6px, transparent 6px 12px); min-height: 20px; margin-top: 2px; opacity:0.45; }
+  .t-row.no-line .t-line { display: none; }
+  .t-body { padding-bottom: 14px; padding-top: 4px; }
+  .t-year { font-size: 10.5px; font-weight: 700; letter-spacing: 0.5px; color: var(--rose); text-transform: uppercase; margin: 0 0 1px 0; }
+  .t-title { font-weight: 700; font-size: 15px; margin: 0 0 2px 0; }
+  .t-detail { font-size: 12px; color: var(--ink); opacity: 0.85; margin: 0; line-height: 1.4; }
+
+  .turn-card {
+    background: rgba(245,187,185,0.4);
+    border: 2px dashed var(--maroon);
+    border-radius: 14px;
+    padding: 12px 16px;
+    margin: -2px 0 14px 56px;
+  }
+  .turn-tag {
+    display: inline-block;
+    font-family: 'Lato', Arial, sans-serif;
+    font-weight: 900;
+    font-size: 10.5px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--maroon);
+    margin-bottom: 6px;
+  }
+  .turn-card p { margin: 0; font-size: 12.5px; line-height: 1.5; }
+
+  .quote {
+    margin-top: 6px;
+    background: var(--maroon);
+    color: #fdf6ea;
+    border-radius: 16px;
+    padding: 16px 22px;
+    font-family: 'Lato', Arial, sans-serif;
+    font-weight: 700;
+    font-size: 16px;
+    line-height: 1.45;
+  }
+  .quote .signature { display:block; margin-top:8px; font-family:'Lato', Arial, sans-serif; font-weight: 900; font-size: 13px; letter-spacing: 1px; text-transform: uppercase; color: var(--pink); }
+
+  .page-num {
+    position: absolute;
+    bottom: 16px; right: 22px;
+    font-family: 'Lato', Arial, sans-serif;
+    font-weight: 900;
+    font-size: 13px;
+    color: var(--ink);
+    opacity: 0.55;
+  }
+
+  /* ---------- path cards ---------- */
+  .path-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-top: 8px;
+  }
+  .path-card {
+    background: #fff;
+    border-radius: 14px;
+    padding: 14px 16px;
+    border: 1.6px solid var(--line);
+  }
+  .path-card.wide { grid-column: 1 / -1; display:flex; align-items:center; gap:14px; }
+  .path-icon {
+    width: 30px; height: 30px;
+    flex-shrink: 0;
+    margin-bottom: 6px;
+  }
+  .path-card h4 { margin: 0 0 3px 0; font-size: 14px; font-weight: 700; }
+  .path-card p { margin: 0; font-size: 11.5px; line-height: 1.4; color: var(--ink); opacity: 0.8; }
+
+  .chips { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 10px; }
+  .chip {
+    background: #fff;
+    border: 1.6px solid var(--maroon);
+    border-radius: 30px;
+    padding: 7px 16px;
+    font-size: 12px;
+    font-weight: 700;
+  }
+  .chip b { color: var(--rose); }
+
+  .fine {
+    font-size: 10px;
+    color: var(--ink);
+    opacity: 0.6;
+    margin-top: 8px;
+    font-style: italic;
+  }
+
+  .difficult-banner {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--blue);
+    border-radius: 14px;
+    padding: 11px 16px;
+    margin-top: 12px;
+  }
+  .difficult-banner .dtag {
+    font-family: 'Lato', Arial, sans-serif;
+    font-weight: 900;
+    font-size: 10.5px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    background: var(--maroon);
+    color: var(--pink);
+    padding: 5px 12px;
+    border-radius: 20px;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .difficult-banner p { margin: 0; font-size: 13px; font-weight: 700; color: var(--maroon); }
+
+  .barrier-grid, .topic-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .topic-grid { grid-template-columns: 1fr 1fr; }
+  .barrier-card, .topic-card {
+    background: #fff;
+    border: 1.6px solid var(--line);
+    border-radius: 14px;
+    padding: 12px 14px;
+  }
+  .topic-card { display: flex; gap: 12px; align-items: flex-start; }
+  .barrier-card h5 { margin: 0 0 3px 0; font-size: 12px; font-weight: 700; color: var(--maroon); }
+  .barrier-card p { margin: 0; font-size: 10.5px; line-height: 1.4; opacity: 0.85; }
+  .topic-card h5 { margin: 0 0 3px 0; font-size: 13.5px; font-weight: 700; color: var(--ink); }
+  .topic-card p { margin: 0; font-size: 11.5px; line-height: 1.4; opacity: 0.8; }
+  .topic-icon { width: 26px; height: 26px; flex-shrink: 0; margin-top: 2px; }
+
+  .spectrum { margin: 22px 4px 4px 4px; }
+  .spectrum-bar {
+    height: 5px;
+    border-radius: 4px;
+    background: linear-gradient(90deg, var(--maroon), var(--pink));
+    position: relative;
+    margin: 0 8px;
+  }
+  .spectrum-dot {
+    position: absolute;
+    top: 50%;
+    width: 13px; height: 13px;
+    border-radius: 50%;
+    background: var(--card);
+    border: 3px solid var(--ink);
+    transform: translate(-50%,-50%);
+  }
+  .spectrum-dot.left { left: 0; }
+  .spectrum-dot.right { left: 100%; }
+  .spectrum-labels { display: flex; justify-content: space-between; margin-top: 14px; }
+  .spectrum-item { max-width: 46%; }
+  .spectrum-item.right { text-align: right; }
+  .spectrum-mini { font-family:'Lato',Arial,sans-serif; font-weight: 900; font-size: 10px; letter-spacing: 1.4px; text-transform: uppercase; color: var(--maroon); }
+  .spectrum-item p { margin: 4px 0 0 0; font-size: 13px; font-weight: 700; }
+
+  .steps4 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px 16px;
+    margin-top: 8px;
+  }
+  .step4 { display: flex; gap: 10px; align-items: flex-start; }
+  .step4 .n {
+    font-family:'Lato', Arial, sans-serif;
+    font-weight: 900;
+    font-size: 20px;
+    color: var(--rose);
+    line-height: 1;
+    flex-shrink: 0;
+    width: 24px;
+  }
+  .step4 p { margin: 0; font-size: 12.5px; line-height: 1.4; }
+
+  .next-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-top: 10px;
+  }
+  .next-card {
+    background: #fff;
+    border: 1.6px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 14px;
+  }
+  .next-card h5 { margin: 0 0 4px 0; font-size: 13px; font-weight: 700; color: var(--maroon); }
+  .next-card p { margin: 0; font-size: 11px; line-height: 1.4; opacity: 0.85; }
+
+  .cta {
+    margin-top: 14px;
+    background: var(--ink);
+    color: #f6ecd9;
+    border-radius: 16px;
+    padding: 16px 20px;
+  }
+  .cta .tag2 {
+    font-family: 'Lato', Arial, sans-serif;
+    font-weight: 900;
+    font-size: 10.5px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    background: var(--pink);
+    color: var(--maroon);
+    padding: 4px 12px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-bottom: 10px;
+  }
+  .cta p { margin: 0; font-size: 13.5px; line-height: 1.55; font-weight: 400; }
+
+  hr.dotted { border: none; border-top: 1.6px dashed var(--line); margin: 18px 0; }
+
+  .promo {
+    margin-top: 14px;
+    background: var(--pink);
+    border-radius: 16px;
+    padding: 16px 20px;
+  }
+  .promo .tag3 {
+    font-family: 'Lato', Arial, sans-serif;
+    font-weight: 900;
+    font-size: 10.5px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    background: var(--maroon);
+    color: var(--pink);
+    padding: 4px 12px;
+    border-radius: 20px;
+    display: inline-block;
+    margin-bottom: 10px;
+  }
+  .promo p { margin: 0 0 8px 0; font-size: 13px; line-height: 1.55; color: var(--maroon); font-weight: 500; }
+  .promo p:last-child { margin-bottom: 0; }
+</style>
+</head>
+<body>
+
+<!-- ============ PAGE 1: MI CAMINO ============ -->
+<section class="page">
+  <div class="content">
+    <span class="tag">mi camino, no una fórmula</span>
+    <h1 class="headline">Cómo llegué de la <span class="hi">clínica veterinaria</span> a la investigación</h1>
+    <p class="lede">No existe una receta para dedicarte a investigar. Esta es mi manera, contada paso a paso, para que veas que sí se puede planear aunque no haya un solo camino correcto.</p>
+
+    <div class="timeline">
+      <div class="t-row">
+        <div class="t-rail"><div class="t-num">1</div><div class="t-line"></div></div>
+        <div class="t-body">
+          <p class="t-year">2016 – 2021</p>
+          <p class="t-title">Estudié Medicina Veterinaria en México</p>
+          <p class="t-detail">Y en el último tramo, entre 2020 y 2021, ya estaba trabajando en clínica general.</p>
+        </div>
+      </div>
+      <div class="t-row">
+        <div class="t-rail"><div class="t-num">2</div><div class="t-line"></div></div>
+        <div class="t-body">
+          <p class="t-year">2022 – 2024</p>
+          <p class="t-title">Vet tech en Estados Unidos</p>
+          <p class="t-detail">Primero en una clínica de perros y gatos, después enfocada en medicina felina.</p>
+        </div>
+      </div>
+      <div class="t-row">
+        <div class="t-rail"><div class="t-num">3</div><div class="t-line"></div></div>
+        <div class="t-body">
+          <p class="t-year">2023</p>
+          <p class="t-title">Diplomado en Etología Clínica</p>
+          <p class="t-detail">En paralelo al trabajo. Ahí me enamoré de estudiar el comportamiento animal con método.</p>
+        </div>
+      </div>
+
+      <div class="turn-card">
+        <span class="turn-tag">el giro</span>
+        <p>Tenía ganas de hacer algo más que clínica. Y los años ahí desgastan: propietarios que no valoran tu trabajo, equipos tóxicos, la presión constante que carga cualquier médico veterinario. Ese desgaste fue justo lo que me hizo decidir trazar mi propio camino, uno donde yo eligiera de verdad qué me gusta y hacia dónde quiero ir.</p>
+      </div>
+
+      <div class="t-row no-line">
+        <div class="t-rail"><div class="t-num">4</div></div>
+        <div class="t-body">
+          <p class="t-year">2024 – 2026</p>
+          <p class="t-title">Maestría en Epidemiología, en Suiza</p>
+          <p class="t-detail">Tesis sobre enfermedades transmitidas por vectores. Estoy por graduarme.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="quote">Trabajé en clínica antes de investigar, y eso terminó siendo mi ventaja, no un desvío.
+      <span class="signature">Steph</span>
+    </div>
+  </div>
+  <div class="page-num">01</div>
+</section>
+
+<!-- ============ PAGE 2: RUTAS Y TEMAS ============ -->
+<section class="page">
+  <div class="content">
+    <span class="tag">guía rápida</span>
+    <h2 class="section">Si tú también lo quieres intentar</h2>
+    <p class="section-sub">Investigar no significa encerrarte en una universidad. Se puede hacer desde varios lugares, y estos son los que más veo.</p>
+
+    <div class="path-grid">
+      <div class="path-card">
+        <svg class="path-icon" viewBox="0 0 24 24" fill="none" stroke="#632738" stroke-width="2" stroke-linecap="round"><path d="M3 12h4l2 7 4-14 2 7h6"/></svg>
+        <h4>Salud pública</h4>
+        <p>Vigilancia de enfermedades y análisis de datos, casi siempre pidiendo maestría.</p>
+      </div>
+      <div class="path-card">
+        <svg class="path-icon" viewBox="0 0 24 24" fill="none" stroke="#b85c6b" stroke-width="2" stroke-linecap="round"><path d="M12 3c-4 3-7 7-7 11a7 7 0 0014 0c0-4-3-8-7-11z"/></svg>
+        <h4>Conservación</h4>
+        <p>Fauna silvestre, zoológicos, programas de reproducción y reintroducción.</p>
+      </div>
+      <div class="path-card">
+        <svg class="path-icon" viewBox="0 0 24 24" fill="none" stroke="#632738" stroke-width="2" stroke-linecap="round"><path d="M6 3h9l3 3v15H6z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>
+        <h4>Tu propia clínica</h4>
+        <p>Hay redes de investigación que te dejan participar sin dejar la consulta.</p>
+      </div>
+      <div class="path-card">
+        <svg class="path-icon" viewBox="0 0 24 24" fill="none" stroke="#b85c6b" stroke-width="2" stroke-linecap="round"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg>
+        <h4>Tu universidad</h4>
+        <p>Escribirle a tus antiguos profesores abre más puertas de las que crees.</p>
+      </div>
+      <div class="path-card wide">
+        <svg class="path-icon" viewBox="0 0 24 24" fill="none" stroke="#632738" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg>
+        <div><h4>Organismos internacionales</h4>
+        <p>La OMSA, la FAO y la OMS también contratan gente para investigación en salud animal.</p></div>
+      </div>
+    </div>
+
+    <hr class="dotted">
+
+    <span class="tag" style="margin-bottom:10px;">consejo de vet a vet</span>
+    <h2 class="section">Temas que necesitan gente investigando</h2>
+    <p class="section-sub">Esto te lo digo viendo los datos, no solo por experiencia.</p>
+    <div class="topic-grid">
+      <div class="topic-card">
+        <svg class="topic-icon" viewBox="0 0 24 24" fill="none" stroke="#632738" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="7" cy="8" r="1.4"/><circle cx="12" cy="6" r="1.4"/><circle cx="17" cy="8" r="1.4"/><ellipse cx="12" cy="15" rx="5" ry="4"/></svg>
+        <div>
+          <h5>Control y monitoreo poblacional</h5>
+          <p>De perros y gatos en México y Latinoamérica. Un tema con muchísima necesidad y todavía pocos datos.</p>
+        </div>
+      </div>
+      <div class="topic-card">
+        <svg class="topic-icon" viewBox="0 0 24 24" fill="none" stroke="#b85c6b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="10" r="3.5"/><path d="M12 13.5v6M9.5 16l-3 2.5M14.5 16l3 2.5M8.7 9L5 7M15.3 9l3.7-2M8.7 11L5 13M15.3 11l3.7 2"/></svg>
+        <div>
+          <h5>Enfermedades transmitidas por vector</h5>
+          <p>En animales. Con el cambio climático ampliando el rango de los vectores, hace falta más gente estudiando esto.</p>
+        </div>
+      </div>
+    </div>
+
+    <hr class="dotted">
+
+    <span class="tag" style="margin-bottom:6px;">el tema lo eliges tú</span>
+    <h2 class="section">De lo muy particular a lo muy general</h2>
+    <p class="section-sub">Lo bueno de investigar es que puedes ir de un extremo al otro. Aunque muchos grupos de investigación ya tienen sus propios enfoques, el interés lo pones tú.</p>
+    <div class="spectrum">
+      <div class="spectrum-bar">
+        <div class="spectrum-dot left"></div>
+        <div class="spectrum-dot right"></div>
+      </div>
+      <div class="spectrum-labels">
+        <div class="spectrum-item">
+          <span class="spectrum-mini">Muy particular</span>
+          <p>Métodos de manejo reproductivo en equinos</p>
+        </div>
+        <div class="spectrum-item right">
+          <span class="spectrum-mini">Muy general</span>
+          <p>Uso de inteligencia artificial en medicina veterinaria</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="page-num">02</div>
+</section>
+
+<!-- ============ PAGE 3: FINANCIAMIENTO Y TRABAS ============ -->
+<section class="page">
+  <div class="content">
+    <span class="tag">la parte práctica</span>
+    <h2 class="section">Cómo pagué el camino</h2>
+    <p class="section-sub">En Europa, un doctorado suele ser un trabajo pagado, no una beca que pides aparte. Las maestrías sí dependen de becas por país, así que toca buscarlas una por una.</p>
+    <div class="chips">
+      <div class="chip"><b>Suiza</b> · becas del gobierno</div>
+      <div class="chip"><b>Alemania</b> · DAAD</div>
+      <div class="chip"><b>Unión Europea</b> · Erasmus Mundus</div>
+    </div>
+    <p class="fine">Cada programa cambia sus montos y requisitos cada año, así que confirma siempre en la fuente oficial antes de aplicar.</p>
+
+    <div class="difficult-banner">
+      <span class="dtag">lo más difícil</span>
+      <p>Si me preguntas qué fue lo más difícil de todo esto, sin dudarlo: conseguir el financiamiento.</p>
+    </div>
+
+    <hr class="dotted">
+
+    <h2 class="section">Trabas reales que nadie te cuenta</h2>
+    <p class="section-sub">Además del dinero, esto también suma dificultad.</p>
+    <div class="barrier-grid">
+      <div class="barrier-card">
+        <h5>Idioma</h5>
+        <p>Casi todos piden inglés certificado, y en Suiza a veces también alemán o francés según la región.</p>
+      </div>
+      <div class="barrier-card">
+        <h5>Visa</h5>
+        <p>Si no eres de la Unión Europea, súmale trámites y tiempos de visa que pueden tardar meses.</p>
+      </div>
+      <div class="barrier-card">
+        <h5>Experiencia previa</h5>
+        <p>Piden haber tocado investigación antes, aunque sea poco: un proyecto, una colaboración.</p>
+      </div>
+    </div>
+  </div>
+  <div class="page-num">03</div>
+</section>
+
+<!-- ============ PAGE 4: LO QUE SIGUE ============ -->
+<section class="page">
+  <div class="content">
+    <span class="tag">lo que sigue</span>
+    <h2 class="section">Los pasos que sí seguí</h2>
+    <div class="steps4">
+      <div class="step4"><span class="n">1</span><p>Hice un plan a tres años para juntar el dinero.</p></div>
+      <div class="step4"><span class="n">2</span><p>Reuní todos los requisitos de la maestría.</p></div>
+      <div class="step4"><span class="n">3</span><p>Le escribí a mis profesores de siempre para las cartas.</p></div>
+      <div class="step4"><span class="n">4</span><p>Comparé programas en distintos países antes de decidir.</p></div>
+    </div>
+
+    <hr class="dotted">
+
+    <h2 class="section">¿Y ahora qué sigue?</h2>
+    <p class="section-sub">El camino ya se ve más claro. Esto es lo que viene para mí.</p>
+    <div class="next-grid">
+      <div class="next-card">
+        <h5>Una estancia en conservación</h5>
+        <p>Quiero aplicar lo que aprendí en la maestría en un centro de conservación en otro país, con enfoque One Health.</p>
+      </div>
+      <div class="next-card">
+        <h5>Buscando trabajo</h5>
+        <p>Estoy activamente buscando oportunidades para seguir en esto de forma profesional.</p>
+      </div>
+      <div class="next-card">
+        <h5>Un PhD el próximo año</h5>
+        <p>Lo estoy considerando en serio, para dedicarme por completo a la investigación.</p>
+      </div>
+    </div>
+
+    <div class="cta">
+      <span class="tag2">para ti</span>
+      <p>Si eres veterinaria o estudiante de veterinaria y tienes curiosidad por intentar algo nuevo, mi recomendación es simple: contacta a tu universidad o a algún profesor, ofrécete como voluntaria, o pide colaborar en un proyecto. En investigación, los datos clínicos que tú ya generas todos los días valen muchísimo.</p>
+    </div>
+
+    <div class="quote" style="margin-top:16px;">No hay una receta. Lo que sí necesitas es curiosidad, ganas de pelearte con los datos, y aceptar que toma tiempo, que es un proceso tedioso entrar a una maestría y a un doctorado, y más aún sacar adelante un proyecto de investigación. Pero vale la pena.
+      <span class="signature">Steph</span>
+    </div>
+
+    <div class="promo">
+      <span class="tag3">sígueme aquí</span>
+      <p>En este canal de difusión comparto cómo se ve mi camino, y ayudo a visibilizar otras maneras de hacer medicina. Porque no todo es curar perros y gatos.</p>
+      <p>Sígueme para más guías y actualizaciones. De spoiler: voy a organizar pláticas virtuales gratuitas sobre temas de Una Salud, y talleres más especializados sobre otros temas en medicina veterinaria.</p>
+    </div>
+  </div>
+  <div class="page-num">04</div>
+</section>
+
+</body>
+</html>

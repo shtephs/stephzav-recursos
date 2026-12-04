@@ -593,3 +593,4 @@ details.drawer > summary { grid-template-columns: 1fr; }
 @media (max-width: 600px) { .dates li { grid-template-columns: 1fr; } }
 .summary-box .fine { font-size: 13px; color: var(--ink-2); margin-top: 12px; }
 .links-row { display: flex; flex-wrap: wrap; gap: 14px 28px; margin-top: 28px; }
+.lead-p { font-size: 17px; line-height: 1.55; max-width: 38em; margin: 16px 0 24px; }

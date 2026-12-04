@@ -17,8 +17,8 @@
   /* Accents (sampled from references) */
   --blue: #cde3e8;        /* sky (Steph palette) */
   --blue-soft: #ebf4f6;   /* sky tint */
-  --stone: #fff8ca;       /* butter cream (Steph palette) */
-  --stone-soft: #fffbe6;  /* cream tint */
+  --stone: #e3eef1;       /* pale blue-grey (butter yellow retired) */
+  --stone-soft: #f3f8f9;  /* pale blue tint */
   --brown: #2d120d;       /* main accent: deep brown (Steph palette) */
   --burgundy: #6b0b0c;    /* secondary accent, small details only */
   --cocoa: #2d120d;
@@ -354,8 +354,8 @@ footer:not(.site-footer) { font-size: 12px; color: var(--ink-2); text-align: lef
 :root {
   --folder-blue: #cde3e8;
   --folder-blue-back: #b6d2d9;
-  --folder-stone: #fff8ca;
-  --folder-stone-back: #efe3a6;
+  --folder-stone: #cde3e8;
+  --folder-stone-back: #2d120d;
   --folder-light: #6b0b0c;
   --folder-light-back: #4e0809;
   --folder-dark: #2d120d;
@@ -554,7 +554,7 @@ details.drawer > summary::before { width: 120px; }
 .folder.dark .front .n, .folder.dark .front .m { color: rgba(0,0,0,.6); }
 .folder .back::before { background: var(--burgundy); }
 .folder .sheet { background: var(--stone); }
-.folder .sheet + .sheet { background: #fffdf0; }
+.folder .sheet + .sheet { background: #ffffff; }
 .folder .sheet::after { background: repeating-linear-gradient(transparent 0 9px, rgba(45,18,13,.12) 9px 10px); }
 .folder .front::after { /* burgundy label strip */
   content: ""; position: absolute; left: 18px; top: 0; width: 36px; height: 3px; background: var(--burgundy);
@@ -593,3 +593,8 @@ details.drawer > summary { grid-template-columns: 1fr; }
 @media (max-width: 600px) { .dates li { grid-template-columns: 1fr; } }
 .summary-box .fine { font-size: 13px; color: var(--ink-2); margin-top: 12px; }
 .links-row { display: flex; flex-wrap: wrap; gap: 14px 28px; margin-top: 28px; }
+.lead-p { font-size: 17px; line-height: 1.55; max-width: 38em; margin: 16px 0 24px; }
+
+/* no butter yellow: paper sheets white, chevrons blue */
+.folder .sheet { background: #f6f6f4; }
+.folder .front { justify-content: flex-end; }

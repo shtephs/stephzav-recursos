@@ -7,70 +7,64 @@
 <meta name="description" content="Recursos de Stephanie Zavala, MVZ y MSc en Epidemiología: guías, plantillas e historias.">
 <link rel="stylesheet" href="assets/brand.css">
 <style>
-  .hero-h { padding: 64px 0 48px; display: grid; grid-template-columns: 1fr auto; gap: 24px 64px; align-items: end; }
-  .hero-h h1 { font-size: clamp(48px, 8vw, 104px); line-height: .95; letter-spacing: -0.045em; }
-  .roles { list-style: none; text-align: right; font-size: 15px; line-height: 1.7; }
+  .hero { position: relative; margin: 32px 0 96px; border-radius: var(--radius); overflow: hidden; color: #fff; }
+  .hero img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 45%; display: block; filter: saturate(.8); }
+  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(20,8,6,.78) 0%, rgba(20,8,6,.35) 38%, rgba(20,8,6,0) 65%); pointer-events: none; }
+  .hero-text { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; padding: 40px 44px; display: grid; grid-template-columns: 1fr auto; gap: 16px 48px; align-items: end; }
+  .hero-text h1 { color: #fff; font-size: clamp(48px, 9vw, 128px); font-weight: 600; line-height: .9; letter-spacing: -0.05em; }
+  .roles { list-style: none; text-align: right; font-size: 15px; line-height: 1.6; }
   .roles li:first-child { font-weight: 500; }
-  .band { margin: 0 0 96px; }
-  .band img { width: 100%; height: auto; aspect-ratio: 21 / 8; object-fit: cover; object-position: 50% 45%; border-radius: var(--radius); display: block; filter: saturate(.8); }
-  .shelf-head { display: flex; flex-wrap: wrap; gap: 4px 24px; justify-content: space-between; align-items: baseline; padding-top: 18px; border-top: 1px solid var(--ink); margin-bottom: 44px; }
-  .shelf-head h2 { font-size: 34px; font-weight: 300; letter-spacing: -0.03em; }
-  .shelf-head p { font-size: 13px; color: var(--ink-2); }
   .about { margin-top: 112px; padding-top: 18px; border-top: 1px solid var(--ink); display: grid; grid-template-columns: 1fr 2fr; gap: 24px; }
   .about h2 { font-size: 15px; font-weight: 500; }
   .about p { font-size: 24px; font-weight: 300; letter-spacing: -0.015em; line-height: 1.4; max-width: 28em; }
   .file-meta { color: var(--ink-2); font-size: 13px; }
   @media (max-width: 860px) {
-    .hero-h { grid-template-columns: 1fr; padding-top: 40px; }
-    .roles { text-align: left; }
-    .band img { aspect-ratio: 4 / 3; }
+    .hero { margin-top: 20px; }
+    .hero img { aspect-ratio: 4 / 5; object-position: 55% 50%; }
+    .hero-text { grid-template-columns: 1fr; padding: 24px; }
+    .roles { text-align: left; font-size: 14px; }
     .about { grid-template-columns: 1fr; }
     .about p { font-size: 20px; }
   }
 </style>
 </head>
 <body>
-<a class="skip" href="#carpetas">Ir a las carpetas</a>
+<a class="skip" href="#recursos">Ir a los recursos</a>
 
 <nav class="site-nav" aria-label="Principal">
   <a class="mark" href="index.html">Stephanie Zavala</a>
   <ul>
-    <li><a href="#carpetas" aria-current="page">Carpetas</a></li>
+    <li><a href="#recursos" aria-current="page">Recursos</a></li>
   </ul>
 </nav>
 <div class="rings" aria-hidden="true"></div>
 
 <main class="wrap" style="padding-top:0">
-  <header class="hero-h">
-    <h1>Stephanie<br>Zavala</h1>
-    <ul class="roles">
-      <li>MSc Epidemiology</li>
-      <li>Médica Veterinaria Zootecnista</li>
-    </ul>
+  <header class="hero">
+    <img src="assets/img/escritorio.jpg" alt="Escritorio con laptop y cuaderno de notas" width="1534" height="946">
+    <div class="hero-text">
+      <h1>Stephanie<br>Zavala</h1>
+      <ul class="roles">
+        <li>MSc Epidemiology</li>
+        <li>Médica Veterinaria Zootecnista</li>
+      </ul>
+    </div>
   </header>
 
-  <figure class="band">
-    <img src="assets/img/escritorio.jpg" alt="Escritorio con laptop y cuaderno de notas" width="1534" height="946">
-  </figure>
-
-  <section id="carpetas" aria-labelledby="carpetas-t">
-    <div class="shelf-head">
-      <h2 id="carpetas-t">Carpetas</h2>
-      <p>Abre una carpeta para ver lo que guarda</p>
-    </div>
+  <section id="recursos" aria-label="Recursos">
 
     <div class="folder-grid">
       <button class="folder" aria-expanded="false" aria-controls="c-becas">
         <span class="back"></span><span class="sheet"></span><span class="sheet"></span>
-        <span class="front"><span class="n">1 recurso</span><span><span class="t">Becas y posgrados</span><span class="m">Guía 2027</span></span></span>
+        <span class="front"><span><span class="t">Becas y posgrados</span><span class="m">Guía 2027</span></span></span>
       </button>
       <button class="folder stone" aria-expanded="false" aria-controls="c-plantillas">
         <span class="back"></span><span class="sheet"></span><span class="sheet"></span>
-        <span class="front"><span class="n">1 recurso</span><span><span class="t">Plantillas</span><span class="m">CV, correos, checklist</span></span></span>
+        <span class="front"><span><span class="t">Plantillas</span><span class="m">CV, correos, checklist</span></span></span>
       </button>
       <button class="folder light" aria-expanded="false" aria-controls="c-historia">
         <span class="back"></span><span class="sheet"></span><span class="sheet"></span>
-        <span class="front"><span class="n">1 recurso</span><span><span class="t">Mi historia</span><span class="m">Ensayos personales</span></span></span>
+        <span class="front"><span><span class="t">Mi historia</span><span class="m">Ensayos personales</span></span></span>
       </button>
     </div>
 
@@ -93,13 +87,14 @@
     <section class="folder-panel" id="c-plantillas" hidden>
       <div>
         <h2>Kit para aplicar</h2>
-        <p class="desc">Copia, adapta, envía.</p>
+        <p class="desc">Plantillas y recomendaciones para armar tu aplicación.</p>
         <div class="stats"><div><b>4</b>plantillas</div><div><b>ES · EN</b>idiomas</div></div>
         <a class="btn" href="plantillas-posgrado.html">Abrir &rarr;</a>
       </div>
       <ul class="contents plain">
         <li><a href="plantillas-posgrado.html#cv">CV académico <span>de clínica a CV</span></a></li>
         <li><a href="plantillas-posgrado.html#correo">Correo a un posible asesor <span>ES · EN</span></a></li>
+        <li><a href="plantillas-posgrado.html#cartas">Cartas de recomendación</a></li>
         <li><a href="plantillas-posgrado.html#documentos">Lista de documentos <span>checklist</span></a></li>
       </ul>
     </section>
@@ -124,7 +119,6 @@
 <div class="footer-word" aria-hidden="true">Recursos</div>
 <footer class="site-footer" style="margin-top:24px">
   <span>&copy; 2026 Stephanie Zavala</span>
-  <span>Confirma fechas y montos en la fuente oficial antes de aplicar.</span>
 </footer>
 <script src="assets/folders.js"></script>
 </body>

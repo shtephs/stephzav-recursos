@@ -574,3 +574,22 @@ details.drawer > summary::after { content: ""; position: absolute; left: 16px; t
 /* v5: drawer counts and chevrons removed */
 details.drawer > summary .m, details.drawer > summary .chev { display: none; }
 details.drawer > summary { grid-template-columns: 1fr; }
+
+/* Application timeline (becas guide) */
+.cal-intro { font-size: 18px; line-height: 1.5; max-width: 36em; margin: 16px 0 28px; }
+.timeline-v { list-style: none; position: relative; margin: 0 0 40px; padding-left: 28px; }
+.timeline-v::before { content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 2px; background: var(--blue); }
+.timeline-v li { position: relative; display: grid; grid-template-columns: 180px 1fr; gap: 8px 24px; padding: 4px 0 28px; }
+.timeline-v li::before { content: ""; position: absolute; left: -28px; top: 6px; width: 14px; height: 14px; border-radius: 50%; background: var(--paper); border: 2px solid var(--brown); }
+.timeline-v li:last-child::before { background: var(--brown); }
+.timeline-v .when { font-size: 13px; font-weight: 500; color: var(--brown); padding-top: 2px; }
+.timeline-v h4 { font-size: 18px; font-weight: 500; margin-bottom: 4px; }
+.timeline-v p { color: var(--ink-2); max-width: 36em; }
+@media (max-width: 600px) { .timeline-v li { grid-template-columns: 1fr; gap: 2px; } }
+.dates { list-style: none; margin-top: 8px; }
+.dates li { display: grid; grid-template-columns: 200px 1fr; gap: 4px 20px; padding: 10px 0; border-bottom: 1px solid rgba(45,18,13,.1); font-size: 15px; }
+.dates li:last-child { border-bottom: 0; }
+.dates b { font-weight: 500; color: var(--brown); }
+@media (max-width: 600px) { .dates li { grid-template-columns: 1fr; } }
+.summary-box .fine { font-size: 13px; color: var(--ink-2); margin-top: 12px; }
+.links-row { display: flex; flex-wrap: wrap; gap: 14px 28px; margin-top: 28px; }

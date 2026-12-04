@@ -14,9 +14,6 @@
   .hero-text h1 { color: #fff; font-size: clamp(48px, 9vw, 128px); font-weight: 600; line-height: .9; letter-spacing: -0.05em; }
   .roles { list-style: none; text-align: right; font-size: 15px; line-height: 1.6; }
   .roles li:first-child { font-weight: 500; }
-  .shelf-head { display: flex; flex-wrap: wrap; gap: 4px 24px; justify-content: space-between; align-items: baseline; padding-top: 18px; border-top: 1px solid var(--ink); margin-bottom: 44px; }
-  .shelf-head h2 { font-size: 34px; font-weight: 300; letter-spacing: -0.03em; }
-  .shelf-head p { font-size: 13px; color: var(--ink-2); }
   .about { margin-top: 112px; padding-top: 18px; border-top: 1px solid var(--ink); display: grid; grid-template-columns: 1fr 2fr; gap: 24px; }
   .about h2 { font-size: 15px; font-weight: 500; }
   .about p { font-size: 24px; font-weight: 300; letter-spacing: -0.015em; line-height: 1.4; max-width: 28em; }
@@ -32,12 +29,12 @@
 </style>
 </head>
 <body>
-<a class="skip" href="#carpetas">Ir a las carpetas</a>
+<a class="skip" href="#recursos">Ir a los recursos</a>
 
 <nav class="site-nav" aria-label="Principal">
   <a class="mark" href="index.html">Stephanie Zavala</a>
   <ul>
-    <li><a href="#carpetas" aria-current="page">Carpetas</a></li>
+    <li><a href="#recursos" aria-current="page">Recursos</a></li>
   </ul>
 </nav>
 <div class="rings" aria-hidden="true"></div>
@@ -54,11 +51,7 @@
     </div>
   </header>
 
-  <section id="carpetas" aria-labelledby="carpetas-t">
-    <div class="shelf-head">
-      <h2 id="carpetas-t">Carpetas</h2>
-      <p>Abre una carpeta para ver lo que guarda</p>
-    </div>
+  <section id="recursos" aria-label="Recursos">
 
     <div class="folder-grid">
       <button class="folder" aria-expanded="false" aria-controls="c-becas">

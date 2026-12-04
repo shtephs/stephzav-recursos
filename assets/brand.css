@@ -19,8 +19,9 @@
   --blue-soft: #ebf4f6;   /* sky tint */
   --stone: #fff8ca;       /* butter cream (Steph palette) */
   --stone-soft: #fffbe6;  /* cream tint */
-  --brown: #6b0b0c;       /* oxblood accent (Steph palette) */
-  --cocoa: #2d120d;       /* deep cocoa (Steph palette) */
+  --brown: #2d120d;       /* main accent: deep brown (Steph palette) */
+  --burgundy: #6b0b0c;    /* secondary accent, small details only */
+  --cocoa: #2d120d;
 
   /* Type */
   --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
@@ -543,3 +544,30 @@ details.drawer > summary::before { width: 120px; }
 .contents.plain a::before { content: none; }
 .btn { background: var(--brown); }
 .btn:hover { background: var(--cocoa); }
+
+/* v4: main accents brown + blue; butter yellow only as shade; burgundy as detail.
+   Every folder uses all four colors. */
+.folder, .folder.stone, .folder.light, .folder.dark { --c: var(--blue); --cb: var(--brown); }
+.folder .front, .folder.light .front, .folder.dark .front { color: var(--ink); }
+.folder .front .n, .folder .front .m,
+.folder.light .front .n, .folder.light .front .m,
+.folder.dark .front .n, .folder.dark .front .m { color: rgba(0,0,0,.6); }
+.folder .back::before { background: var(--burgundy); }
+.folder .sheet { background: var(--stone); }
+.folder .sheet + .sheet { background: #fffdf0; }
+.folder .sheet::after { background: repeating-linear-gradient(transparent 0 9px, rgba(45,18,13,.12) 9px 10px); }
+.folder .front::after { /* burgundy label strip */
+  content: ""; position: absolute; left: 18px; top: 0; width: 36px; height: 3px; background: var(--burgundy);
+}
+.folder .front { position: absolute; }
+
+details.drawer, details.drawer:nth-of-type(even) { --c: var(--blue); --soft: var(--blue-soft); }
+details.drawer > summary::before { background: var(--brown); }
+details.drawer > summary { box-shadow: inset 4px 0 0 var(--brown); }
+details.drawer > summary .chev { background: var(--stone); }
+.btn { background: var(--brown); }
+.btn:hover { background: var(--burgundy); }
+.footer-word { color: var(--brown); }
+.vibe-data { background: var(--blue); }
+.check.warn::before { background: var(--burgundy); }
+details.drawer > summary::after { content: ""; position: absolute; left: 16px; top: -6px; width: 28px; height: 3px; border-radius: 2px; background: var(--burgundy); }

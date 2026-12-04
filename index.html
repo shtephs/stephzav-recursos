@@ -7,12 +7,13 @@
 <meta name="description" content="Recursos de Stephanie Zavala, MVZ y MSc en Epidemiología: guías, plantillas e historias.">
 <link rel="stylesheet" href="assets/brand.css">
 <style>
-  .hero-h { padding: 64px 0 48px; display: grid; grid-template-columns: 1fr auto; gap: 24px 64px; align-items: end; }
-  .hero-h h1 { font-size: clamp(48px, 8vw, 104px); line-height: .95; letter-spacing: -0.045em; }
-  .roles { list-style: none; text-align: right; font-size: 15px; line-height: 1.7; }
+  .hero { position: relative; margin: 32px 0 96px; border-radius: var(--radius); overflow: hidden; color: #fff; }
+  .hero img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: 50% 45%; display: block; filter: saturate(.8); }
+  .hero::after { content: ""; position: absolute; inset: 0; background: linear-gradient(to top, rgba(20,8,6,.78) 0%, rgba(20,8,6,.35) 38%, rgba(20,8,6,0) 65%); pointer-events: none; }
+  .hero-text { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; padding: 40px 44px; display: grid; grid-template-columns: 1fr auto; gap: 16px 48px; align-items: end; }
+  .hero-text h1 { color: #fff; font-size: clamp(48px, 9vw, 128px); font-weight: 600; line-height: .9; letter-spacing: -0.05em; }
+  .roles { list-style: none; text-align: right; font-size: 15px; line-height: 1.6; padding-left: 16px; border-left: 1px solid var(--blue); }
   .roles li:first-child { font-weight: 500; }
-  .band { margin: 0 0 96px; }
-  .band img { width: 100%; height: auto; aspect-ratio: 21 / 8; object-fit: cover; object-position: 50% 45%; border-radius: var(--radius); display: block; filter: saturate(.8); }
   .shelf-head { display: flex; flex-wrap: wrap; gap: 4px 24px; justify-content: space-between; align-items: baseline; padding-top: 18px; border-top: 1px solid var(--ink); margin-bottom: 44px; }
   .shelf-head h2 { font-size: 34px; font-weight: 300; letter-spacing: -0.03em; }
   .shelf-head p { font-size: 13px; color: var(--ink-2); }
@@ -21,9 +22,10 @@
   .about p { font-size: 24px; font-weight: 300; letter-spacing: -0.015em; line-height: 1.4; max-width: 28em; }
   .file-meta { color: var(--ink-2); font-size: 13px; }
   @media (max-width: 860px) {
-    .hero-h { grid-template-columns: 1fr; padding-top: 40px; }
-    .roles { text-align: left; }
-    .band img { aspect-ratio: 4 / 3; }
+    .hero { margin-top: 20px; }
+    .hero img { aspect-ratio: 4 / 5; object-position: 55% 50%; }
+    .hero-text { grid-template-columns: 1fr; padding: 24px; }
+    .roles { text-align: left; font-size: 14px; }
     .about { grid-template-columns: 1fr; }
     .about p { font-size: 20px; }
   }
@@ -41,17 +43,16 @@
 <div class="rings" aria-hidden="true"></div>
 
 <main class="wrap" style="padding-top:0">
-  <header class="hero-h">
-    <h1>Stephanie<br>Zavala</h1>
-    <ul class="roles">
-      <li>MSc Epidemiology</li>
-      <li>Médica Veterinaria Zootecnista</li>
-    </ul>
-  </header>
-
-  <figure class="band">
+  <header class="hero">
     <img src="assets/img/escritorio.jpg" alt="Escritorio con laptop y cuaderno de notas" width="1534" height="946">
-  </figure>
+    <div class="hero-text">
+      <h1>Stephanie<br>Zavala</h1>
+      <ul class="roles">
+        <li>MSc Epidemiology</li>
+        <li>Médica Veterinaria Zootecnista</li>
+      </ul>
+    </div>
+  </header>
 
   <section id="carpetas" aria-labelledby="carpetas-t">
     <div class="shelf-head">

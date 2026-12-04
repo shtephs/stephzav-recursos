@@ -4,494 +4,56 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Posgrado y Becas — Guía para Veterinarias LATAM</title>
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,300;0,400;0,500;0,700;0,900;1,300;1,400&display=swap" rel="stylesheet">
-<style>
-  /* ─── SYSTEM COLORS (Rhode & Notion Minimal-Pop Concept) ─── */
-  :root {
-    --bg-cream:    #fefcf7;
-    --main-blue:   #14273f;
-    --brand-blue:  #c7def8;
-    --brand-lav:   #dbdff0;
-    --pop-pink:    #e7b0c8;
-    --pop-olive:   #979c7c;
-    --pop-plum:    #381729;
-    --bg-white:    #ffffff;
-    --border-light: rgba(20, 39, 63, 0.08);
-    --r-sm:        10px;
-    --r-md:        12px;
-    --r-lg:        20px;
-    --r-pill:      99px;
-  }
-
-  /* ─── RESET & BASE ─── */
-  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
-  body {
-    background: var(--bg-cream);
-    color: var(--main-blue);
-    font-family: 'DM Sans', system-ui, sans-serif;
-    font-size: 14px;
-    line-height: 1.65;
-    -webkit-font-smoothing: antialiased;
-  }
-
-  .page-body {
-    max-width: 920px;
-    margin: 0 auto;
-    padding: 50px 30px 80px;
-  }
-
-  @media print {
-    body { background: #ffffff; }
-    .page-body { padding: 20px; }
-    .card, .beca, .req-card { page-break-inside: avoid; }
-  }
-
-  /* ─── HEADER (Rhode Matte Editorial Style - Clean Update) ─── */
-  header {
-    margin-bottom: 40px;
-    border-bottom: 1.5px solid var(--main-blue);
-    padding-bottom: 32px;
-  }
-  .site-label {
-    font-size: 11px;
-    font-weight: 700;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    color: var(--main-blue);
-    opacity: 0.6;
-    margin-bottom: 12px;
-  }
-  h1 {
-    font-size: 40px;
-    font-weight: 900;
-    line-height: 1.1;
-    letter-spacing: -0.03em;
-    color: var(--main-blue);
-  }
-  h1 em {
-    font-style: italic;
-    font-weight: 300;
-    color: var(--pop-plum);
-    display: block;
-    font-size: 0.75em;
-    margin-top: 4px;
-  }
-  .header-sub {
-    font-size: 15px;
-    color: var(--main-blue);
-    opacity: 0.8;
-    margin-top: 12px;
-    max-width: 650px;
-  }
-
-  /* ─── NOTION STYLE VISUAL CALLOUTS ─── */
-  .notice {
-    background: var(--bg-white);
-    border: 1px solid var(--border-light);
-    border-left: 4px solid var(--main-blue);
-    border-radius: var(--r-md);
-    padding: 20px;
-    margin-bottom: 24px;
-    display: flex;
-    gap: 14px;
-    align-items: start;
-  }
-  .notice-icon {
-    background: var(--brand-blue);
-    color: var(--main-blue);
-    width: 28px;
-    height: 28px;
-    border-radius: 6px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 700;
-    flex-shrink: 0;
-  }
-  
-  .block-label {
-    font-size: 11px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    margin-bottom: 4px;
-    display: block;
-    color: var(--main-blue);
-  }
-
-  /* ─── SEARCH FILTERS COMPONENT ─── */
-  .filter-widget {
-    background: var(--bg-white);
-    border: 1px solid var(--border-light);
-    border-radius: var(--r-md);
-    padding: 20px;
-    margin-bottom: 32px;
-  }
-  .filter-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
-    margin-top: 12px;
-  }
-  @media(max-width: 550px) { .filter-grid { grid-template-columns: 1fr; } }
-  .filter-select {
-    background: var(--bg-cream);
-    border: 1px solid var(--border-light);
-    padding: 8px 12px;
-    border-radius: 6px;
-    font-size: 12px;
-    color: var(--main-blue);
-    font-weight: 500;
-  }
-
-  /* ─── MENTOR QUOTE BLOCK (PERSONAL ADVICE) ─── */
-  .mentor-quote {
-    background: var(--brand-lav);
-    border-radius: var(--r-lg);
-    padding: 24px;
-    margin: 32px 0;
-    position: relative;
-    border-left: 5px solid var(--pop-plum);
-  }
-  .mentor-meta {
-    font-size: 10px;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    font-weight: 700;
-    color: var(--pop-plum);
-    margin-bottom: 6px;
-  }
-  .mentor-text {
-    font-size: 13px;
-    line-height: 1.6;
-    font-weight: 500;
-    color: var(--main-blue);
-  }
-
-  /* ─── TITLES & GRAPHIC DIVIDERS ─── */
-  .section-header { 
-    margin: 48px 0 20px; 
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-  .section-badge {
-    background: var(--main-blue);
-    color: var(--bg-cream);
-    font-size: 11px;
-    font-weight: 700;
-    font-family: monospace;
-    padding: 2px 8px;
-    border-radius: 4px;
-  }
-  .section-title { font-size: 24px; font-weight: 700; letter-spacing: -0.01em; color: var(--main-blue); }
-  
-  .continent-title {
-    font-size: 18px;
-    font-weight: 700;
-    color: var(--main-blue);
-    margin-top: 36px;
-    padding-bottom: 6px;
-    border-bottom: 2px solid var(--main-blue);
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-  
-  .country-title {
-    font-size: 11px;
-    font-weight: 700;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    color: var(--main-blue);
-    margin: 24px 0 12px;
-    display: inline-block;
-    background: var(--brand-lav);
-    padding: 4px 12px;
-    border-radius: var(--r-pill);
-  }
-
-  .state-title-badge {
-    font-size: 13px; 
-    font-weight: 700; 
-    color: var(--main-blue); 
-    margin: 16px 0 8px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .state-title-badge::before {
-    content: "";
-    width: 6px;
-    height: 6px;
-    background: var(--pop-pink);
-    border-radius: 50%;
-  }
-
-  /* ─── DIDACTIC CARDS BY VIBE ─── */
-  .cards {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-    margin-bottom: 24px;
-  }
-  @media(max-width: 680px) { .cards { grid-template-columns: 1fr; } }
-
-  .card {
-    background: var(--bg-white);
-    border: 1px solid var(--border-light);
-    border-radius: var(--r-md);
-    padding: 20px;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    position: relative;
-  }
-  .card-top { margin-bottom: 12px; }
-  .card-area {
-    font-size: 10px;
-    font-weight: 700;
-    text-transform: uppercase;
-    color: var(--pop-plum);
-    letter-spacing: 0.02em;
-    margin-bottom: 4px;
-  }
-  .card-uni { font-size: 15px; font-weight: 700; line-height: 1.35; margin-bottom: 6px; color: var(--main-blue); padding-right: 70px; }
-  .card-program { font-size: 13px; opacity: 0.85; margin-bottom: 10px; line-height: 1.6; }
-  
-  .card-vibe-tag {
-    position: absolute;
-    top: 16px;
-    right: 16px;
-    font-size: 9px;
-    font-weight: 700;
-    text-transform: uppercase;
-    padding: 3px 8px;
-    border-radius: var(--r-pill);
-    letter-spacing: 0.05em;
-  }
-  .vibe-micro { background: var(--brand-blue); color: var(--main-blue); }
-  .vibe-eco { background: var(--pop-olive); color: var(--bg-cream); }
-  .vibe-data { background: var(--pop-pink); color: var(--pop-plum); }
-  .vibe-lab { background: var(--brand-lav); color: var(--main-blue); }
-  .vibe-agro { background: #f0e6df; color: var(--pop-plum); }
-
-  .card-tags { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 10px; }
-  .tag {
-    font-size: 10px;
-    font-weight: 500;
-    padding: 2px 8px;
-    border-radius: var(--r-pill);
-    background: var(--bg-cream);
-    border: 1px solid var(--border-light);
-    color: var(--main-blue);
-  }
-  
-  .card-data-list {
-    font-size: 12px;
-    background: #fcfbfa;
-    padding: 10px 12px;
-    border-radius: 8px;
-    margin-bottom: 12px;
-    border: 1px dashed var(--brand-blue);
-  }
-  .card-data-list p { margin-bottom: 4px; }
-  .card-data-list p:last-child { margin-bottom: 0; }
-
-  .card-note {
-    font-size: 12px;
-    color: var(--main-blue);
-    opacity: 0.75;
-    font-style: italic;
-    line-height: 1.6;
-    padding-top: 10px;
-    border-top: 1px dashed var(--border-light);
-    margin-bottom: 12px;
-  }
-
-  .meta-row {
-    display: flex;
-    justify-content: space-between;
-    font-size: 11px;
-    opacity: 0.75;
-    margin-top: 8px;
-    border-top: 1px dashed var(--border-light);
-    padding-top: 6px;
-  }
-
-  /* ─── ACCESSIBLE BUTTONS & LINKS ─── */
-  .card-link, .beca-link {
-    display: inline-flex;
-    align-items: center;
-    font-size: 12px;
-    font-weight: 700;
-    color: var(--main-blue);
-    text-decoration: none;
-    background: var(--brand-blue);
-    padding: 6px 12px;
-    border-radius: var(--r-pill);
-    width: fit-content;
-    gap: 4px;
-    transition: all 0.2s ease;
-  }
-  .card-link:hover, .beca-link:hover { 
-    background: var(--main-blue); 
-    color: var(--bg-cream);
-  }
-
-  /* ─── BECAS BLOCKS ─── */
-  .becas { display: flex; flex-direction: column; gap: 16px; }
-  .beca {
-    background: var(--bg-white);
-    border: 1px solid var(--border-light);
-    border-radius: var(--r-md);
-    padding: 20px;
-  }
-  .beca-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    margin-bottom: 10px;
-  }
-  .beca-name { font-size: 16px; font-weight: 700; color: var(--main-blue); }
-  .beca-org { font-size: 12px; opacity: 0.6; }
-  .beca-row { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
-  .beca-detail {
-    font-size: 11px;
-    background: var(--brand-lav);
-    padding: 4px 10px;
-    border-radius: 6px;
-    font-weight: 500;
-    color: var(--main-blue);
-  }
-  .beca-note { font-size: 13px; opacity: 0.9; margin-bottom: 8px; line-height: 1.6; }
-  .beca-highlight { font-size: 12px; font-weight: 700; color: var(--pop-plum); display: flex; align-items: center; gap: 4px; margin-bottom: 8px; }
-
-  /* ─── REQUISITOS GRID ─── */
-  .req-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 16px; }
-  @media(max-width: 680px) { .req-grid { grid-template-columns: 1fr; } }
-  .req-card {
-    background: var(--bg-white);
-    border: 1px solid var(--border-light);
-    border-radius: var(--r-md);
-    padding: 20px;
-  }
-  .req-title { font-size: 14px; font-weight: 700; margin-bottom: 10px; border-bottom: 1.5px solid var(--main-blue); padding-bottom: 4px; color: var(--main-blue); }
-  .req-title { font-size: 14px; font-weight: 700; margin-bottom: 10px; border-bottom: 1.5px solid var(--main-blue); padding-bottom: 4px; color: var(--main-blue); }
-  .req-list { list-style: none; }
-  .req-list li {
-    font-size: 12px;
-    padding: 6px 0;
-    border-bottom: 1px dashed var(--border-light);
-    display: flex;
-    gap: 8px;
-    align-items: start;
-  }
-  .req-list li::before { content: "✦"; color: var(--pop-plum); font-size: 10px; }
-
-  /* ─── ROADMAP STYLES ─── */
-  .roadmap { display: flex; flex-direction: column; gap: 16px; }
-  .roadmap-step {
-    background: var(--bg-white);
-    border: 1px solid var(--border-light);
-    border-radius: var(--r-md);
-    padding: 20px;
-    display: flex;
-    gap: 16px;
-    align-items: start;
-  }
-  .step-num {
-    background: var(--main-blue);
-    color: var(--bg-cream);
-    width: 28px;
-    height: 28px;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-weight: 700;
-    flex-shrink: 0;
-    font-size: 12px;
-  }
-  .step-title { font-size: 15px; font-weight: 700; color: var(--main-blue); margin-bottom: 4px; }
-  .step-desc { font-size: 13px; opacity: 0.85; line-height: 1.6; }
-
-  /* ─── TABLE ─── */
-  .table-wrap { overflow-x: auto; background: var(--bg-white); border: 1px solid var(--border-light); border-radius: var(--r-md); margin-top: 16px; }
-  table { width: 100%; border-collapse: collapse; text-align: left; font-size: 12px; }
-  th { background: var(--main-blue); color: var(--bg-cream); padding: 12px 14px; font-weight: 700; text-transform: uppercase; font-size: 10px; letter-spacing: 0.05em; }
-  td { padding: 12px 16px; border-bottom: 1px solid var(--border-light); color: var(--main-blue); vertical-align: top; line-height: 1.6; }
-  tr:last-child td { border-bottom: none; }
-  .step-tip {
-    font-size: 11px;
-    font-style: italic;
-    color: var(--main-blue);
-    background: var(--brand-lav);
-    padding: 3px 8px;
-    border-radius: 4px;
-    margin-top: 6px;
-    display: inline-block;
-  }
-
-  /* ─── SUMMARY INFO BOX ─── */
-  .summary-box {
-    background: var(--main-blue);
-    color: var(--bg-cream);
-    border-radius: var(--r-lg);
-    padding: 24px;
-    margin-top: 40px;
-  }
-  .summary-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; font-size: 12px; }
-  @media(max-width: 500px) { .summary-grid { grid-template-columns: 1fr; } }
-  .summary-links a { color: var(--brand-blue); text-decoration: none; display: block; line-height: 1.6; font-weight: 500; }
-  .summary-links a:hover { color: var(--pop-pink); }
-
-  hr { border: none; border-top: 1px solid var(--main-blue); margin: 40px 0; }
-  footer { font-size: 11px; text-align: center; opacity: 0.6; font-style: italic; }
-</style>
+<link rel="stylesheet" href="assets/brand.css">
 </head>
 <body>
-
-<div class="page-body">
+<a class="skip" href="#contenido">Ir al contenido</a>
+<nav class="site-nav" aria-label="Principal">
+  <a class="mark" href="index.html">Steph <span>/ Recursos</span></a>
+  <ul>
+    <li><a href="index.html">Índice</a></li>
+    <li><a href="posgradosybecas.html" aria-current="page">Posgrado y becas</a></li>
+    <li><a href="plantillas-posgrado.html">Plantillas</a></li>
+  </ul>
+</nav>
+<main class="page-body" id="contenido">
 
   <header>
-    <div class="site-label">Guía de posgrado y becas · Jun 2026</div>
-    <h1>Posgrado <em>y becas para veterinarias LATAM</em></h1>
-    <div class="header-sub">Guía para veterinarias LATAM que quieren salir de la clínica hacia investigación, explicada de colega a colega.</div>
+    <span class="eyebrow">Guía 01 · Ciclo 2027 · Revisada 4 dic 2026</span>
+    <h1>Posgrado y becas</h1>
+    <p class="header-sub">45 programas de maestría y doctorado, las becas que los financian y el calendario para aplicar en 2027.</p>
   </header>
 
   <div class="notice">
-    <div class="notice-icon">✦</div>
     <div>
-      <span class="block-label">El gran mito de la homologación</span>
+      <span class="block-label">Homologar el título</span>
       <p>Si te vas a dedicar a la <strong>investigación, academia, industria o agencias internacionales (como OPS, FAO u OIE)</strong>, tu título de MVZ sirve perfectamente en el extranjero <strong>sin homologar</strong>. Esto pasa porque no estás recetando ni operando pacientes en consulta clínica. Solo se evalúa tu perfil científico.</p>
       <p style="margin-top: 6px; font-size: 13px; opacity: 0.9;">¿Cuándo sí es obligatoria? Únicamente si quieres abrir tu propia clínica asistencial o firmar papeles oficiales de salud pública en otro país.</p>
     </div>
   </div>
 
-  <div class="notice" style="border-left: 4px solid var(--pop-pink); background: var(--bg-white);">
-    <div class="notice-icon" style="background: var(--brand-lav); color: var(--pop-plum);">⬙</div>
+  <div class="notice alt">
     <div>
-      <span class="block-label" style="color: var(--pop-plum);">La Realidad del Filtro (Insider Data)</span>
+      <span class="block-label">Promedio mínimo</span>
       <p style="margin-bottom: 8px;">El promedio mínimo de <strong>8.0 es un filtro automatizado por software</strong>, no por humanos. Si tienes 7.9, el sistema nacional te rebota antes de que un científico lea tu currículum.</p>
-      <span class="step-tip" style="background: var(--pop-pink); color: var(--pop-plum); font-style: normal; font-weight: 700; margin-top: 0;">Hack de Salvación:</span>
-      <span style="font-size: 11px; opacity: 0.85;"> Si tu promedio es menor, necesitas vincularte a un proyecto con financiamiento propio del investigador (PAPIIT o proyectos de industria externa) antes de aplicar, para que el comité gestione una excepción manual.</span>
+      <p class="step-tip">Si tu promedio es menor:</p>
+      <p style="font-size:15px"> Necesitas vincularte a un proyecto con financiamiento propio del investigador (PAPIIT o proyectos de industria externa) antes de aplicar, para que el comité gestione una excepción manual.</p>
     </div>
   </div>
 
   <div class="filter-widget">
-    <span class="block-label" style="opacity: 0.7;">Buscador y Auditoría de Programas Externos</span>
+    <span class="block-label">Cómo buscar programas fuera de esta lista</span>
     <p style="font-size: 12px; opacity: 0.85;">Si rastreas opciones fuera de esta lista, segmenta estrictamente bajo esta jerarquía. Los requisitos del programa cambian conforme al programa de estudio y también el perfil de ingreso.</p>
     <div class="filter-grid">
-      <div class="filter-select">▪ País de Destino</div>
-      <div class="filter-select">▪ Nivel (Maestría / Doctorado)</div>
-      <div class="filter-select">▪ Campo de estudio (Genética / Inocuidad / Fauna)</div>
+      <div class="filter-select">País de Destino</div>
+      <div class="filter-select">Nivel (Maestría / Doctorado)</div>
+      <div class="filter-select">Campo de estudio (Genética / Inocuidad / Fauna)</div>
     </div>
   </div>
 
   <div class="section-header">
     <span class="section-badge">01</span>
-    <div class="section-title">Programas de Posgrado</div>
+    <div class="section-title">Programas</div>
   </div>
 
   <div class="continent-title">Latinoamérica</div>
@@ -521,6 +83,7 @@
         </div>
         <br>
         <a class="card-link" href="https://www.posgrado.unam.mx/programa/medicina-veterinaria-y-zootecnia-maestria/" target="_blank">Ver posgrado ↗</a>
+        <div class="check warn"><strong>Revisado: 4 dic 2026</strong> · Sin verificar: el sitio no respondió a la revisión automática; ábrelo a mano. Ingreso 2027-2: convocatoria ya cerrada (lista de aceptados publicada el 24 nov 2026 en saludanimal.posgrado.unam.mx). Ingreso 2028-1: sin fechas publicadas.</div>
       </div>
     </div>
 
@@ -540,6 +103,7 @@
         </div>
         <br>
         <a class="card-link" href="https://saludanimal.posgrado.unam.mx/" target="_blank">Ver sitio ↗</a>
+        <div class="check"><strong>Revisado: 4 dic 2026</strong> · Enlace verificado. Ingreso 2027-2: convocatoria ya cerrada (aceptados publicados 24 nov 2026). Ingreso 2028-1: sin fechas publicadas.</div>
       </div>
     </div>
 
@@ -559,6 +123,7 @@
         </div>
         <br>
         <a class="card-link" href="https://www.fmvz.unam.mx/fmvz/departamentos/abejas/acerca.html" target="_blank">Ver departamento ↗</a>
+        <div class="check"><strong>Revisado: 4 dic 2026</strong> · Enlace verificado. Es la página del Depto. de Abejas, Conejos y Organismos Acuáticos.</div>
       </div>
     </div>
 
@@ -578,6 +143,7 @@
         </div>
         <br>
         <a class="card-link" href="https://www.fmvz.unam.mx/fmvz/departamentos/abejas/personal.html" target="_blank">Ver investigadores ↗</a>
+        <div class="check"><strong>Revisado: 4 dic 2026</strong> · Enlace verificado. Lista al personal del Área Abejas.</div>
       </div>
     </div>
 
@@ -597,6 +163,7 @@
         </div>
         <br>
         <a class="card-link" href="https://saludanimal.posgrado.unam.mx/tutores/maestria_ciencias/produccion.html" target="_blank">Ver tutores ↗</a>
+        <div class="check warn"><strong>Revisado: 4 dic 2026</strong> · Sin verificar: el sitio no respondió a la revisión automática; ábrelo a mano.</div>
       </div>
     </div>
 
@@ -616,6 +183,7 @@
         </div>
         <br>
         <a class="card-link" href="https://www.cinvestav.mx/Academia/Convocatorias" target="_blank">Ver convocatorias ↗</a>
+        <div class="check"><strong>Revisado: 4 dic 2026</strong> · Enlace verificado. Publicada: Cursos Propedéuticos Primavera 2027 (fechas dentro de la convocatoria).</div>
       </div>
     </div>
 
@@ -635,6 +203,7 @@
         </div>
         <br>
         <a class="card-link" href="https://www.sepi.encb.ipn.mx/oferta-educativa/maestria-alimentos/admision.html" target="_blank">Ver sitio ENCB ↗</a>
+        <div class="check"><strong>Revisado: 4 dic 2026</strong> · Enlace verificado. La página aún muestra el proceso de 2025 (registro 4–11 mar 2025). Fechas 2027 sin publicar.</div>
       </div>
     </div>
   </div>
@@ -661,6 +230,7 @@
         </div>
         <br>
         <a class="card-link" href="https://veterinaria.uanl.mx/maestria-en-ciencia-animal/" target="_blank">Ver sitio UANL ↗</a>
+        <div class="check warn"><strong>Revisado: 4 dic 2026</strong> · El enlace da error. La página muestra “This page can't be displayed”. Busca el programa en posgrado.uanl.mx.</div>
       </div>
     </div>
 
@@ -680,6 +250,7 @@
         </div>
         <br>
         <a class="card-link" href="http://www.fcb.uanl.mx/pos/index.php/maestria-en-conservacion-fauna-silvestre-y-sustentabilidad" target="_blank">Ver posgrado FCB ↗</a>
+        <div class="check warn"><strong>Revisado: 4 dic 2026</strong> · Sin verificar: el sitio no respondió a la revisión automática; ábrelo a mano.</div>
       </div>
     </div>
 
@@ -699,6 +270,7 @@
         </div>
         <br>
         <a class="card-link" href="http://www.fcb.uanl.mx/nw/es/oferta/91-posgrado/724-maestria-en-ciencias-con-orientacion-en-manejo-de-vida-silvestre-y-desarrollo-sustentable" target="_blank">Ver programa ↗</a>
+        <div class="check warn"><strong>Revisado: 4 dic 2026</strong> · Sin verificar: el sitio no respondió a la revisión automática; ábrelo a mano.</div>
       </div>
     </div>
   </div>
@@ -720,6 +292,7 @@
         </div>
         <br>
         <a class="card-link" href="https://www.uacj.mx/oferta/ICB_MCVS.html" target="_blank">Ver sitio UACJ ↗</a>
+        <div class="check"><strong>Revisado: 4 dic 2026</strong> · Enlace verificado. Convocatoria agosto 2026 cerrada (registro desde feb 2026). Fechas para 2027 sin publicar.</div>
       </div>
     </div>
   </div>
@@ -742,6 +315,7 @@
         </div>
         <br>
         <a class="card-link" href="https://ccba.uady.mx/mvz-oferta-educativa/mvz-posgrados" target="_blank">Ver posgrados UADY ↗</a>
+        <div class="check"><strong>Revisado: 4 dic 2026</strong> · Enlace verificado. La página carga, pero no pude leer fechas.</div>
       </div>
     </div>
   </div>
@@ -764,6 +338,7 @@
         </div>
         <br>
         <a class="card-link" href="https://www.colpos.mx/wb/index.php/oferta-educativa" target="_blank">Ver oferta Colpos ↗</a>
+        <div class="check"><strong>Revisado: 4 dic 2026</strong> · Enlace verificado. El sitio enlaza un calendario 2027 en PDF; no pude leer sus fechas.</div>
       </div>
     </div>
 
@@ -783,6 +358,7 @@
         </div>
         <br>
         <a class="card-link" href="https://posgrado.chapingo.mx/programa/manejo-y-conservacion-de-fauna-silvestre/" target="_blank">Ver Chapingo ↗</a>
+        <div class="check"><strong>Revisado: 4 dic 2026</strong> · Enlace verificado. Ojo: el enlace lleva a una materia (RNMA-723) del Doctorado en Ciencias en Recursos Naturales y Medio Ambiente en Zonas Áridas, no a una maestría. Revisa el nombre del programa.</div>
       </div>
     </div>
 
@@ -802,6 +378,7 @@
         </div>
         <br>
         <a class="card-link" href="https://www.uaeh.edu.mx/campus/icap/maestria/ciencias-zootecnicas-salud-animal/" target="_blank">Ver ICAP ↗</a>
+        <div class="check"><strong>Revisado: 4 dic 2026</strong> · Enlace verificado. Convocatorias en febrero y septiembre de cada año.</div>
       </div>
     </div>
 
@@ -821,6 +398,7 @@
         </div>
         <br>
         <a class="card-link" href="https://www.uaeh.edu.mx/campus/icbi/oferta/maestrias/icbibiodiversidad" target="_blank">Ver ICBI ↗</a>
+        <div class="check"><strong>Revisado: 4 dic 2026</strong> · Enlace verificado. Ventanas: 3.ª semana de feb a 4.ª de may, y 3.ª semana de ago a 4.ª de nov (la página no indica año).</div>
       </div>
     </div>
   </div>
@@ -843,6 +421,7 @@
         </div>
         <br>
         <a class="card-link" href="https://www.ecosur.mx/posgrado/" target="_blank">Ver ECOSUR ↗</a>
+        <div class="check"><strong>Revisado: 4 dic 2026</strong> · Enlace verificado. Fechas 2027 no visibles; revisa “Convocatorias” y “Calendarios”.</div>
       </div>
     </div>
 
@@ -862,6 +441,7 @@
         </div>
         <br>
         <a class="card-link" href="https://www.ciad.mx/posgrados/opcionesterminales/acuicultura/" target="_blank">Ver CIAD Acuicultura ↗</a>
+        <div class="check"><strong>Revisado: 4 dic 2026</strong> · Enlace verificado. Sección “en proceso de actualización”; solo muestra la Convocatoria 2026-I.</div>
       </div>
     </div>
 
@@ -881,6 +461,7 @@
         </div>
         <br>
         <a class="card-link" href="https://www.cibnor.gob.mx/posgrados?id=888" target="_blank">Ver CIBNOR ↗</a>
+        <div class="check"><strong>Revisado: 4 dic 2026</strong> · Enlace verificado. Página de la Orientación en Acuicultura (actualizada 19 nov 2026). Fechas en el calendario de cada programa.</div>
       </div>
     </div>
 
@@ -900,6 +481,7 @@
         </div>
         <br>
         <a class="card-link" href="https://www.udg.mx/es/node/79801" target="_blank">Ver UdeG ↗</a>
+        <div class="check"><strong>Revisado: 4 dic 2026</strong> · Enlace verificado. Fechas: “Consultar en la Coordinación del programa”.</div>
       </div>
     </div>
 
@@ -919,6 +501,7 @@
         </div>
         <br>
         <a class="card-link" href="https://www.ucol.mx/estudia-udec/oferta-superior-maestria,82.htm" target="_blank">Ver Colima ↗</a>
+        <div class="check warn"><strong>Revisado: 4 dic 2026</strong> · Sin verificar: el sitio no respondió a la revisión automática; ábrelo a mano.</div>
       </div>
     </div>
 
@@ -938,6 +521,7 @@
         </div>
         <br>
         <a class="card-link" href="https://www.umar.mx/web/ensenanza/posgrados/maestria_en_produccion_y_sanidad_animal" target="_blank">Ver UMAR ↗</a>
+        <div class="check warn"><strong>Revisado: 4 dic 2026</strong> · Sin verificar: el sitio no respondió a la revisión automática; ábrelo a mano.</div>
       </div>
     </div>
   </div>
@@ -960,6 +544,7 @@
         </div>
         <br>
         <a class="card-link" href="https://saludanimal.posgrado.unam.mx/" target="_blank">Ver UNAM ↗</a>
+        <div class="check"><strong>Revisado: 4 dic 2026</strong> · Enlace verificado. Ingreso 2027-2: convocatoria ya cerrada (aceptados publicados 24 nov 2026). Ingreso 2028-1: sin fechas publicadas.</div>
       </div>
     </div>
 
@@ -979,6 +564,7 @@
         </div>
         <br>
         <a class="card-link" href="https://mexico.unir.net/economia/maestria-administracion-empresas-mba/" target="_blank">Ver MBA UNIR ↗</a>
+        <div class="check"><strong>Revisado: 4 dic 2026</strong> · Enlace verificado. Próximo inicio publicado: febrero 2027.</div>
       </div>
     </div>
 
@@ -998,6 +584,7 @@
         </div>
         <br>
         <a class="card-link" href="https://postgradoveterinaria.com/formacion/mba-gestion-de-clinicas-veterinarias/" target="_blank">Ver Opciones ↗</a>
+        <div class="check"><strong>Revisado: 4 dic 2026</strong> · Enlace verificado. Es el Máster MBA de la Escuela de Postgrado de Veterinaria (Grupo Esneca), 600 h online.</div>
       </div>
     </div>
   </div>
@@ -1020,6 +607,7 @@
         </div>
         <br>
         <a class="card-link" href="https://posgrado.cayetano.edu.pe/programas/maestria-en-epidemiologia-y-salud-publica-en_veterinaria/" target="_blank">Ver UPCH ↗</a>
+        <div class="check"><strong>Revisado: 4 dic 2026</strong> · Enlace verificado. Fechas publicadas son del ciclo 2026-2 (inscripciones hasta 17 jul 2026). Ciclo 2027 sin publicar. Es a distancia, 16 meses.</div>
       </div>
     </div>
 
@@ -1039,6 +627,7 @@
         </div>
         <br>
         <a class="card-link" href="https://maestria-investigacion-epidemiologica-animal.cientifica.edu.pe/" target="_blank">Ver UCSUR ↗</a>
+        <div class="check"><strong>Revisado: 4 dic 2026</strong> · Enlace verificado. Muestra inicios “25 de marzo” y “17 de septiembre” sin año confirmado.</div>
       </div>
     </div>
 
@@ -1058,6 +647,7 @@
         </div>
         <br>
         <a class="card-link" href="https://posgrado.unmsm.edu.pe/programas/detalle/maestria-en-epidemiologia-y-economia-veterinaria" target="_blank">Ver UNMSM ↗</a>
+        <div class="check warn"><strong>Revisado: 4 dic 2026</strong> · Sin verificar: el sitio no respondió a la revisión automática; ábrelo a mano.</div>
       </div>
     </div>
 
@@ -1077,6 +667,7 @@
         </div>
         <br>
         <a class="card-link" href="https://www.unicordoba.edu.co/facultades/ciencias-de-la-salud/posgrados/" target="_blank">Ver Córdoba ↗</a>
+        <div class="check warn"><strong>Revisado: 4 dic 2026</strong> · Sin verificar: el sitio no respondió a la revisión automática; ábrelo a mano.</div>
       </div>
     </div>
   </div>
@@ -1099,6 +690,7 @@
         </div>
         <br>
         <a class="card-link" href="https://veterinaria.uchile.cl/postgrado" target="_blank">Ver posgrados UCh ↗</a>
+        <div class="check"><strong>Revisado: 4 dic 2026</strong> · Enlace verificado. Programas: Magíster en Ciencias Animales y Veterinarias; Doctorados en Cs. Silvoagropecuarias y Veterinarias, Acuicultura, y Nutrición y Alimentos. Dice “Postulaciones abiertas” sin fechas.</div>
       </div>
     </div>
 
@@ -1118,6 +710,7 @@
         </div>
         <br>
         <a class="card-link" href="https://veterinaria-agronomia.udla.cl/magister-one-health/" target="_blank">Ver UDLA ↗</a>
+        <div class="check"><strong>Revisado: 4 dic 2026</strong> · Enlace verificado. Magíster profesional, online sincrónico. Fechas 2027 no publicadas.</div>
       </div>
     </div>
 
@@ -1137,6 +730,7 @@
         </div>
         <br>
         <a class="card-link" href="https://vet.udec.cl/sitio/" target="_blank">Ver UdeC ↗</a>
+        <div class="check"><strong>Revisado: 4 dic 2026</strong> · Enlace verificado. La portada no menciona el Doctorado; búscalo en la sección Postgrado.</div>
       </div>
     </div>
   </div>
@@ -1163,7 +757,8 @@
           <span>Idioma: Exigente</span>
         </div>
         <br>
-        <a class="card-link" href="https://www.vetmed.uni-muenchen.de" target="_blank">Ver LMU ↗</a>
+        <a class="card-link" href="https://www.vetmed.lmu.de/de/" target="_blank">Ver LMU ↗</a>
+        <div class="check fixed"><strong>Revisado: 4 dic 2026</strong> · Enlace corregido. La dirección anterior (vetmed.uni-muenchen.de) redirige aquí.</div>
       </div>
     </div>
 
@@ -1171,7 +766,7 @@
       <span class="card-vibe-tag vibe-agro">AGRO</span>
       <div class="card-top">
         <div class="card-area">Genética Pecuaria · Fisiología Sustentable</div>
-        <div class="card-uni">Universität Hohenheim — M.Sc. Animal Sciences</div>
+        <div class="card-uni">Universität Hohenheim — M.Sc. Agricultural Sciences, major Animal Science</div>
         <div class="card-program">Programa de vanguardia enfocado al modelado sustentable de la producción animal global, fitoterapia animal y genómica agropecuaria. Cursado completamente en inglés.</div>
         <div class="card-tags"><span class="tag">Inglés</span><span class="tag">Master of Science</span><span class="tag">Beca DAAD</span></div>
       </div>
@@ -1185,7 +780,8 @@
           <span>Ruta Financiera: DAAD ERP</span>
         </div>
         <br>
-        <a class="card-link" href="https://www.uni-hohenheim.de/en/animal-sciences-master" target="_blank">Ver Hohenheim ↗</a>
+        <a class="card-link" href="https://dein-studium.uni-hohenheim.de/en/applying-and-enrollment/applying/application-for-masters-in-agricultural-sciences-major-in-animal-science" target="_blank">Ver Hohenheim ↗</a>
+        <div class="check fixed"><strong>Revisado: 4 dic 2026</strong> · Enlace corregido. La URL anterior daba error. Postulantes de fuera de la UE: desde mediados de nov 2026 hasta el 15 mar 2027 (la sección FAQ menciona 15 jun; confírmalo). Inglés: TOEFL iBT 90 o IELTS 6.5.</div>
       </div>
     </div>
   </div>
@@ -1198,7 +794,7 @@
         <div class="card-area">Zoonosis · Alianzas Globales</div>
         <div class="card-uni">UAB — Máster Oficial en Zoonosis y Una Sola Salud (One Health)</div>
         <div class="card-program">El posgrado más fuerte de Europa. Colabora de forma directa con la FAO, OMS, EFSA y el ECDC. Cuenta con biocontención de nivel 3 (BSL-3).</div>
-        <div class="card-tags"><span class="tag">Español</span><span class="tag">Máster Oficial</span><span class="tag">Beca Carolina</span></div>
+        <div class="card-tags"><span class="tag">Inglés</span><span class="tag">Máster Oficial</span><span class="tag">Beca Carolina</span></div>
       </div>
       <div>
         <div class="card-note">Universitat Autònoma de Barcelona. Egresadas han migrado a doctorados competitivos en USA u organismos mundiales. Valida Beca Carolina.</div>
@@ -1208,6 +804,7 @@
         </div>
         <br>
         <a class="card-link" href="https://www.uab.cat/web/estudiar/la-oferta-de-masteres-oficiales/informacion-general-1096480309770.html?param1=1345694246010" target="_blank">Ver UAB ↗</a>
+        <div class="check"><strong>Revisado: 4 dic 2026</strong> · Enlace verificado. Idioma: inglés. Preinscripción 2027-28 abre el 11 ene 2027; inicio de curso 27 sep 2027.</div>
       </div>
     </div>
 
@@ -1227,6 +824,7 @@
         </div>
         <br>
         <a class="card-link" href="https://veterinaria.unizar.es/academico/master-salud-global" target="_blank">Ver UNIZAR ↗</a>
+        <div class="check"><strong>Revisado: 4 dic 2026</strong> · Enlace verificado. Solo muestra admisión 2026-27; fechas 2027-28 sin publicar.</div>
       </div>
     </div>
 
@@ -1246,6 +844,7 @@
         </div>
         <br>
         <a class="card-link" href="https://veterinaria.ucm.es/becas-para-veterinarios-y-estuvet" target="_blank">Ver UCM ↗</a>
+        <div class="check"><strong>Revisado: 4 dic 2026</strong> · Enlace verificado. La página lista becas generales (FVE, EFSA EU-FORA, Ministerio de Agricultura), ninguna dirigida a veterinarias latinoamericanas.</div>
       </div>
     </div>
 
@@ -1265,6 +864,7 @@
         </div>
         <br>
         <a class="card-link" href="https://www.unileon.es/investigacion/posgrado-y-doctorado" target="_blank">Ver León ↗</a>
+        <div class="check warn"><strong>Revisado: 4 dic 2026</strong> · Sin verificar: el sitio no respondió a la revisión automática; ábrelo a mano. Además, no encontré un máster específico de epidemiología: la ULE ofrece el Máster en Investigación en Veterinaria y CTA y el Doctorado en Ciencias Veterinarias y de los Alimentos.</div>
       </div>
     </div>
   </div>
@@ -1275,7 +875,7 @@
       <span class="card-vibe-tag vibe-data">DATA</span>
       <div class="card-top">
         <div class="card-area">Modelado Estadístico · SPV</div>
-        <div class="card-uni">Utrecht University — MSc One Health / Epidemiology</div>
+        <div class="card-uni">Utrecht University — MSc Health and Environment (antes One Health)</div>
         <div class="card-program">Top 5 internacional en veterinaria. Bioestadística, toxicología ambiental, salud pública veterinaria (SPV) y sanidad de animales de granja.</div>
         <div class="card-tags"><span class="tag">Inglés</span><span class="tag">Master of Science</span><span class="tag">DAAD / SECIHTI Ext</span></div>
       </div>
@@ -1286,7 +886,8 @@
           <span>Acreditación: Triple Corona</span>
         </div>
         <br>
-        <a class="card-link" href="https://www.uu.nl/en/masters/one-health" target="_blank">Ver Utrecht ↗</a>
+        <a class="card-link" href="https://www.uu.nl/en/masters/health-and-environment" target="_blank">Ver Utrecht ↗</a>
+        <div class="check fixed"><strong>Revisado: 4 dic 2026</strong> · Enlace corregido. La URL anterior (/masters/one-health) daba error: el MSc One Health se integró en el MSc Health and Environment desde sep 2022.</div>
       </div>
     </div>
 
@@ -1305,7 +906,8 @@
           <span>Filtro: Perfil Investigador</span>
         </div>
         <br>
-        <a class="card-link" href="https://www.ed.ac.uk/vet/postgraduate" target="_blank">Ver Edinburgh ↗</a>
+        <a class="card-link" href="https://vet.ed.ac.uk/education/postgraduate" target="_blank">Ver Edinburgh ↗</a>
+        <div class="check fixed"><strong>Revisado: 4 dic 2026</strong> · Enlace corregido. La URL anterior redirige aquí. Incluye MSc One Health y Conservation Medicine, entre otros.</div>
       </div>
     </div>
   </div>
@@ -1318,7 +920,7 @@
         <div class="card-area">Gobernanza Sanitaria · SPV</div>
         <div class="card-uni">VetAgro Sup + U. Claude Bernard Lyon 1 — Master International One Health</div>
         <div class="card-program">Sede en Lyon (cuna de la veterinaria mundial). Enfoque didáctico basado en simulación de crisis sanitarias, epidemiología, socioeconomía y ecología.</div>
-        <div class="card-tags"><span class="tag">En · Fr</span><span class="tag">Master 2</span><span class="tag">Beca Eiffel / DAAD</span></div>
+        <div class="card-tags"><span class="tag">Inglés</span><span class="tag">Master 2</span><span class="tag">Beca Eiffel / DAAD</span></div>
       </div>
       <div>
         <div class="card-note">Acreditado por la AVMA. El bloque M2 exige un año previo equivalente en medicina, veterinaria o ciencias biológicas.</div>
@@ -1328,6 +930,7 @@
         </div>
         <br>
         <a class="card-link" href="https://chaire-vph.vetagro-sup.fr/formations/master-oh-mhp/" target="_blank">Ver VetAgro Sup ↗</a>
+        <div class="check"><strong>Revisado: 4 dic 2026</strong> · Enlace verificado. Se imparte totalmente en inglés. Postulación en ecandidat.univ-lyon1.fr; fechas 2027-28 no publicadas (el folleto enlazado es de 2022).</div>
       </div>
     </div>
 
@@ -1347,6 +950,7 @@
         </div>
         <br>
         <a class="card-link" href="https://en.institut-agro-montpellier.fr/programs/degree-programs/masters" target="_blank">Ver Montpellier ↗</a>
+        <div class="check"><strong>Revisado: 4 dic 2026</strong> · Enlace verificado. No hay un “MSc Tropical & Mediterranean Agriculture” con ese nombre; lo más cercano es el Master 3A con especializaciones tropicales y “Livestock farming systems”.</div>
       </div>
     </div>
 
@@ -1366,6 +970,7 @@
         </div>
         <br>
         <a class="card-link" href="https://corsi.unibo.it/singlecycle/VeterinaryMedicine" target="_blank">Ver Bolonia ↗</a>
+        <div class="check"><strong>Revisado: 4 dic 2026</strong> · Enlace verificado. Fechas 2027/28 en la sección Admission del sitio.</div>
       </div>
     </div>
   </div>
@@ -1388,6 +993,7 @@
         </div>
         <br>
         <a class="card-link" href="https://uaeu.ac.ae/en/cavm/" target="_blank">Ver UAEU ↗</a>
+        <div class="check"><strong>Revisado: 4 dic 2026</strong> · Enlace verificado.</div>
       </div>
     </div>
 
@@ -1407,12 +1013,13 @@
         </div>
         <br>
         <a class="card-link" href="https://www.ku.ac.ae/academics/graduate-programs" target="_blank">Ver Khalifa ↗</a>
+        <div class="check"><strong>Revisado: 4 dic 2026</strong> · Enlace verificado. Programas afines: MSc/PhD Molecular Life Sciences, Master/PhD Public Health.</div>
       </div>
     </div>
   </div>
 
   <div class="mentor-quote">
-    <div class="mentor-meta">Nota de Bitácora / Experiencia Real de Colega</div>
+    <div class="mentor-meta">Nota de experiencia</div>
     <div class="mentor-text">
       "A mí me tomó un año completo de preparación estricta, traduciendo papeles, contactando asesores y blindando mi perfil, lograr la aceptación en el <strong>MSc en Epidemiología de la University of Basel</strong>. Lleva tiempo y requiere de una paciencia enorme. 
       <br><br>
@@ -1422,7 +1029,7 @@
 
   <div class="section-header">
     <span class="section-badge">02</span>
-    <div class="section-title">Mapa de Becas de Financiamiento</div>
+    <div class="section-title">Becas</div>
   </div>
 
   <div class="becas">
@@ -1440,7 +1047,9 @@
         <div class="beca-detail">Curso de Idioma Financiado</div>
       </div>
       <p class="beca-note">Mecanismo: Apoya a más de 100,000 estudiantes al año. Cuenta con programas específicos para países en desarrollo en áreas de ciencias biológicas y veterinaria. Países Bajos (Utrecht) también llega a aceptar candidatas con respaldo del DAAD. La oficina regional de Colombia coordina las cuotas de la zona.</p>
-      <span class="beca-highlight">✦ Excelente para ir a Alemania o recibir apoyos logísticos institucionales de investigación en Europa.</span>
+      <p class="beca-note"><strong>Fechas 2027:</strong> cada programa DAAD tiene su propio plazo y cambia por país; consulta la base de datos de becas DAAD. Los cursos EPOS publican sus plazos de ingreso 2027/28 por separado (algunos abren solo cada dos años). Existe además la beca conjunta SECIHTI-DAAD para maestría en Alemania (ver SECIHTI).</p>
+      <span class="beca-highlight">Excelente para ir a Alemania o recibir apoyos logísticos institucionales de investigación en Europa.</span>
+      <div class="check"><strong>Revisado: 4 dic 2026</strong> · Enlace verificado. Portal activo. Sin verificar: “más de 100,000 estudiantes al año”, curso de idioma y el papel de la oficina de Colombia.</div>
     </div>
 
     <div class="beca">
@@ -1452,13 +1061,16 @@
         <a class="beca-link" href="https://secihti.mx" target="_blank">Portal SECIHTI ↗</a>
       </div>
       <div class="beca-row">
-        <div class="beca-detail">Maestría Nacional: ~$16,048 MXN/mes</div>
-        <div class="beca-detail">Doctorado Nacional: ~$21,397 MXN/mes</div>
-        <div class="beca-detail">Extranjero Maestría: ~$1,800–2,500 USD/mes</div>
-        <div class="beca-detail">Extranjero PhD: ~$2,200–3,200 USD/mes</div>
+        <div class="beca-detail">Maestría Nacional: $16,047.99 MXN/mes (2026)</div>
+        <div class="beca-detail">Doctorado Nacional: $21,397.32 MXN/mes (2026)</div>
+        <div class="beca-detail">Extranjero (sin dependientes): 1,240 EUR · 1,030 GBP · 1,250 USD/mes</div>
+        <div class="beca-detail">SECIHTI-DAAD (maestría): 1,100 EUR + 140 EUR DAAD/mes</div>
       </div>
-      <p class="beca-note">Qué necesitas: Promedio de egreso mínimo de 8.0, e.firma activa del SAT, dedicación exclusiva y aceptación formal en un posgrado del SNP. Para el extranjero solicita TOEFL ITP ≥550 o IELTS 6.5. No es retroactiva. Convocatoria abierta hasta nov 2026.</p>
-      <span class="beca-highlight">✦ El fondo público principal para sustentar tu carrera científica dentro y fuera de México.</span>
+      <p class="beca-note"><strong>Nacional:</strong> aceptación en un posgrado del SNP y dedicación exclusiva. Los montos equivalen a 4.5 UMA (maestría) y 6 UMA (doctorado) y se actualizan cada febrero. El promedio mínimo de 8.0 y la e.firma no aparecen en los términos de referencia 2026 que revisé: confírmalos en la convocatoria completa.</p>
+      <p class="beca-note"><strong>Extranjero (convocatoria 2026):</strong> carta de aceptación definitiva de la universidad, identificación mexicana vigente y CVU actualizado en <a href="https://rizoma.secihti.mx/" target="_blank">rizoma.secihti.mx</a>. La convocatoria 2026 no pide promedio mínimo, cartas de recomendación ni certificado de idioma (la universidad sí puede pedirlos).</p>
+      <p class="beca-note"><strong>Fechas:</strong> en 2026 las nacionales abrieron del 23 feb al 23 abr (1.er periodo) y del 4 ago al 16 oct (2.º periodo, con solicitudes tardías hasta el 14 nov). La de extranjero recibió solicitudes del 23 mar al 22 may 2026. Al 4 dic 2026 no se han publicado las convocatorias 2027; si siguen el mismo patrón, espera febrero–marzo 2027 (estimado).</p>
+      <span class="beca-highlight">El fondo público principal para sustentar tu carrera científica dentro y fuera de México.</span>
+      <div class="check"><strong>Revisado: 4 dic 2026</strong> · Enlace verificado. Fuentes: <a href="https://secihti.mx/wp-content/uploads/2026/02/TABBN-26-20260223T230839.pdf" target="_blank">Tabulador 2026</a>, <a href="https://secihti.mx/wp-content/uploads/2026/02/TDR_BP_A_2026-20260223T161734.pdf" target="_blank">Términos de referencia nacionales 2026</a>, <a href="https://secihti.mx/wp-content/uploads/2026/03/Convocatoria_BEXT_CYH_2026-20260324T231615.pdf" target="_blank">Convocatoria Extranjero 2026</a>.</div>
     </div>
 
     <div class="beca">
@@ -1475,6 +1087,8 @@
         <div class="beca-detail">Vuelo Trasatlántico Incluido</div>
       </div>
       <p class="beca-note">Foco en perfiles de Latinoamérica, priorizando la inclusión de mujeres en disciplinas STEM. Cuotas: 228 posgrado, 120 doctorado. Permite aplicar hasta a 5 programas en orden de prioridad. Exige el retorno obligatorio a LATAM al graduarte. Compatible con la UAB, UNIZAR, UCM y León. Abre cada enero.</p>
+      <p class="beca-note"><strong>Fechas:</strong> la convocatoria 2026-2027 abrió el 12 ene 2026 y cerró el 2 mar 2026 (postgrado) y el 9 abr 2026 (doctorado y estancias). La convocatoria 2027-2028 aún no se publica; por el patrón, espera apertura a mediados de enero 2027 (estimado).</p>
+      <div class="check"><strong>Revisado: 4 dic 2026</strong> · Enlace verificado. Cupos 228 posgrado / 120 doctorado confirmados en la <a href="https://www.fundacioncarolina.es/convocatoria-de-becas-2026-2027/" target="_blank">convocatoria 2026-2027</a>. Sin verificar: límite de 5 programas, retorno obligatorio y vuelo incluido.</div>
     </div>
 
     <div class="beca">
@@ -1491,6 +1105,8 @@
         <div class="beca-detail">Financiamiento Completo UE</div>
       </div>
       <p class="beca-note">Programa de maestría multinacional europeo. Cambias de país sede cada semestre. Las áreas elegibles cubren de forma explícita estudios veterinarios, salud humana y agroalimentaria. Aplicación directa e independiente en su portal.</p>
+      <p class="beca-note"><strong>Fechas:</strong> según el catálogo, la mayoría de los programas reciben solicitudes entre octubre y enero para iniciar el siguiente curso. Para iniciar en 2027-2028, muchos plazos cierran entre diciembre 2026 y enero 2027: revisa cada programa ya. Programa afín en el catálogo: Master in Infectious Diseases and One Health (IDOHNext).</p>
+      <div class="check"><strong>Revisado: 4 dic 2026</strong> · Enlace verificado. Sin verificar: que las áreas elegibles cubran “de forma explícita” estudios veterinarios.</div>
     </div>
 
     <div class="beca">
@@ -1499,13 +1115,15 @@
           <div class="beca-name">OEA + SECIHTI</div>
           <div class="beca-org">OEA + Gobierno de México</div>
         </div>
-        <a class="beca-link" href="https://www.oas.org/es/becas/conacyt.asp" target="_blank">Portal OEA ↗</a>
+        <a class="beca-link" href="https://secihti.mx/wp-content/uploads/2026/08/Convocatoria_Secihti_OEA_2026-20260828T210839.pdf" target="_blank">Convocatoria 2026 ↗</a>
       </div>
       <div class="beca-row">
-        <div class="beca-detail">Para: Ciudadanas de Países OEA</div>
-        <div class="beca-detail">Cubre: Inscripción + Apoyo Instalación</div>
+        <div class="beca-detail">Para: Ciudadanas de países OEA (no mexicanas)</div>
+        <div class="beca-detail">Cubre: US$1,200 pago único de instalación</div>
       </div>
       <p class="beca-note">Esquema bilateral diseñado para que latinoamericanas de otros países de la organización realicen sus estudios científicos de posgrado en México. Útil si posees redes de colegas en Perú, Colombia o Chile que deseen migrar a posgrados del SNP mexicano.</p>
+      <p class="beca-note"><strong>Cómo funciona (2026):</strong> es un apoyo complementario. No hay solicitud aparte: SECIHTI envía a la OEA la lista de extranjeras que ya tienen beca nacional SECIHTI. La convocatoria 2026 se publicó el 28 ago 2026 y cerró el 30 nov 2026. La beca mensual la sigue pagando SECIHTI.</p>
+      <div class="check fixed"><strong>Revisado: 4 dic 2026</strong> · Enlace corregido. El enlace anterior (oas.org/es/becas/conacyt.asp) daba error; ahora apunta a la convocatoria oficial 2026 en secihti.mx.</div>
     </div>
 
     <div class="beca">
@@ -1522,6 +1140,8 @@
         <div class="beca-detail">Convenio: ANID-DAAD Alemania</div>
       </div>
       <p class="beca-note">Si eres chilena: Filtro inicial de promedio ≥5.0/7.0 o top 30% del ranking de egreso. Ponderación estricta de antecedentes (30%), ranking de la universidad destino (30%) y calidad de tus ensayos personales (40%). Exige el retorno obligatorio por 2 años al finalizar.</p>
+      <p class="beca-note"><strong>Fechas (calendario ANID 2026):</strong> Becas Chile Magíster y Doctorado en el extranjero abrieron en marzo y cerraron en abril; Doctorado Nacional de septiembre a noviembre; Magíster Nacional de octubre a diciembre. El calendario 2027 aún no se publica.</p>
+      <div class="check warn"><strong>Revisado: 4 dic 2026</strong> · Sin verificar: el sitio no respondió a la revisión automática; ábrelo a mano. Fechas tomadas del <a href="https://vrip.ubiobio.cl/wp-content/uploads/2026/01/Calendario-de-Concursos-de-ANID-2026.pdf" target="_blank">calendario ANID 2026</a> difundido por la U. del Bío-Bío. Sin verificar: filtro 5.0/top 30%, ponderación 30/30/40 y retorno de 2 años.</div>
     </div>
 
     <div class="beca">
@@ -1537,12 +1157,13 @@
         <div class="beca-detail">Alcance: Más de 30 Países Socios</div>
       </div>
       <p class="beca-note">La agencia no otorga fondos directos propios; funciona como un concentrador oficial de convocatorias ofrecidas por gobiernos extranjeros (Japón, Corea, Emiratos, Francia, etc.) exclusivas para mexicanas. Se aconseja auditar su directorio cada 3 meses.</p>
+      <div class="check"><strong>Revisado: 4 dic 2026</strong> · Enlace verificado. La página confirma que AMEXCID “no otorga becas para que mexicanos realicen estudios en el extranjero”; solo difunde ofertas de otros gobiernos. Contacto: infobecas@sre.gob.mx.</div>
     </div>
   </div>
 
   <div class="section-header">
     <span class="section-badge">03</span>
-    <div class="section-title">Mapa Comparativo de Admisión</div>
+    <div class="section-title">Admisión comparada</div>
   </div>
 
   <div class="table-wrap">
@@ -1588,7 +1209,7 @@
         <tr>
           <td><strong>UAB Zoonosis y Una Sola Salud</strong></td>
           <td>España</td>
-          <td>Español</td>
+          <td>Inglés</td>
           <td style="color: var(--pop-plum); font-weight:700;">Fundación Carolina / SECIHTI Ext.</td>
           <td>7.0+ (Carolina) / 8.0 (SECIHTI)</td>
         </tr>
@@ -1614,7 +1235,7 @@
           <td>7.0+ (Fundación Carolina)</td>
         </tr>
         <tr>
-          <td><strong>Utrecht One Health / Epidemiology</strong></td>
+          <td><strong>Utrecht Health and Environment (antes One Health)</strong></td>
           <td>Países Bajos</td>
           <td>Inglés</td>
           <td>DAAD / SECIHTI Ext.</td>
@@ -1644,7 +1265,7 @@
         <tr>
           <td><strong>VetAgro Sup Master One Health</strong></td>
           <td>Francia</td>
-          <td>En / Fr</td>
+          <td>Inglés</td>
           <td>Beca Eiffel / DAAD</td>
           <td>M1 previo completo / IELTS 6.0+</td>
         </tr>
@@ -1675,7 +1296,7 @@
 
   <div class="section-header">
     <span class="section-badge">04</span>
-    <div class="section-title">Papeles y Requisitos Reales</div>
+    <div class="section-title">Documentos y requisitos</div>
   </div>
 
   <div class="req-grid">
@@ -1690,18 +1311,20 @@
         <li>No poseer un grado académico equivalente al que estás postulando.</li>
         <li>Estar libre de cualquier otro apoyo o beca federal activa.</li>
       </ul>
+      <div class="check warn"><strong>Revisado: 4 dic 2026</strong> · Sin verificar: el sitio no respondió a la revisión automática; ábrelo a mano. El promedio de 8.0, la e.firma y la regla de no tener empleo no aparecen en los términos de referencia 2026 que revisé; confírmalos en la convocatoria 2027.</div>
     </div>
 
     <div class="req-card">
       <div class="req-title">Para Beca al Extranjero (SECIHTI)</div>
       <ul class="req-list">
-        <li>Carta de aceptación incondicional de una universidad extranjera.</li>
-        <li>Promedio mínimo obligatorio de 8.0 en tu historial de licenciatura.</li>
-        <li>Certificación oficial de inglés vigente (TOEFL ITP ≥550 o IELTS 6.5).</li>
-        <li>Carga completa de CVU junto con 3 cartas de recomendación científicas.</li>
-        <li>Nacionalidad mexicana o estatus de residencia legal comprobable.</li>
-        <li>Dedicación exclusiva completa al desarrollo del posgrado.</li>
+        <li>Carta de aceptación definitiva en hoja membretada de la universidad extranjera (nombre, programa, grado, mes y año de inicio, duración).</li>
+        <li>Constancia de inscripción vigente, si ya estás estudiando.</li>
+        <li>Documento oficial de costos de colegiatura (becas Tipo 1, DAAD y COMECYT).</li>
+        <li>Identificación oficial vigente con nacionalidad mexicana (INE o pasaporte).</li>
+        <li>CVU creado o actualizado en el Perfil Único de rizoma.secihti.mx.</li>
+        <li>Traducción simple al español de los documentos que no estén en español.</li>
       </ul>
+      <div class="check"><strong>Revisado: 4 dic 2026</strong> · Enlace verificado. Según la <a href="https://secihti.mx/wp-content/uploads/2026/03/Convocatoria_BEXT_CYH_2026-20260324T231615.pdf" target="_blank">Convocatoria Extranjero 2026</a>, que no pide promedio mínimo, cartas de recomendación ni certificado de idioma. Revísalo en la de 2027 cuando salga.</div>
     </div>
 
     <div class="req-card">
@@ -1729,10 +1352,9 @@
     </div>
   </div>
 
-  <div class="notice" style="border-left: 4px solid var(--pop-pink); background: var(--bg-white); margin-top: 0;">
-    <div class="notice-icon" style="background: var(--brand-lav); color: var(--pop-plum);">⬙</div>
+  <div class="notice alt">
     <div>
-      <span class="block-label" style="color: var(--pop-plum);">Dato estructural sobre el PhD europeo & suizo</span>
+      <span class="block-label">El doctorado en Europa y Suiza</span>
       <p style="font-size: 13px; line-height: 1.6;">En la gran mayoría de universidades europeas (incluyendo Basilea, Utrecht, Edimburgo o los centros alemanes), el doctorado no es un "programa" escolar tradicional donde pagas matrícula. Es una <strong>posición laboral remunerada que se publica como vacante abierta</strong>. Buscas al supervisor, defiendes tu perfil, y el investigador te contrata con cargo a sus fondos de proyecto. El salario del contrato constituye tu estipendio mensual. Esto aplica exactamente al ecosistema científico suizo.</p>
     </div>
   </div>
@@ -1740,7 +1362,7 @@
 
   <div class="section-header">
     <span class="section-badge">05</span>
-    <div class="section-title">Cronograma de Fricción Cruzada (Flujos Paralelos)</div>
+    <div class="section-title">Calendario</div>
   </div>
 
   <div class="table-wrap">
@@ -1762,8 +1384,8 @@
         </tr>
         <tr>
           <td><strong>Mes -3 al -2</strong></td>
-          <td>Dar de alta el CVU en la plataforma miic.conacyt.mx y cargar tus documentos oficiales (título y notas) legalizados o apostillados.</td>
-          <td>Presentar las certificaciones oficiales de idioma (TOEFL o IELTS). Los resultados institucionales toman hasta 15 días hábiles. Consensuar las 3 cartas de recomendación estrictamente con perfiles investigadores.</td>
+          <td>Dar de alta o actualizar el CVU en el Perfil Único de rizoma.secihti.mx (sustituye a miic.conacyt.mx) y cargar tus documentos oficiales (título y notas) legalizados o apostillados.</td>
+          <td>Presentar las certificaciones oficiales de idioma (TOEFL o IELTS). Los resultados institucionales toman hasta 15 días hábiles. Si tu universidad las pide, consensuar las cartas de recomendación con perfiles investigadores (la beca SECIHTI al extranjero 2026 no las exige).</td>
           <td style="color: var(--pop-plum); font-weight: 700;">Cierre de Idioma.</td>
         </tr>
         <tr>
@@ -1777,7 +1399,7 @@
   </div>
 
   <div class="summary-box">
-    <div class="site-label" style="color: var(--brand-blue);">Plataformas de Enlace Rápido</div>
+    <div class="site-label">Enlaces directos</div>
     <div class="summary-grid">
       <div class="summary-links">
         <a href="https://secihti.mx" target="_blank">→ secihti.mx (Fondos y SNP México)</a>
@@ -1785,25 +1407,49 @@
         <a href="https://www.daad.de" target="_blank">→ daad.de (Intercambio Científico DAAD)</a>
         <a href="https://www.gob.mx/amexcid" target="_blank">→ gob.mx/amexcid (Bolsa de Becas Bilaterales)</a>
         <a href="https://www.oas.org/es/becas/conacyt.asp" target="_blank">→ oas.org/becas-conacyt (Posgrados OEA)</a>
-        <a href="https://extranet.unifrance.org" target="_blank">→ campusfrance.org (Excelencia Eiffel Francia)</a>
+        <a href="https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program" target="_blank">→ campusfrance.org (Excelencia Eiffel Francia)</a>
       </div>
       <div>
         <p style="font-size: 11px; opacity: 0.85; line-height: 1.6; color: var(--bg-cream);">
           <strong>Ciclos Críticos de Alerta:</strong><br>
-          ▪ Enero: Apertura formal de la ventanilla Fundación Carolina.<br>
-          ▪ Enero a Marzo: Carga de expedientes para España.<br>
-          ▪ Mayo a Junio: Monitoreo de convocatorias SECIHTI Extranjero.<br>
-          ▪ Febrero y Agosto: Ventanas de ingreso para el posgrado nacional SNP.<br>
-          ▪ Todo el año: Negociaciones directas para vacantes de PhD contratado en Europa.
+          Ya (dic 2026 – ene 2027): Cierres de muchos Erasmus Mundus para 2027-2028.<br>
+          6 ene 2027: Las universidades francesas envían candidaturas Eiffel (resultados desde el 12 abr 2027). Tú postulas antes, a través de la universidad.<br>
+          11 ene 2027: Abre la preinscripción del máster UAB Zoonosis y One Health.<br>
+          Mediados de enero 2027 (estimado): Abre Fundación Carolina 2027-2028; en 2026 cerró el 2 mar (postgrado) y el 9 abr (doctorado).<br>
+          15 mar 2027: Cierre Hohenheim para postulantes de fuera de la UE.<br>
+          Febrero a abril 2027 (estimado): 1.er periodo de becas nacionales SECIHTI (en 2026: 23 feb – 23 abr).<br>
+          Marzo a mayo 2027 (estimado): Beca SECIHTI al extranjero (en 2026: 23 mar – 22 may).<br>
+          Marzo a abril 2027 (estimado): Becas Chile en el extranjero (ANID).<br>
+          Agosto a octubre 2027 (estimado): 2.º periodo de becas nacionales SECIHTI.<br>
+          Todo el año: Negociaciones directas para vacantes de PhD contratado en Europa.<br>
+          <em>“Estimado” = calculado con el calendario 2026; la convocatoria 2027 aún no se publica (revisado el 4 dic 2026).</em>
         </p>
       </div>
     </div>
   </div>
 
-  <hr>
-  <footer>Investigación de campo • Coordinación de Posgrados y Becas LATAM • Jun 2026 • stephzavla</footer>
+  <div class="section-header">
+    <span class="section-badge">06</span>
+    <div class="section-title">Fuentes</div>
+  </div>
+  <ul class="sources">
+    <li>SECIHTI — <a href="https://secihti.mx/wp-content/uploads/2026/02/TABBN-26-20260223T230839.pdf" target="_blank">Tabulador de Becas Nacionales 2026</a></li>
+    <li>SECIHTI — <a href="https://secihti.mx/wp-content/uploads/2026/02/TDR_BP_A_2026-20260223T161734.pdf" target="_blank">Términos de referencia, Becas Nacionales de Posgrado 2026</a></li>
+    <li>SECIHTI — <a href="https://secihti.mx/wp-content/uploads/2026/03/Convocatoria_BEXT_CYH_2026-20260324T231615.pdf" target="_blank">Convocatoria Becas al Extranjero (Ciencia y Humanidades) 2026</a></li>
+    <li>SECIHTI / OEA — <a href="https://secihti.mx/wp-content/uploads/2026/08/Convocatoria_Secihti_OEA_2026-20260828T210839.pdf" target="_blank">Convocatoria Apoyo Complementario SECIHTI-OEA 2026</a></li>
+    <li>Fundación Carolina — <a href="https://www.fundacioncarolina.es/convocatoria-de-becas-2026-2027/" target="_blank">Convocatoria de becas 2026-2027</a></li>
+    <li>Comisión Europea — <a href="https://www.eacea.ec.europa.eu/scholarships/erasmus-mundus-catalogue_en" target="_blank">Catálogo Erasmus Mundus</a></li>
+    <li>Campus France — <a href="https://www.campusfrance.org/en/france-excellence-eiffel-scholarship-program" target="_blank">Programa France Excellence Eiffel</a></li>
+    <li>ANID — <a href="https://vrip.ubiobio.cl/wp-content/uploads/2026/01/Calendario-de-Concursos-de-ANID-2026.pdf" target="_blank">Calendario de concursos 2026 (difundido por la U. del Bío-Bío)</a></li>
+    <li>DAAD — <a href="https://static.daad.de/media/daad_de/pdfs_nicht_barrierefrei/in-deutschland-studieren-forschen-lehren/deadlines_2027_28.pdf" target="_blank">Plazos EPOS 2027/28</a></li>
+    <li>Universität Hohenheim — <a href="https://dein-studium.uni-hohenheim.de/en/applying-and-enrollment/applying/application-for-masters-in-agricultural-sciences-major-in-animal-science" target="_blank">Postulación M.Sc. Animal Science</a></li>
+    <li>Las fechas de cada programa vienen de su propio enlace, indicado en cada tarjeta.</li>
+  </ul>
+</main>
 
-</div>
-
+<footer class="site-footer">
+  <span>&copy; 2026 Steph · stephzavla</span>
+  <span>Fechas y montos revisados el 4 dic 2026. Confirma en la fuente oficial antes de aplicar.</span>
+</footer>
 </body>
 </html>

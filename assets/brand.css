@@ -571,3 +571,6 @@ details.drawer > summary .chev { background: var(--stone); }
 .vibe-data { background: var(--blue); }
 .check.warn::before { background: var(--burgundy); }
 details.drawer > summary::after { content: ""; position: absolute; left: 16px; top: -6px; width: 28px; height: 3px; border-radius: 2px; background: var(--burgundy); }
+/* v5: drawer counts and chevrons removed */
+details.drawer > summary .m, details.drawer > summary .chev { display: none; }
+details.drawer > summary { grid-template-columns: 1fr; }

@@ -13,7 +13,7 @@
   .roles li:first-child { font-weight: 500; }
   .band { margin: 0 0 96px; }
   .band img { width: 100%; height: auto; aspect-ratio: 21 / 8; object-fit: cover; object-position: 50% 45%; border-radius: var(--radius); display: block; filter: saturate(.8); }
-  .shelf-head { display: flex; justify-content: space-between; align-items: baseline; padding-top: 18px; border-top: 1px solid var(--ink); margin-bottom: 44px; }
+  .shelf-head { display: flex; flex-wrap: wrap; gap: 4px 24px; justify-content: space-between; align-items: baseline; padding-top: 18px; border-top: 1px solid var(--ink); margin-bottom: 44px; }
   .shelf-head h2 { font-size: 34px; font-weight: 300; letter-spacing: -0.03em; }
   .shelf-head p { font-size: 13px; color: var(--ink-2); }
   .about { margin-top: 112px; padding-top: 18px; border-top: 1px solid var(--ink); display: grid; grid-template-columns: 1fr 2fr; gap: 24px; }
@@ -45,8 +45,8 @@
   <header class="hero-h">
     <h1>Stephanie<br>Zavala</h1>
     <ul class="roles">
-      <li>Médica Veterinaria Zootecnista</li>
       <li>MSc Epidemiology</li>
+      <li>Médica Veterinaria Zootecnista</li>
     </ul>
   </header>
 
@@ -77,7 +77,7 @@
 
     <section class="folder-panel" id="c-becas" hidden>
       <div>
-        <h2>Tu posgrado, financiado</h2>
+        <h2>Road to postgrad</h2>
         <p class="desc">Programas de maestría y doctorado en Latinoamérica y Europa, con las becas que los pagan.</p>
         <div class="stats"><div><b>45</b>programas</div><div><b>7</b>becas</div><div><b>2027</b>ciclo</div></div>
         <a class="btn" href="posgradosybecas.html">Abrir &rarr;</a>

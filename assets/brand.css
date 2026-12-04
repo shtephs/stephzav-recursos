@@ -15,11 +15,12 @@
   --rule-strong: #000000;
 
   /* Accents (sampled from references) */
-  --blue: #a7b3c4;        /* dusty blue card */
-  --blue-soft: #eef1f5;   /* blue tint for fills */
-  --stone: #d0c5ba;       /* warm stone folder */
-  --stone-soft: #f5f2ee;  /* stone tint for fills */
-  --brown: #3b2f28;       /* deep brown backdrop, used for emphasis */
+  --blue: #cde3e8;        /* sky (Steph palette) */
+  --blue-soft: #ebf4f6;   /* sky tint */
+  --stone: #fff8ca;       /* butter cream (Steph palette) */
+  --stone-soft: #fffbe6;  /* cream tint */
+  --brown: #6b0b0c;       /* oxblood accent (Steph palette) */
+  --cocoa: #2d120d;       /* deep cocoa (Steph palette) */
 
   /* Type */
   --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
@@ -350,12 +351,14 @@ footer:not(.site-footer) { font-size: 12px; color: var(--ink-2); text-align: lef
    Folders — the navigation metaphor for the whole portfolio
    ========================================================================== */
 :root {
-  --folder-blue: #9db9c5;      /* sampled from Steph's folder reference */
-  --folder-blue-back: #8eabb8;
-  --folder-stone: #d0c5ba;
-  --folder-stone-back: #c2b5a8;
-  --folder-light: #e6e0d8;
-  --folder-light-back: #d9d1c7;
+  --folder-blue: #cde3e8;
+  --folder-blue-back: #b6d2d9;
+  --folder-stone: #fff8ca;
+  --folder-stone-back: #efe3a6;
+  --folder-light: #6b0b0c;
+  --folder-light-back: #4e0809;
+  --folder-dark: #2d120d;
+  --folder-dark-back: #1c0b08;
 }
 
 /* Spiral binding strip (notebook layout reference) */
@@ -386,6 +389,9 @@ footer:not(.site-footer) { font-size: 12px; color: var(--ink-2); text-align: lef
 }
 .folder.stone { --c: var(--folder-stone); --cb: var(--folder-stone-back); }
 .folder.light { --c: var(--folder-light); --cb: var(--folder-light-back); }
+.folder.dark { --c: var(--folder-dark); --cb: var(--folder-dark-back); }
+.folder.light .front, .folder.dark .front { color: var(--stone); }
+.folder.light .front .n, .folder.light .front .m, .folder.dark .front .n, .folder.dark .front .m { color: rgba(255,248,202,.75); }
 .folder .back {
   position: absolute; inset: 8% 0 0 0; background: var(--cb); border-radius: 6px 10px 6px 6px;
 }
@@ -469,7 +475,7 @@ details.drawer { --c: var(--folder-blue); --soft: var(--blue-soft); margin-top: 
 details.drawer:nth-of-type(even) { --c: var(--folder-stone); --soft: var(--stone-soft); }
 details.drawer > summary {
   list-style: none; cursor: pointer; position: relative;
-  display: grid; grid-template-columns: 56px 1fr auto 28px; gap: 16px; align-items: center;
+  display: grid; grid-template-columns: 1fr auto 28px; gap: 16px; align-items: center;
   background: var(--c); border-radius: 0 8px 6px 6px; padding: 22px 24px;
   transition: background .2s ease;
 }
@@ -525,7 +531,15 @@ details.more > *:not(summary) { margin-top: 10px; }
 .footer-word {
   max-width: var(--wrap); margin: 80px auto 0; padding: 0 32px; overflow: hidden;
   font-size: clamp(64px, 15vw, 200px); font-weight: 300; letter-spacing: -0.06em; line-height: .8;
-  color: var(--folder-blue); user-select: none;
-  text-shadow: -1px -1px 0 rgba(255,255,255,.5), 1px 1px 0 rgba(40,60,70,.18);
+  color: var(--brown); user-select: none;
 }
 @media print { details > *:not(summary) { display: block !important; } .rings, .footer-word, .drawer-bar, .drawer-tools { display: none; } }
+
+/* v3: fewer numbers */
+details.drawer > summary .n, .drawer-bar { display: none; }
+details.drawer > summary::before { width: 120px; }
+.folder .front .n { letter-spacing: .04em; }
+.contents.plain a { grid-template-columns: 1fr auto; }
+.contents.plain a::before { content: none; }
+.btn { background: var(--brown); }
+.btn:hover { background: var(--cocoa); }

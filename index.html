@@ -3,32 +3,29 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Recursos · Steph</title>
-<meta name="description" content="Guías y plantillas para médicos veterinarios en Latinoamérica que quieren investigar o estudiar un posgrado.">
+<title>Stephanie Zavala · Recursos</title>
+<meta name="description" content="Recursos de Stephanie Zavala, MVZ y MSc en Epidemiología: guías, plantillas e historias.">
 <link rel="stylesheet" href="assets/brand.css">
 <style>
-  .hero-h { padding: 56px 0 40px; display: grid; grid-template-columns: 1fr auto; gap: 24px 64px; align-items: end; }
-  .hero-h h1 { max-width: 11em; }
-  .hero-h .lede { margin-top: 0; max-width: 20em; }
-  .band { position: relative; margin: 0 0 96px; }
-  .band img { width: 100%; height: auto; aspect-ratio: 21 / 8; object-fit: cover; object-position: 50% 45%; border-radius: var(--radius); display: block; filter: saturate(.75); }
-  .band .emboss { position: absolute; right: 5%; bottom: -40px; width: 26%; aspect-ratio: 4 / 5; box-shadow: 0 18px 40px rgba(0,0,0,.18); }
-  .band .emboss .emboss-word { font-size: clamp(28px, 3.6vw, 48px); }
-  .shelf-head { display: grid; grid-template-columns: 64px 1fr auto; align-items: baseline; padding-top: 18px; border-top: 1px solid var(--ink); margin-bottom: 40px; }
-  .shelf-head .n, .about .n { font-family: var(--font-mono); font-size: 12px; color: var(--ink-2); }
-  .shelf-head h2 { font-size: 28px; font-weight: 400; }
+  .hero-h { padding: 64px 0 48px; display: grid; grid-template-columns: 1fr auto; gap: 24px 64px; align-items: end; }
+  .hero-h h1 { font-size: clamp(48px, 8vw, 104px); line-height: .95; letter-spacing: -0.045em; }
+  .roles { list-style: none; text-align: right; font-size: 15px; line-height: 1.7; }
+  .roles li:first-child { color: var(--brown); font-weight: 500; }
+  .band { margin: 0 0 96px; }
+  .band img { width: 100%; height: auto; aspect-ratio: 21 / 8; object-fit: cover; object-position: 50% 45%; border-radius: var(--radius); display: block; filter: saturate(.8); }
+  .shelf-head { display: flex; justify-content: space-between; align-items: baseline; padding-top: 18px; border-top: 1px solid var(--ink); margin-bottom: 44px; }
+  .shelf-head h2 { font-size: 34px; font-weight: 300; letter-spacing: -0.03em; }
   .shelf-head p { font-size: 13px; color: var(--ink-2); }
-  .about { display: grid; grid-template-columns: 64px 1fr; gap: 24px; margin-top: 112px; padding-top: 18px; border-top: 1px solid var(--ink); }
-  .about p { font-size: 22px; font-weight: 300; letter-spacing: -0.015em; line-height: 1.4; max-width: 30em; }
-  .about p span { color: var(--ink-2); }
+  .about { margin-top: 112px; padding-top: 18px; border-top: 1px solid var(--ink); display: grid; grid-template-columns: 1fr 2fr; gap: 24px; }
+  .about h2 { font-size: 15px; font-weight: 500; }
+  .about p { font-size: 24px; font-weight: 300; letter-spacing: -0.015em; line-height: 1.4; max-width: 28em; }
+  .file-meta { color: var(--ink-2); font-size: 13px; }
   @media (max-width: 860px) {
     .hero-h { grid-template-columns: 1fr; padding-top: 40px; }
+    .roles { text-align: left; }
     .band img { aspect-ratio: 4 / 3; }
-    .band .emboss { width: 38%; bottom: -28px; }
-    .shelf-head { grid-template-columns: 40px 1fr; }
-    .shelf-head p { grid-column: 2; }
-    .about { grid-template-columns: 40px 1fr; }
-    .about p { font-size: 19px; }
+    .about { grid-template-columns: 1fr; }
+    .about p { font-size: 20px; }
   }
 </style>
 </head>
@@ -36,109 +33,104 @@
 <a class="skip" href="#carpetas">Ir a las carpetas</a>
 
 <nav class="site-nav" aria-label="Principal">
-  <a class="mark" href="index.html">Steph <span>/ Recursos</span></a>
+  <a class="mark" href="index.html">Stephanie Zavala</a>
   <ul>
     <li><a href="#carpetas" aria-current="page">Carpetas</a></li>
-    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#sobre">Sobre mí</a></li>
   </ul>
 </nav>
 <div class="rings" aria-hidden="true"></div>
 
 <main class="wrap" style="padding-top:0">
   <header class="hero-h">
-    <div>
-      <span class="eyebrow">Medicina veterinaria · Investigación · Posgrado</span>
-      <h1>Recursos para salir de la clínica e investigar.</h1>
-    </div>
-    <p class="lede">Guías y plantillas para médicos veterinarios en Latinoamérica.</p>
+    <h1>Stephanie<br>Zavala</h1>
+    <ul class="roles">
+      <li>Médica Veterinaria Zootecnista</li>
+      <li>MSc Epidemiology</li>
+    </ul>
   </header>
 
   <figure class="band">
     <img src="assets/img/escritorio.jpg" alt="Escritorio con laptop y cuaderno de notas" width="1534" height="946">
-    <div class="emboss" aria-hidden="true">
-      <span class="emboss-mark">Recursos</span>
-      <span class="emboss-word">Carpetas<br>2027</span>
-    </div>
   </figure>
 
   <section id="carpetas" aria-labelledby="carpetas-t">
     <div class="shelf-head">
-      <span class="n">00</span>
       <h2 id="carpetas-t">Carpetas</h2>
-      <p>Abre una carpeta para ver qué contiene</p>
+      <p>Abre una carpeta para ver lo que guarda</p>
     </div>
 
     <div class="folder-grid">
       <button class="folder" aria-expanded="false" aria-controls="c-becas">
         <span class="back"></span><span class="sheet"></span><span class="sheet"></span>
-        <span class="front"><span class="n">01 · Guía</span><span><span class="t">Posgrado y becas</span><span class="m">45 programas · 7 becas</span></span></span>
+        <span class="front"><span class="n">1 recurso</span><span><span class="t">Becas y posgrados</span><span class="m">Guía 2027</span></span></span>
       </button>
       <button class="folder stone" aria-expanded="false" aria-controls="c-plantillas">
         <span class="back"></span><span class="sheet"></span><span class="sheet"></span>
-        <span class="front"><span class="n">02 · Plantillas</span><span><span class="t">Plantillas para aplicar</span><span class="m">CV · correo · documentos</span></span></span>
+        <span class="front"><span class="n">1 recurso</span><span><span class="t">Plantillas</span><span class="m">CV, correos, checklist</span></span></span>
       </button>
       <button class="folder light" aria-expanded="false" aria-controls="c-historia">
         <span class="back"></span><span class="sheet"></span><span class="sheet"></span>
-        <span class="front"><span class="n">03 · Ensayo</span><span><span class="t">De la clínica a la investigación</span><span class="m">6 min</span></span></span>
+        <span class="front"><span class="n">1 recurso</span><span><span class="t">Mi historia</span><span class="m">Ensayos personales</span></span></span>
       </button>
     </div>
 
     <section class="folder-panel" id="c-becas" hidden>
       <div>
-        <h2>Posgrado y becas</h2>
-        <p class="desc">Programas de maestría y doctorado en Latinoamérica y Europa, con las becas que los financian.</p>
+        <h2>Tu posgrado, financiado</h2>
+        <p class="desc">Programas de maestría y doctorado en Latinoamérica y Europa, con las becas que los pagan.</p>
         <div class="stats"><div><b>45</b>programas</div><div><b>7</b>becas</div><div><b>2027</b>ciclo</div></div>
-        <a class="btn" href="posgradosybecas.html">Abrir la guía &rarr;</a>
+        <a class="btn" href="posgradosybecas.html">Abrir &rarr;</a>
       </div>
-      <ol class="contents">
-        <li><a href="posgradosybecas.html#programas">Programas <span>por país</span></a></li>
+      <ul class="contents plain">
+        <li><a href="posgradosybecas.html#programas">Programas por país <span>45</span></a></li>
         <li><a href="posgradosybecas.html#becas">Becas <span>SECIHTI, DAAD, Erasmus…</span></a></li>
         <li><a href="posgradosybecas.html#admision">Admisión comparada <span>tabla</span></a></li>
-        <li><a href="posgradosybecas.html#documentos">Documentos y requisitos <span>lista</span></a></li>
+        <li><a href="posgradosybecas.html#documentos">Documentos y requisitos <span>listas</span></a></li>
         <li><a href="posgradosybecas.html#calendario">Calendario <span>2027</span></a></li>
-      </ol>
+      </ul>
     </section>
 
     <section class="folder-panel" id="c-plantillas" hidden>
       <div>
-        <h2>Plantillas para aplicar</h2>
-        <p class="desc">Copia, llena los espacios marcados y adapta a cada programa.</p>
+        <h2>Kit para aplicar</h2>
+        <p class="desc">Copia, adapta, envía.</p>
         <div class="stats"><div><b>4</b>plantillas</div><div><b>ES · EN</b>idiomas</div></div>
-        <a class="btn" href="plantillas-posgrado.html">Abrir plantillas &rarr;</a>
+        <a class="btn" href="plantillas-posgrado.html">Abrir &rarr;</a>
       </div>
-      <ol class="contents">
+      <ul class="contents plain">
         <li><a href="plantillas-posgrado.html#cv">CV académico <span>de clínica a CV</span></a></li>
         <li><a href="plantillas-posgrado.html#correo">Correo a un posible asesor <span>ES · EN</span></a></li>
         <li><a href="plantillas-posgrado.html#documentos">Lista de documentos <span>checklist</span></a></li>
-      </ol>
+      </ul>
     </section>
 
     <section class="folder-panel" id="c-historia" hidden>
       <div>
-        <h2>De la clínica a la investigación</h2>
-        <p class="desc">De la consulta a una maestría en epidemiología en Suiza: rutas, costos y trabas.</p>
-        <div class="stats"><div><b>4</b>etapas</div><div><b>6 min</b>lectura</div></div>
+        <h2>Mi salto de la clínica a la investigación</h2>
+        <p class="desc">Lo que costó y lo que haría igual.</p>
+        <div class="stats"><div><b>6 min</b>lectura</div></div>
         <a class="btn" href="clinica-investigacion.html">Leer &rarr;</a>
       </div>
-      <ol class="contents">
+      <ul class="contents plain">
         <li><a href="clinica-investigacion.html#camino">El camino <span>2016 – 2026</span></a></li>
         <li><a href="clinica-investigacion.html#donde">Dónde se investiga</a></li>
         <li><a href="clinica-investigacion.html#pago">Cómo se paga</a></li>
         <li><a href="clinica-investigacion.html#trabas">Trabas que nadie menciona</a></li>
-      </ol>
+      </ul>
     </section>
   </section>
 
   <section class="about" id="sobre">
-    <span class="n">04</span>
-    <p>Steph. <span>Médica veterinaria. Maestría en Epidemiología en Suiza, con tesis en enfermedades transmitidas por vectores.</span></p>
+    <h2>Sobre mí</h2>
+    <p>Médica veterinaria zootecnista con maestría en Epidemiología en Suiza. Aquí guardo los recursos que comparto: guías, plantillas e historias.</p>
   </section>
 </main>
 
 <div class="footer-word" aria-hidden="true">Recursos</div>
 <footer class="site-footer" style="margin-top:24px">
-  <span>&copy; 2026 Steph · stephzavla</span>
-  <span>Fechas y montos revisados en dic 2026. Confirma en la fuente oficial antes de aplicar.</span>
+  <span>&copy; 2026 Stephanie Zavala</span>
+  <span>Confirma fechas y montos en la fuente oficial antes de aplicar.</span>
 </footer>
 <script src="assets/folders.js"></script>
 </body>

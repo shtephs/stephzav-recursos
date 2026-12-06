@@ -616,3 +616,22 @@ details.drawer > summary { grid-template-columns: 1fr; }
 .pdf-info .how { margin: 14px 0 0; padding: 0; list-style: none; font-size: 14px; color: var(--ink-2); }
 .pdf-info .how li { padding: 6px 0; border-top: 1px solid var(--rule); }
 .pdf-info .how-label { display: block; margin-top: 18px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); }
+
+/* v6 (Dec 6 2026): icy blue #BDE2FF, black and white only.
+   Folders and their opened windows are blue; buttons are white with black text and outline. */
+:root { --blue: #bde2ff; --blue-soft: #e4f2ff; --stone: #e4f2ff; --stone-soft: #f2f9ff; --burgundy: #000000; --folder-blue: #bde2ff; --folder-stone: #bde2ff; }
+.folder, .folder.stone, .folder.light, .folder.dark { --c: #bde2ff; --cb: #a3d4fa; }
+.folder .back::before { background: #a3d4fa; }
+.folder .sheet { background: #ffffff; }
+.folder .front::after { background: #000000; }
+.folder-panel { background: #bde2ff; border-top: 0; border-radius: 6px; padding: 32px; }
+.folder-panel .contents, .folder-panel .contents li { border-color: rgba(0,0,0,.18); }
+details.drawer, details.drawer:nth-of-type(even) { --c: #bde2ff; --soft: #e4f2ff; }
+details.drawer > summary { box-shadow: none; }
+details.drawer > summary::before { background: #bde2ff; }
+details.drawer > summary::after { background: #000000; }
+details.drawer > .drawer-body { background: #bde2ff; border-color: #bde2ff; }
+details.drawer > .drawer-body .pdf-card, details.drawer > .drawer-body .pdf-info .how li { border-color: rgba(0,0,0,.18); }
+.btn, .btn.ghost { background: #ffffff; color: #000000; box-shadow: inset 0 0 0 1px #000000; }
+.btn:hover, .btn.ghost:hover { background: #000000; color: #ffffff; box-shadow: inset 0 0 0 1px #000000; }
+details.drawer .beca-detail, details.drawer .ph { background: #ffffff; }

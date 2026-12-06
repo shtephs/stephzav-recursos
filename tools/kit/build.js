@@ -1,6 +1,6 @@
 // Builds the editable Word templates of "Kit para aplicar".
-// Style: a scientific article. Sans display titles, serif body, mono metadata,
-// running heads and folios, margin notes; brown, sky blue and burgundy from the website.
+// Style: a scientific article in black and white, in the website's font (Helvetica Neue,
+// the fallback for Apple's system font): running heads, folios, margin notes, hairline rules.
 // Run from the repo root via: sh tools/kit/previews.sh
 const fs = require('fs');
 const path = require('path');
@@ -16,8 +16,8 @@ const out = path.join(root, 'assets/kit');
 fs.mkdirSync(out, { recursive: true });
 
 // ---------- design tokens --------------------------------------------------------
-const SANS = 'Arial', SERIF = 'Georgia', MONO = 'Courier New';
-const BROWN = '2D120D', BLUE = 'CDE3E8', BLUE_SOFT = 'EBF4F6', BURG = '6B0B0C', GREY = '6B6B6B', RULE = 'C9C2BC';
+const SANS = 'Helvetica Neue', SERIF = 'Helvetica Neue', MONO = 'Helvetica Neue';
+const BROWN = '000000', BURG = '000000', GREY = '6B6B6B', RULE = 'BFBFBF';
 const AUTHOR = 'Stephanie Zavala';
 const TOTAL = '05';
 const W = 12240, H = 15840, M = 1080, CW = W - 2 * M;     // US Letter, 0.75 in margins
@@ -58,7 +58,7 @@ const table = (rows, widths, o = {}) => new Table({
 const page = { size: { width: W, height: H }, margin: { top: 1150, bottom: 1000, left: M, right: M, header: 560, footer: 500 } };
 const numbering = { config: [
   { reference: 'dash', levels: [{ level: 0, format: LevelFormat.BULLET, text: '–', alignment: AlignmentType.LEFT,
-    style: { paragraph: { indent: { left: 280, hanging: 240 } }, run: { font: SERIF, color: BURG } } }] },
+    style: { paragraph: { indent: { left: 280, hanging: 240 } }, run: { font: SERIF } } }] },
 ] };
 // Running head: mono, small, brown hairline under it.
 const runningHead = (left, right) => new Header({ children: [tab(mono(left, { size: 14 }), mono(right, { size: 14 }), { border: { bottom: ln(4, BROWN, 6) } })] });
@@ -71,8 +71,8 @@ const runningFoot = (left) => new Footer({ children: [P([
 // Title block, like the opening of an article: big sans title, italic serif deck, mono metadata band.
 function titleBlock(title, deck, meta) {
   return [
-    P(sans(title, { size: 64, color: BROWN }), { line: 0, after: 140 }),
-    ...(deck ? [P(R(deck, { italics: true, size: 22, color: '333333' }), { after: 220, line: 300 })] : []),
+    P(sans(title, { size: 52 }), { line: 0, after: 120 }),
+    ...(deck ? [P(R(deck, { size: 21, color: '333333' }), { after: 220, line: 300 })] : []),
     table([new TableRow({ children: meta.map((m, i) => cell([P(mono(m, { size: 14 }), { after: 0, align: i === meta.length - 1 ? AlignmentType.RIGHT : AlignmentType.LEFT })],
       Math.floor(CW / meta.length), { mt: 70, mb: 70 })) })], meta.map(() => Math.floor(CW / meta.length)),
       { borders: { ...NB, top: ln(8, BROWN), bottom: ln(2, BROWN) } }),
@@ -80,8 +80,7 @@ function titleBlock(title, deck, meta) {
   ];
 }
 // Section head: burgundy mono number, sans small caps label, hairline.
-const sectionHead = (n, label, o = {}) => P([...mono(`(${n})`, { size: 15, color: BURG, bold: true }), new TextRun({ text: '   ' }),
-  ...sans(label, { size: 16, bold: true, cs: 30, caps: true })], { border: { bottom: ln(2, RULE, 4) }, before: o.before ?? 260, after: 140, keepNext: true });
+const sectionHead = (n, label, o = {}) => P([...sans(label, { size: 16, bold: true, cs: 30, caps: true })], { border: { bottom: ln(2, RULE, 4) }, before: o.before ?? 260, after: 140, keepNext: true });
 // Two-column row: mono margin note on the left, content on the right.
 const MARGIN = 2100, BODY = CW - MARGIN;
 const marginRow = (note, children, o = {}) => new TableRow({ cantSplit: o.cantSplit ?? true, children: [
@@ -94,19 +93,19 @@ const marginTable = (rows) => table(rows, [MARGIN, BODY]);
 const segText = (segs) => segs.map((s) => (s.ph ? `[${s.t}]` : s.t)).join('').replace(/\s+/g, ' ').trim();
 function instructionsPage(num, title, deck, blocks) {
   const inner = [
-    tab(mono(`KIT PARA APLICAR · PLANTILLA (${num}) DE ${TOTAL}`, { size: 14, cs: 10 }), mono('BORRA ESTA PÁGINA ANTES DE USAR TU DOCUMENTO', { size: 13, color: BURG, bold: true }), { width: CW - 720, after: 360 }),
+    tab(mono(`KIT PARA APLICAR · PLANTILLA (${num}) DE ${TOTAL}`, { size: 14, cs: 10 }), mono('BORRA ESTA PÁGINA ANTES DE USAR TU DOCUMENTO', { size: 13, bold: true }), { width: CW - 720, after: 360 }),
     P(sans('Instrucciones', { size: 18, bold: true, cs: 40, caps: true }), { after: 60 }),
-    P(sans(title, { size: 56, color: BROWN }), { line: 0, after: 160 }),
-    P(R(deck, { italics: true, size: 20 }), { after: 200, line: 290 }),
+    P(sans(title, { size: 48 }), { line: 0, after: 140 }),
+    P(R(deck, { size: 20 }), { after: 200, line: 290 }),
   ];
   blocks.forEach((b, bi) => {
-    inner.push(P([...mono(`(${String.fromCharCode(97 + bi)})`, { size: 15, color: BURG, bold: true }), new TextRun({ text: '  ' }), ...sans(b.t, { size: 16, bold: true, cs: 30, caps: true })],
+    inner.push(P([...sans(b.t, { size: 16, bold: true, cs: 30, caps: true })],
       { border: { bottom: ln(4, BROWN, 4) }, before: 160, after: 60, keepNext: true }));
     if (b.steps) {
       inner.push(table(b.steps.map((s, i) => new TableRow({ cantSplit: true, children: [
-        cell([P(mono(String(i + 1).padStart(2, '0'), { size: 16, color: BROWN, bold: true }), { after: 0 })], 620, { mt: 60, mb: 60, borders: { ...NB, bottom: ln(2, 'A9C6CD') } }),
+        cell([P(mono(String(i + 1).padStart(2, '0'), { size: 16, color: BROWN, bold: true }), { after: 0 })], 620, { mt: 60, mb: 60, borders: { ...NB, bottom: ln(2, RULE) } }),
         cell([P(sans(s[0], { size: 18, bold: true }), { after: 10 }), ...(s[1] ? [P(R(s[1], { size: 18 }), { after: 0, line: 260 })] : [])],
-          CW - 720 - 620, { mt: 60, mb: 60, borders: { ...NB, bottom: ln(2, 'A9C6CD') } }),
+          CW - 720 - 620, { mt: 60, mb: 60, borders: { ...NB, bottom: ln(2, RULE) } }),
       ] })), [620, CW - 720 - 620]));
     } else {
       b.items.forEach((t) => inner.push(P(R(t, { size: 18 }), { num: 'dash', after: 20, line: 260 })));
@@ -114,8 +113,8 @@ function instructionsPage(num, title, deck, blocks) {
   });
   inner.push(P(mono(`Plantilla de ${AUTHOR}. Úsala y adáptala para tu aplicación.`, { size: 13, color: '333333' }), { before: 280, after: 0 }));
   return [
-    table([new TableRow({ children: [cell(inner, CW, { fill: BLUE_SOFT, mt: 360, mb: 360, ml: 360, mr: 360,
-      borders: { top: ln(24, BROWN), bottom: NONE, left: NONE, right: NONE } })] })], [CW]),
+    table([new TableRow({ children: [cell(inner, CW, { mt: 360, mb: 360, ml: 360, mr: 360,
+      borders: { top: ln(8), bottom: ln(8), left: ln(8), right: ln(8) } })] })], [CW]),
     new Paragraph({ children: [new PageBreak()] }),
   ];
 }
@@ -141,8 +140,8 @@ function cv() {
   let n = 0;
   const sec = (label, rows) => [sectionHead(String(++n).padStart(2, '0'), label), marginTable(rows)];
   const main = [
-    P(sans('[Nombre Apellido]', { size: 64, color: BROWN }), { line: 0, after: 100 }),
-    P(R('Médica Veterinaria Zootecnista · [Interés principal, en pocas palabras]', { italics: true, size: 22 }), { after: 200 }),
+    P(sans('[Nombre Apellido]', { size: 52 }), { line: 0, after: 80 }),
+    P(R('Médica Veterinaria Zootecnista · [Interés principal, en pocas palabras]', { size: 21, color: '333333' }), { after: 200 }),
     table([new TableRow({ children: ['[correo@dominio.com]', '[+52 000 000 0000]', '[Ciudad, País]', 'ORCID [0000-0000-0000-0000]'].map((t, i, a) =>
       cell([P(mono(t, { size: 14 }), { after: 0, align: i === a.length - 1 ? AlignmentType.RIGHT : AlignmentType.LEFT })], Math.floor(CW / 4), { mt: 70, mb: 70 })) })],
       [0, 0, 0, 0].map(() => Math.floor(CW / 4)), { borders: { ...NB, top: ln(8, BROWN), bottom: ln(2, BROWN) } }),
@@ -195,13 +194,13 @@ function motivos() {
   ];
   const main = [
     ...titleBlock('Carta de motivos', 'Solicitud de ingreso a [nombre del programa], [universidad].', ['[NOMBRE APELLIDO]', '[CIUDAD], [DÍA DE MES DE AÑO]', 'INGRESO [FECHA]']),
-    marginTable([
-      marginRow('Para', [P(sans('Comité de admisión', { size: 20, bold: true }), { after: 0 }), P(R('[Nombre del programa], [Universidad]', { size: 20 }), { after: 0 })], { mb: 280 }),
-      marginRow('', [P(R('Estimado comité:', { size: 21 }), { after: 0 })], { mb: 140 }),
-      ...paras.map(([note, t]) => marginRow(note, [P(R(t, { size: 21 }), { after: 0, line: 320, align: AlignmentType.JUSTIFIED })], { noteColor: BURG, mb: 180 })),
-      marginRow('', [P(R('Atentamente,', { size: 21 }), { after: 560 }), P(sans('[Nombre Apellido]', { size: 20, bold: true }), { after: 0 }),
-        P(R('Médica Veterinaria Zootecnista · [correo@dominio.com]', { size: 18, italics: true, color: '333333' }), { after: 0 })], { mt: 160 }),
-    ]),
+    P(sans('Comité de admisión', { size: 20, bold: true }), { after: 0 }),
+    P(R('[Nombre del programa], [Universidad]', { size: 20 }), { after: 360 }),
+    P(R('Estimado comité:', { size: 21 }), { after: 200 }),
+    ...paras.map(([, t]) => P(R(t, { size: 21 }), { after: 200, line: 320, align: AlignmentType.JUSTIFIED })),
+    P(R('Atentamente,', { size: 21 }), { before: 120, after: 560 }),
+    P(sans('[Nombre Apellido]', { size: 20, bold: true }), { after: 0 }),
+    P(R('Médica Veterinaria Zootecnista · [correo@dominio.com]', { size: 18, color: '333333' }), { after: 0 }),
   ];
   return { file: 'carta-motivos', doc: makeDoc({ title: 'Carta de motivos', instr, main,
     head: runningHead('CARTA DE MOTIVOS', '[NOMBRE DEL PROGRAMA] · [UNIVERSIDAD]'), foot: runningFoot('[Nombre Apellido] · Carta de motivos') }) };
@@ -218,9 +217,9 @@ function emails() {
     const en = i !== 1;
     return [
       ...(i ? [new Paragraph({ children: [new PageBreak()] })] : []),
-      P(mono(`(${String.fromCharCode(65 + i)})  ${t.head[0].toUpperCase()}`, { size: 15, color: BURG, bold: true, cs: 20 }), { after: 120 }),
-      P(sans(titles[i], { size: 56, color: BROWN }), { line: 0, after: 120 }),
-      P(R(t.head[1] + '.', { italics: true, size: 21, color: '333333' }), { after: 260 }),
+      P(mono(t.head[0].toUpperCase(), { size: 15, bold: true, cs: 20 }), { after: 100 }),
+      P(sans(titles[i], { size: 44 }), { line: 0, after: 100 }),
+      P(R(t.head[1] + '.', { size: 20, color: '333333' }), { after: 260 }),
       table([[en ? 'To' : 'Para', '[profesor@universidad.edu]'], [en ? 'Subject' : 'Asunto', subject], [en ? 'Attach' : 'Adjunto', i === 2 ? '—' : '[Apellido_Nombre_CV.pdf]']].map(([k, v]) => new TableRow({ children: [
         cell([P(mono(k.toUpperCase(), { size: 14, cs: 20 }), { after: 0 })], MARGIN, { mt: 80, mb: 80, borders: { ...NB, bottom: ln(2, RULE) } }),
         cell([P(R(v, { size: 20 }), { after: 0 })], BODY, { mt: 80, mb: 80, borders: { ...NB, bottom: ln(2, RULE) } }),
@@ -248,7 +247,7 @@ function cartas() {
     P(R('Tres a cinco cosas concretas que hice, con números.', { size: 18, italics: true, color: GREY }), { after: 100 }),
     marginTable([1, 2, 3, 4, 5].map((n) => marginRow(String(n).padStart(2, '0'), [P(R('[Qué hiciste, con un número: cuántos casos, muestras, personas o meses.]', { size: 20 }), { after: 0 })], { noteColor: BURG, mt: 90, mb: 90 }))),
     sectionHead('03', 'Qué quiero investigar'),
-    table([new TableRow({ children: [cell([P(R('[Tu pregunta de investigación en una o dos líneas, y por qué te importa.]', { size: 21, italics: true }), { after: 0, line: 320 })], CW, { fill: BLUE_SOFT, mt: 240, mb: 700, ml: 280, mr: 280, borders: { ...NB, left: ln(18, BROWN) } })] })], [CW]),
+    table([new TableRow({ children: [cell([P(R('[Tu pregunta de investigación en una o dos líneas, y por qué te importa.]', { size: 21, italics: true }), { after: 0, line: 320 })], CW, { mt: 200, mb: 700, ml: 0, mr: 0, borders: { ...NB, top: ln(2, RULE), bottom: ln(2, RULE) } })] })], [CW]),
   ];
   return { file: 'hoja-cartas', doc: makeDoc({ title: 'Cartas de recomendación', instr, main,
     head: runningHead('HOJA PARA CARTA DE RECOMENDACIÓN', '[NOMBRE APELLIDO]'), foot: runningFoot(`Plantilla de ${AUTHOR}`) }) };

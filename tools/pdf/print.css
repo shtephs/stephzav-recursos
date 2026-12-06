@@ -1,85 +1,55 @@
-/* Print layout for the downloadable PDFs: black and white, US Letter, portrait. */
-@page { size: Letter; margin: 1.05in 0.7in 0.75in; }
+/* Downloadable templates: black and white, US Letter, portrait. */
+@page { size: Letter; margin: 0.95in 0.7in 0.75in; }
 :root {
-  --blue: #fff; --blue-soft: #fff; --stone: #fff; --stone-soft: #fff;
-  --brown: #000; --burgundy: #000; --cocoa: #000;
-  --rule: #cfcfcf; --rule-strong: #000;
-  --ink-2: #3a3a3a; --ink-3: #555;
   --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", Inter, "Helvetica Neue", Arial, sans-serif;
-  --font-mono: ui-monospace, "SF Mono", Menlo, "JetBrains Mono", monospace;
+  --mono: ui-monospace, "SF Mono", Menlo, "JetBrains Mono", monospace;
 }
-html, body { background: #fff; color: #000; }
-body { font-size: 9.6pt; line-height: 1.5; }
-.site-nav, .rings, .skip, .drawer-bar, .drawer-tools, .site-footer, .footer-word,
-.page-body > header, .section-header, .chev, script { display: none !important; }
-.page-body { max-width: none; padding: 0; margin: 0; }
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: #fff; color: #000; font-family: var(--font); font-size: 9.5pt; line-height: 1.5; -webkit-font-smoothing: antialiased; }
 a { color: #000; }
+.title { font-size: 40pt; font-weight: 400; letter-spacing: -0.035em; line-height: 1; max-width: 5.6in; margin-bottom: 0.65in; }
+.meta { display: grid; grid-template-columns: 30% 1fr; border-top: 1px solid #000; padding-top: 8pt; margin-bottom: 22pt; font-family: var(--mono); font-size: 8pt; letter-spacing: .04em; }
+.meta span:last-child { text-transform: none; }
+.grid { display: grid; grid-template-columns: 30% 1fr; }
+.side { padding-right: 16pt; font-size: 7.8pt; line-height: 1.45; }
+.side h4 { font-size: 7pt; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; margin: 0 0 4pt; }
+.side h4:not(:first-child) { margin-top: 14pt; }
+.side ul, .side ol { list-style: none; }
+.side li { padding: 3pt 0; border-top: 1px solid #ddd; }
+.side p { margin-bottom: 6pt; }
+.main { min-width: 0; }
+.page-break { break-before: page; }
+.ph { border-bottom: 1px dotted #000; padding: 0 1px; font-weight: 500; }
+.label { font-family: var(--mono); font-size: 7.5pt; letter-spacing: .08em; text-transform: uppercase; display: block; margin-bottom: 8pt; }
+.label small { text-transform: none; letter-spacing: 0; font-size: 7.5pt; color: #444; margin-left: 8pt; }
 
-/* Cover */
-.p-cover { height: 8.9in; display: flex; flex-direction: column; justify-content: space-between; break-after: page; }
-.p-cover h1 { font-size: 58pt; font-weight: 400; letter-spacing: -0.035em; line-height: 1; max-width: 6in; }
-.p-cover .p-meta { display: grid; grid-template-columns: 30% 1fr; gap: 0 0; border-top: 1px solid #000; padding-top: 12pt; }
-.p-cover .p-meta .k { font-family: var(--font-mono); font-size: 8pt; letter-spacing: .08em; text-transform: uppercase; }
-.p-cover ol { list-style: none; font-size: 15pt; line-height: 1.45; }
-.p-cover ol li::before { content: "\2192\00a0\00a0"; }
-.p-cover .p-intro { font-size: 10.5pt; max-width: 4.6in; margin-top: 18pt; color: #000; }
+/* CV */
+.cv { white-space: pre-wrap; font-size: 9.5pt; line-height: 1.7; }
+.cv-h { display: block; font-size: 7.5pt; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; border-bottom: 1px solid #000; padding-bottom: 3pt; margin: 14pt 0 4pt; }
+.cv-h:first-child { margin-top: 0; }
 
-/* Sections */
-.p-sec { break-before: page; }
-.p-sec > h2 { font-size: 34pt; font-weight: 400; letter-spacing: -0.03em; line-height: 1.02; margin: 0 0 0.9in; max-width: 5.5in; }
-.p-body { padding-left: 30%; }
-.p-body > *:first-child { margin-top: 0; }
+/* Emails */
+.mail { white-space: pre-wrap; font-size: 10pt; line-height: 1.65; border-top: 2px solid #000; padding-top: 12pt; }
 
-/* Left-column labels, magazine sidebar style */
-.p-sub { display: grid; grid-template-columns: 30% 1fr; margin-left: -42.86%; border-top: 1px solid #000; padding-top: 10pt; margin-top: 18pt; }
-.p-sub > .p-label { font-family: var(--font-mono); font-size: 8pt; letter-spacing: .08em; text-transform: uppercase; padding-right: 14pt; }
-.p-sub > .p-label span { display: block; text-transform: none; letter-spacing: 0; color: var(--ink-2); margin-top: 2pt; }
-.continent-title { font-family: var(--font-mono); font-size: 8pt; letter-spacing: .1em; text-transform: uppercase; margin: 26pt 0 0 -42.86%; padding: 0 0 4pt; border-bottom: 2px solid #000; }
-.state-title-badge { font-family: var(--font-mono); font-size: 8pt; letter-spacing: .06em; text-transform: uppercase; color: #000; background: none !important; padding: 0; margin: 10pt 0 2pt; }
+/* Tables */
+table { width: 100%; border-collapse: collapse; font-size: 8.8pt; }
+th { text-align: left; font-size: 7pt; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; padding: 6pt 10pt 6pt 0; border-bottom: 1px solid #000; }
+td { padding: 7pt 10pt 7pt 0; border-bottom: 1px solid #ccc; vertical-align: top; }
+tr { break-inside: avoid; }
 
-/* Program cards */
-.cards { display: block; margin: 0; }
-.card { padding: 10pt 0 12pt; border-top: 1px solid var(--rule); break-inside: avoid; }
-.card-uni { font-size: 11.5pt; padding-right: 60pt; margin-bottom: 3pt; }
-.card-area { font-size: 7.5pt; margin-bottom: 4pt; color: #000; }
-.card-program, .card-note, .card-data-list, .beca-note { font-size: 9pt; }
-.card-vibe-tag { top: 10pt; font-size: 7pt; padding: 1pt 6pt; background: none !important; box-shadow: none !important; border: 1px solid #000; }
-.tag { font-size: 7.5pt; padding: 0 6pt; border-color: #999; color: #000; }
-.card-tags { margin-bottom: 6pt; }
-.card > div > br { display: none; }
-.card-link, .beca-link, .text-link { font-size: 8.5pt; }
-.card-data-list { padding: 6pt 0; margin: 6pt 0; }
-.meta-row { font-size: 8pt; color: #000; }
+/* Checklist */
+.group { break-inside: avoid; margin-bottom: 14pt; }
+.group h3 { font-size: 10pt; font-weight: 600; border-bottom: 1px solid #000; padding-bottom: 4pt; }
+.group ul { list-style: none; }
+.group li { padding: 6pt 0 6pt 18pt; border-bottom: 1px solid #ddd; position: relative; }
+.group li::before { content: ""; position: absolute; left: 0; top: 7.5pt; width: 8pt; height: 8pt; border: 1px solid #000; }
+.note { border-left: 2px solid #000; padding: 2pt 0 2pt 10pt; margin-top: 10pt; font-size: 8.8pt; break-inside: avoid; }
 
-/* Opened "más detalles" */
-.p-more { margin-top: 6pt; }
-
-/* Becas */
-.becas { border-top: 1px solid #000; }
-.beca { padding: 14pt 0; break-inside: avoid; }
-.beca-name { font-size: 15pt; }
-.beca-detail { background: none !important; border: 1px solid #000; font-size: 8pt; padding: 2pt 6pt; }
-.beca-highlight { color: #000; font-size: 9.5pt; display: block; }
-
-/* Notices and boxes */
-.notice, .notice.alt, .summary-box { background: none !important; border: 0; border-left: 2px solid #000; border-radius: 0; padding: 4pt 0 4pt 12pt; margin: 14pt 0; break-inside: avoid; }
-.block-label { font-family: var(--font-mono); font-size: 7.5pt; letter-spacing: .08em; text-transform: uppercase; }
-.req-grid { grid-template-columns: 1fr; gap: 14pt; }
-.req-card, tr, .roadmap-step, .timeline-v li { break-inside: avoid; }
-.req-list li { font-size: 9pt; padding: 5pt 0; }
-.check-list li { padding-left: 18pt; }
-.check-list li::before { top: 6.5pt; width: 9px; height: 9px; }
-table { font-size: 8.5pt; }
-th { font-size: 7pt; padding: 6pt 8pt 6pt 0; }
-td { padding: 6pt 8pt 6pt 0; }
-.table-wrap { overflow: visible; }
-.lead-p { font-size: 11pt; line-height: 1.45; margin-bottom: 12pt; }
-.template { border-radius: 0; break-inside: auto; }
-.template-head { background: none !important; border-bottom: 1px solid #000; }
-.ph { background: none; box-shadow: none; border-bottom: 1px dotted #000; border-radius: 0; padding: 0 1px; }
-h3, h4, .sub-title { font-size: 11pt; }
-.links-row a { color: #000; }
-.vibe-data, .vibe-micro, .vibe-lab, .vibe-eco, .vibe-agro { background: none; }
-.timeline-v, .dates { font-size: 9pt; }
-* { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
-.actions { display: none !important; }
+/* Fill-in sheet */
+.field { display: grid; grid-template-columns: 1.6in 1fr; align-items: end; padding: 10pt 0 3pt; border-bottom: 1px solid #000; font-size: 9pt; }
+.field b { font-weight: 500; }
+.lines { margin-top: 18pt; }
+.lines h3 { font-size: 10pt; font-weight: 600; margin-bottom: 2pt; }
+.lines p { font-size: 8.5pt; color: #333; margin-bottom: 4pt; }
+.line { display: grid; grid-template-columns: 18pt 1fr; height: 30pt; align-items: end; border-bottom: 1px solid #999; font-family: var(--mono); font-size: 8pt; }
+.blank { height: 30pt; border-bottom: 1px solid #999; }

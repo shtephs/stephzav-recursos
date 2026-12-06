@@ -603,3 +603,13 @@ details.drawer > summary { grid-template-columns: 1fr; }
 .actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
 .btn.ghost { background: none; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
 .btn.ghost:hover { background: var(--brown); color: #fff; box-shadow: none; }
+
+/* PDF preview inside a folder */
+.pdf-card { display: grid; grid-template-columns: 220px 1fr; gap: 32px; align-items: center; padding: 24px 0 32px; margin-bottom: 24px; border-bottom: 1px solid var(--rule); }
+.pdf-thumb { display: block; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.12), 0 10px 28px rgba(45,18,13,.14); transition: transform .2s ease; }
+.pdf-thumb:hover { transform: translateY(-3px); }
+.pdf-thumb img { display: block; width: 100%; height: auto; }
+.pdf-info h3 { font-size: 24px; font-weight: 400; letter-spacing: -0.02em; margin: 6px 0 4px; }
+.pdf-info p { color: var(--ink-2); font-size: 14px; }
+.pdf-info .actions { margin-top: 20px; }
+@media (max-width: 600px) { .pdf-card { grid-template-columns: 1fr; } .pdf-thumb { max-width: 240px; } }

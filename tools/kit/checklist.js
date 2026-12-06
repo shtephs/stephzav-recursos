@@ -34,7 +34,7 @@ h1 { margin-top: 28pt; font-family: var(--sans); font-size: 32pt; font-weight: 4
 .foot { position: fixed; bottom: 0; left: 0; right: 0; display: flex; justify-content: space-between; font-family: var(--mono); font-size: 6.5pt; color: #555; border-top: 1px solid var(--brown); padding-top: 4pt; }
 .foot b { color: var(--brown); font-size: 8pt; }
 </style></head><body>
-<div class="top"><span>Kit para aplicar · Plantilla (05) de 05</span><span>Imprímela y palomea lo que ya tienes</span></div>
+<div class="top"><span>Kit para aplicar · Plantilla (06) de 06</span><span>Imprímela y palomea lo que ya tienes</span></div>
 <h1>Checklist de documentos</h1>
 <p class="lead">${K.lead}</p>
 <div class="meta"><div>Programa</div><div>Fecha límite</div></div>

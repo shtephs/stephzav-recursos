@@ -19,7 +19,7 @@ fs.mkdirSync(out, { recursive: true });
 const SANS = 'Helvetica Neue', SERIF = 'Helvetica Neue', MONO = 'Helvetica Neue';
 const BROWN = '000000', BURG = '000000', GREY = '6B6B6B', RULE = 'BFBFBF';
 const AUTHOR = 'Stephanie Zavala';
-const TOTAL = '05';
+const TOTAL = '06';
 const W = 12240, H = 15840, M = 1080, CW = W - 2 * M;     // US Letter, 0.75 in margins
 const NONE = { style: BorderStyle.NONE, size: 0, color: 'FFFFFF' };
 const NB = { top: NONE, bottom: NONE, left: NONE, right: NONE, insideHorizontal: NONE, insideVertical: NONE };
@@ -172,10 +172,55 @@ function cv() {
     head: runningHead('CURRICULUM VITAE', '[NOMBRE APELLIDO]'), foot: runningFoot('[Nombre Apellido] · CV académico') }) };
 }
 
-// ---------- (02) Motivation letter --------------------------------------------------
+// ---------- (02) Writing guide for the motivation letter -----------------------------
+function guia() {
+  const write = (lines) => table(Array.from({ length: lines }, () => new TableRow({ children: [cell([P('', { after: 0 })], CW, { mt: 260, borders: { ...NB, bottom: ln(2, RULE) } })] })), [CW]);
+  const block = (n, title, why, prompts, lines) => [
+    P([...mono(n, { size: 15, bold: true }), new TextRun({ text: '    ' }), ...sans(title, { size: 30 })], { before: 360, after: 80, keepNext: true, border: { bottom: ln(6) } }),
+    P(R(why, { size: 19, color: '333333' }), { after: 120, keepNext: true }),
+    ...prompts.map((t) => P(R(t, { size: 19 }), { num: 'dash', after: 30, line: 270, keepNext: true })),
+    write(lines),
+  ];
+  const main = [
+    tab(mono(`KIT PARA APLICAR · PLANTILLA (02) DE ${TOTAL}`, { size: 14, cs: 10 }), mono('PARA TI, NO SE ENVÍA', { size: 13, bold: true }), { after: 480 }),
+    P(sans('Guía para empezar a escribir', { size: 52 }), { line: 0, after: 160 }),
+    P(R('La carta de motivación es de lo más importante en una aplicación. Al comité de investigación o de trabajo le interesa saber quién eres, por qué te interesa y qué quieres lograr o hacer después. Contesta estas tres preguntas con tus palabras; cada respuesta se vuelve un párrafo de tu carta.', { size: 21 }), { after: 240, line: 320 }),
+    table([new TableRow({ children: [cell([
+      P(sans('No uses IA para esto', { size: 16, bold: true, cs: 30, caps: true }), { after: 60 }),
+      P(R('Las cartas hechas con IA son genéricas y el comité lo nota. Lo que hace única tu carta son tus casos, tus números y tus razones.', { size: 20 }), { after: 0 }),
+    ], CW, { mt: 200, mb: 200, ml: 240, mr: 240, borders: { top: ln(8), bottom: ln(8), left: ln(8), right: ln(8) } })] })], [CW]),
+    ...block('01', 'Quién eres', 'Tu formación y lo que ya sabes hacer.', [
+      'Qué estudiaste, dónde y cuándo.',
+      'Un caso, un momento o un problema de tu trabajo que te dejó una pregunta. Uno basta.',
+      'Dos o tres logros con números: cuántos casos, muestras, personas o meses.',
+    ], 6),
+    ...block('02', 'Por qué te interesa', 'Por qué este programa y no cualquier otro.', [
+      'Dos cosas concretas del programa: una línea de investigación, un profesor o grupo, un curso, un laboratorio.',
+      'Cómo se conecta con la pregunta que te dejó tu experiencia.',
+    ], 5),
+    ...block('03', 'Qué quieres lograr después', 'Lo que quieres investigar y hacia dónde vas.', [
+      'Tu pregunta de investigación en una línea. No tiene que ser definitiva, pero sí concreta.',
+      'Dónde te ves al terminar y cómo te ayuda este programa a llegar ahí.',
+    ], 5),
+    P(sans('De la guía a tu carta', { size: 16, bold: true, cs: 30, caps: true }), { before: 400, after: 100, border: { bottom: ln(6) }, keepNext: true }),
+    ...[
+      'Lee la convocatoria completa: extensión, idioma y preguntas que pidan contestar. Si hacen preguntas concretas, respóndelas en ese orden.',
+      'Abre la plantilla de carta de motivación y pasa cada respuesta a su párrafo.',
+      'Una página, salvo que pidan otra cosa. Léela en voz alta, quita lo que se repita y pide a alguien que la lea antes de enviarla.',
+    ].map((t) => P(R(t, { size: 19 }), { num: 'dash', after: 40, line: 280 })),
+  ];
+  const doc = new Document({
+    creator: AUTHOR, title: 'Guía para empezar a escribir', description: `Plantilla de ${AUTHOR} · Kit para aplicar`,
+    styles: { default: { document: { run: { font: SERIF, size: 21 } } } }, numbering,
+    sections: [{ properties: { page }, headers: { default: runningHead('GUÍA PARA EMPEZAR A ESCRIBIR', 'CARTA DE MOTIVACIÓN') }, footers: { default: runningFoot(`Plantilla de ${AUTHOR}`) }, children: main }],
+  });
+  return { file: 'guia-escribir', doc };
+}
+
+// ---------- (03) Motivation letter --------------------------------------------------
 function motivos() {
-  const instr = instructionsPage('02', 'Carta de motivación',
-    'La carta de motivación cuenta por qué quieres este programa y por qué tiene sentido para ti. Antes de escribirla, contesta estas preguntas en una hoja aparte. Cada respuesta se vuelve un párrafo de la carta.',
+  const instr = instructionsPage('03', 'Carta de motivación',
+    'Es de lo más importante de tu aplicación: al comité le interesa saber quién eres, por qué te interesa y qué quieres lograr después. Antes de escribirla, llena la Guía para empezar a escribir. Las cartas hechas con IA son genéricas: no uses IA para esto.',
     [{ t: 'Qué escribir, paso a paso', steps: [
       ['Lee la convocatoria completa', 'Subraya la extensión, el idioma y cualquier pregunta que pidan contestar. Si hacen preguntas concretas, respóndelas en ese orden.'],
       ['¿Por qué este programa?', 'Anota dos cosas concretas: una línea de investigación, un profesor o grupo, un curso, un laboratorio. Nada que sirva para cualquier universidad.'],
@@ -206,7 +251,7 @@ function motivos() {
     head: runningHead('CARTA DE MOTIVACIÓN', '[NOMBRE DEL PROGRAMA] · [UNIVERSIDAD]'), foot: runningFoot('[Nombre Apellido] · Carta de motivación') }) };
 }
 
-// ---------- (03) Emails ------------------------------------------------------------
+// ---------- (04) Emails ------------------------------------------------------------
 function emails() {
   const c = K.correo;
   const titles = ['Primer correo', 'Primer correo', 'Seguimiento'];
@@ -228,15 +273,15 @@ function emails() {
       marginTable(paras.map((ls) => marginRow('', [P(ls.flatMap((l, j) => [...(j ? [new TextRun({ break: 1 })] : []), ...R(l, { size: 21 })]), { after: 0, line: 320 })], { mb: 200 }))),
     ];
   });
-  const instr = instructionsPage('03', 'Correo a un posible asesor', c.lead, c.lists.map((l) => ({ t: l.t, items: l.items.map(segText) })));
+  const instr = instructionsPage('04', 'Correo a un posible asesor', c.lead, c.lists.map((l) => ({ t: l.t, items: l.items.map(segText) })));
   return { file: 'correo-asesor', doc: makeDoc({ title: 'Correo a un posible asesor', instr, main,
     head: runningHead('CORRESPONDENCIA', 'CORREO A UN POSIBLE ASESOR'), foot: runningFoot('Copia el texto en tu correo y borra lo que no uses') }) };
 }
 
-// ---------- (04) Referee sheet -------------------------------------------------------
+// ---------- (05) Referee sheet -------------------------------------------------------
 function cartas() {
   const c = K.cartas;
-  const instr = instructionsPage('04', 'Cartas de recomendación', c.lead + ' Llena la hoja de la siguiente página y mándasela a quien te recomienda junto con tu CV.',
+  const instr = instructionsPage('05', 'Cartas de recomendación', c.lead + ' Llena la hoja de la siguiente página y mándasela a quien te recomienda junto con tu CV.',
     [{ t: 'Cómo pedirla', steps: c.steps.map((s) => [s.t, s.d]) }]);
   const field = (k, v) => marginRow(k.toUpperCase(), [P(R(v, { size: 20 }), { after: 0 })], { mt: 110, mb: 110 });
   const main = [
@@ -254,7 +299,7 @@ function cartas() {
 }
 
 (async () => {
-  for (const d of [cv(), motivos(), emails(), cartas()]) {
+  for (const d of [cv(), guia(), motivos(), emails(), cartas()]) {
     fs.writeFileSync(path.join(out, d.file + '.docx'), await Packer.toBuffer(d.doc));
     console.log('wrote', d.file + '.docx');
   }

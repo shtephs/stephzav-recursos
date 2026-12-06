@@ -1,0 +1,1286 @@
+{
+ "cv": {
+  "lead": "Tu CV para un posgrado no es el mismo que usas para buscar trabajo en clínica. Aquí la idea es mostrar que puedes investigar: lo que estudiaste, con qué datos has trabajado, qué has escrito y qué sabes hacer. Tu experiencia clínica cuenta, solo hay que contarla de otra forma.",
+  "lists": [
+   {
+    "t": "Forma",
+    "items": [
+     [
+      {
+       "t": "Lo más reciente primero."
+      }
+     ],
+     [
+      {
+       "t": "Dos páginas para maestría y dos o tres para doctorado, si la convocatoria no pide otra cosa. El DAAD, por ejemplo, pide máximo tres."
+      }
+     ],
+     [
+      {
+       "t": "En Reino Unido, Estados Unidos y Canadá no se pone foto, edad ni estado civil."
+      }
+     ],
+     [
+      {
+       "t": "Guárdalo en PDF con tu nombre: "
+      },
+      {
+       "t": "Apellido_Nombre_CV.pdf"
+      },
+      {
+       "t": "."
+      }
+     ]
+    ]
+   },
+   {
+    "t": "Qué incluir",
+    "items": [
+     [
+      {
+       "t": "Tu promedio con la escala (por ejemplo, 8.7 de 10)."
+      }
+     ],
+     [
+      {
+       "t": "Tu ORCID, aunque todavía no publiques. Es gratis."
+      }
+     ],
+     [
+      {
+       "t": "Programas y técnicas que sí manejas: R, Excel, QGIS, PCR, lo que aplique."
+      }
+     ],
+     [
+      {
+       "t": "Números en vez de adjetivos: \"atendí 1,200 consultas\" dice más que \"amplia experiencia\"."
+      }
+     ],
+     [
+      {
+       "t": "Idiomas con nivel y certificado, si lo tienes."
+      }
+     ]
+    ]
+   }
+  ],
+  "table": {
+   "head": [
+    "Lo que hiciste",
+    "Cómo escribirlo",
+    "Lo que muestra"
+   ],
+   "rows": [
+    [
+     [
+      {
+       "t": "Llevar expedientes"
+      }
+     ],
+     [
+      {
+       "t": "\"Registré y organicé datos de "
+      },
+      {
+       "t": "N",
+       "ph": true
+      },
+      {
+       "t": " pacientes en "
+      },
+      {
+       "t": "programa",
+       "ph": true
+      },
+      {
+       "t": "\""
+      }
+     ],
+     [
+      {
+       "t": "Manejo de datos"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Notar varios casos parecidos"
+      }
+     ],
+     [
+      {
+       "t": "\"Identifiqué casos de "
+      },
+      {
+       "t": "enfermedad",
+       "ph": true
+      },
+      {
+       "t": " en "
+      },
+      {
+       "t": "zona",
+       "ph": true
+      },
+      {
+       "t": " y los reporté a "
+      },
+      {
+       "t": "autoridad",
+       "ph": true
+      },
+      {
+       "t": "\""
+      }
+     ],
+     [
+      {
+       "t": "Vigilancia"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Mandar muestras al laboratorio"
+      }
+     ],
+     [
+      {
+       "t": "\"Tomé y envié "
+      },
+      {
+       "t": "N",
+       "ph": true
+      },
+      {
+       "t": " muestras para diagnóstico de "
+      },
+      {
+       "t": "patógeno",
+       "ph": true
+      },
+      {
+       "t": "\""
+      }
+     ],
+     [
+      {
+       "t": "Muestreo"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Campañas de vacunación o esterilización"
+      }
+     ],
+     [
+      {
+       "t": "\"Coordiné una campaña de "
+      },
+      {
+       "t": "N",
+       "ph": true
+      },
+      {
+       "t": " animales con "
+      },
+      {
+       "t": "N",
+       "ph": true
+      },
+      {
+       "t": " personas\""
+      }
+     ],
+     [
+      {
+       "t": "Trabajo de campo"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Presentar casos"
+      }
+     ],
+     [
+      {
+       "t": "\"Presenté el caso "
+      },
+      {
+       "t": "título",
+       "ph": true
+      },
+      {
+       "t": " en "
+      },
+      {
+       "t": "evento, año",
+       "ph": true
+      },
+      {
+       "t": "\""
+      }
+     ],
+     [
+      {
+       "t": "Comunicación"
+      }
+     ]
+    ],
+    [
+     [
+      {
+       "t": "Tesis de licenciatura"
+      }
+     ],
+     [
+      {
+       "t": "Título, asesor, método y resultado en dos líneas"
+      }
+     ],
+     [
+      {
+       "t": "Investigación"
+      }
+     ]
+    ]
+   ]
+  },
+  "tpl": {
+   "head": [
+    "CV académico · plantilla",
+    "En inglés usa las mismas secciones"
+   ],
+   "lines": [
+    [],
+    [
+     {
+      "t": "Datos de contacto",
+      "h": true
+     }
+    ],
+    [
+     {
+      "t": "Nombre Apellido",
+      "ph": true
+     },
+     {
+      "t": ", MVZ"
+     }
+    ],
+    [
+     {
+      "t": "Ciudad, País",
+      "ph": true
+     },
+     {
+      "t": " · "
+     },
+     {
+      "t": "correo@dominio.com",
+      "ph": true
+     },
+     {
+      "t": " · "
+     },
+     {
+      "t": "+52 …",
+      "ph": true
+     }
+    ],
+    [
+     {
+      "t": "ORCID: "
+     },
+     {
+      "t": "0000-0000-0000-0000",
+      "ph": true
+     },
+     {
+      "t": " · LinkedIn o página personal (opcional)"
+     }
+    ],
+    [],
+    [
+     {
+      "t": "Interés de investigación",
+      "h": true
+     }
+    ],
+    [
+     {
+      "t": "2 o 3 líneas sobre el problema que te interesa. Ej.: \"Epidemiología de enfermedades zoonóticas en sistemas de producción de pequeña escala, con énfasis en "
+     },
+     {
+      "t": "tema",
+      "ph": true
+     },
+     {
+      "t": ".\""
+     }
+    ],
+    [],
+    [
+     {
+      "t": "Formación académica",
+      "h": true
+     }
+    ],
+    [
+     {
+      "t": "Año–Año",
+      "ph": true
+     },
+     {
+      "t": "   Médico Veterinario Zootecnista, "
+     },
+     {
+      "t": "Universidad",
+      "ph": true
+     },
+     {
+      "t": ", "
+     },
+     {
+      "t": "País",
+      "ph": true
+     }
+    ],
+    [
+     {
+      "t": "              Promedio: "
+     },
+     {
+      "t": "8.7/10",
+      "ph": true
+     },
+     {
+      "t": " · Tesis: \""
+     },
+     {
+      "t": "Título",
+      "ph": true
+     },
+     {
+      "t": "\". Asesor(a): "
+     },
+     {
+      "t": "Nombre",
+      "ph": true
+     }
+    ],
+    [
+     {
+      "t": "Año",
+      "ph": true
+     },
+     {
+      "t": "         Diplomado / curso relevante, "
+     },
+     {
+      "t": "Institución",
+      "ph": true
+     },
+     {
+      "t": " ("
+     },
+     {
+      "t": "N",
+      "ph": true
+     },
+     {
+      "t": " horas)"
+     }
+    ],
+    [],
+    [
+     {
+      "t": "Experiencia en investigación",
+      "h": true
+     }
+    ],
+    [
+     {
+      "t": "Año–Año",
+      "ph": true
+     },
+     {
+      "t": " "
+     },
+     {
+      "t": "Rol",
+      "ph": true
+     },
+     {
+      "t": ", "
+     },
+     {
+      "t": "Laboratorio o proyecto",
+      "ph": true
+     },
+     {
+      "t": ", "
+     },
+     {
+      "t": "Institución",
+      "ph": true
+     }
+    ],
+    [
+     {
+      "t": "              • Qué hiciste, con qué método y cuántos datos o muestras"
+     }
+    ],
+    [
+     {
+      "t": "              • Resultado concreto (presentación, reporte, base de datos)"
+     }
+    ],
+    [],
+    [
+     {
+      "t": "Experiencia profesional",
+      "h": true
+     }
+    ],
+    [
+     {
+      "t": "Año–Año",
+      "ph": true
+     },
+     {
+      "t": "   Médica Veterinaria, "
+     },
+     {
+      "t": "Clínica / empresa",
+      "ph": true
+     },
+     {
+      "t": ", "
+     },
+     {
+      "t": "Ciudad",
+      "ph": true
+     }
+    ],
+    [
+     {
+      "t": "              • Usa la tabla de arriba para describir lo que hiciste"
+     }
+    ],
+    [],
+    [
+     {
+      "t": "Publicaciones y presentaciones",
+      "h": true
+     }
+    ],
+    [
+     {
+      "t": "Apellido N",
+      "ph": true
+     },
+     {
+      "t": ", "
+     },
+     {
+      "t": "Coautores",
+      "ph": true
+     },
+     {
+      "t": ". ("
+     },
+     {
+      "t": "Año",
+      "ph": true
+     },
+     {
+      "t": "). "
+     },
+     {
+      "t": "Título",
+      "ph": true
+     },
+     {
+      "t": ". "
+     },
+     {
+      "t": "Revista o congreso",
+      "ph": true
+     },
+     {
+      "t": ". DOI si existe"
+     }
+    ],
+    [
+     {
+      "t": "Si no tienes: carteles, sesiones de caso o reportes técnicos. Si no hay nada, omite la sección."
+     }
+    ],
+    [],
+    [
+     {
+      "t": "Becas, premios y distinciones",
+      "h": true
+     }
+    ],
+    [
+     {
+      "t": "Año",
+      "ph": true
+     },
+     {
+      "t": " "
+     },
+     {
+      "t": "Nombre",
+      "ph": true
+     },
+     {
+      "t": ", "
+     },
+     {
+      "t": "Institución que lo otorga",
+      "ph": true
+     }
+    ],
+    [],
+    [
+     {
+      "t": "Habilidades técnicas",
+      "h": true
+     }
+    ],
+    [
+     {
+      "t": "Análisis de datos: "
+     },
+     {
+      "t": "R, SPSS, Excel avanzado",
+      "ph": true
+     }
+    ],
+    [
+     {
+      "t": "Laboratorio: "
+     },
+     {
+      "t": "PCR, ELISA, necropsia, microbiología",
+      "ph": true
+     }
+    ],
+    [
+     {
+      "t": "SIG / campo: "
+     },
+     {
+      "t": "QGIS, muestreo en granja",
+      "ph": true
+     }
+    ],
+    [],
+    [
+     {
+      "t": "Idiomas",
+      "h": true
+     }
+    ],
+    [
+     {
+      "t": "Español: nativo · Inglés: "
+     },
+     {
+      "t": "B2, IELTS 6.5 (2026)",
+      "ph": true
+     }
+    ],
+    [],
+    [
+     {
+      "t": "Referencias",
+      "h": true
+     }
+    ],
+    [
+     {
+      "t": "Disponibles a solicitud, o 2 a 3 nombres con cargo y correo si el programa lo pide."
+     }
+    ]
+   ]
+  }
+ },
+ "correo": {
+  "lead": "Escribirle a quien podría dirigir tu tesis es normal, y muchas veces es el primer paso. Que no te contesten no dice nada de ti: la gente está ocupada. Escribe a varios grupos a la vez y manda un solo seguimiento.",
+  "lists": [
+   {
+    "t": "Antes de escribir",
+    "items": [
+     [
+      {
+       "t": "Lee dos o tres artículos recientes del grupo y quédate con algo concreto que puedas mencionar."
+      }
+     ],
+     [
+      {
+       "t": "Revisa la página del laboratorio. A veces dice si tienen lugares o cómo quieren que los contactes; si es así, sigue esas instrucciones."
+      }
+     ],
+     [
+      {
+       "t": "En Europa el doctorado muchas veces se publica como vacante. Búscala antes de escribir."
+      }
+     ],
+     [
+      {
+       "t": "Escribe en el idioma del grupo. Si dudas, en inglés."
+      }
+     ]
+    ]
+   },
+   {
+    "t": "El correo",
+    "items": [
+     [
+      {
+       "t": "Corto, que se lea en el celular."
+      }
+     ],
+     [
+      {
+       "t": "Un asunto claro: nivel, tema y cuándo quieres empezar."
+      }
+     ],
+     [
+      {
+       "t": "Un correo por persona, con su nombre y algo de su trabajo. Nada de copias masivas."
+      }
+     ],
+     [
+      {
+       "t": "Adjunta solo tu CV en PDF."
+      }
+     ],
+     [
+      {
+       "t": "Si no contestan en 10 a 14 días, manda un seguimiento y sigue con otros grupos."
+      }
+     ]
+    ]
+   }
+  ],
+  "tpl": [
+   {
+    "head": [
+     "Primer correo · inglés",
+     "Para grupos fuera de países de habla hispana"
+    ],
+    "lines": [
+     [
+      {
+       "t": "Subject:",
+       "b": true
+      },
+      {
+       "t": " Prospective "
+      },
+      {
+       "t": "MSc / PhD",
+       "ph": true
+      },
+      {
+       "t": " student – "
+      },
+      {
+       "t": "topic",
+       "ph": true
+      },
+      {
+       "t": " – "
+      },
+      {
+       "t": "intake, e.g. Sept 2027",
+       "ph": true
+      }
+     ],
+     [],
+     [
+      {
+       "t": "Dear Prof. "
+      },
+      {
+       "t": "Last name",
+       "ph": true
+      },
+      {
+       "t": ","
+      }
+     ],
+     [],
+     [
+      {
+       "t": "I am a veterinarian (DVM, "
+      },
+      {
+       "t": "University, Country",
+       "ph": true
+      },
+      {
+       "t": ") with "
+      },
+      {
+       "t": "N",
+       "ph": true
+      },
+      {
+       "t": " years of "
+      },
+      {
+       "t": "clinical / field",
+       "ph": true
+      },
+      {
+       "t": " experience, and I am interested in pursuing a "
+      },
+      {
+       "t": "PhD / MSc",
+       "ph": true
+      },
+      {
+       "t": " in your group."
+      }
+     ],
+     [],
+     [
+      {
+       "t": "I read your "
+      },
+      {
+       "t": "year",
+       "ph": true
+      },
+      {
+       "t": " paper on "
+      },
+      {
+       "t": "topic",
+       "ph": true
+      },
+      {
+       "t": ", and "
+      },
+      {
+       "t": "one specific sentence: what you found interesting or how it connects to a question you have",
+       "ph": true
+      },
+      {
+       "t": "."
+      }
+     ],
+     [],
+     [
+      {
+       "t": "In my work at "
+      },
+      {
+       "t": "clinic / project",
+       "ph": true
+      },
+      {
+       "t": ", I "
+      },
+      {
+       "t": "one concrete thing you did, with a number",
+       "ph": true
+      },
+      {
+       "t": ". I would like to build on this by studying "
+      },
+      {
+       "t": "your research question in one line",
+       "ph": true
+      },
+      {
+       "t": "."
+      }
+     ],
+     [],
+     [
+      {
+       "t": "Are you planning to take new students for "
+      },
+      {
+       "t": "intake",
+       "ph": true
+      },
+      {
+       "t": "? If so, I would be grateful for a short call, or for advice on the best way to apply. I am also applying for "
+      },
+      {
+       "t": "scholarship, e.g. SECIHTI / DAAD",
+       "ph": true
+      },
+      {
+       "t": ", which would fund my studies."
+      }
+     ],
+     [],
+     [
+      {
+       "t": "I have attached my CV. Thank you for your time."
+      }
+     ],
+     [],
+     [
+      {
+       "t": "Kind regards,"
+      }
+     ],
+     [
+      {
+       "t": "Full name",
+       "ph": true
+      },
+      {
+       "t": ", DVM"
+      }
+     ],
+     [
+      {
+       "t": "ORCID",
+       "ph": true
+      },
+      {
+       "t": " · "
+      },
+      {
+       "t": "phone",
+       "ph": true
+      }
+     ]
+    ]
+   },
+   {
+    "head": [
+     "Primer correo · español",
+     "Para grupos en LATAM o España"
+    ],
+    "lines": [
+     [
+      {
+       "t": "Asunto:",
+       "b": true
+      },
+      {
+       "t": " Aspirante a "
+      },
+      {
+       "t": "maestría / doctorado",
+       "ph": true
+      },
+      {
+       "t": " – "
+      },
+      {
+       "t": "tema",
+       "ph": true
+      },
+      {
+       "t": " – ingreso "
+      },
+      {
+       "t": "agosto 2027",
+       "ph": true
+      }
+     ],
+     [],
+     [
+      {
+       "t": "Estimado/a Dr./Dra. "
+      },
+      {
+       "t": "Apellido",
+       "ph": true
+      },
+      {
+       "t": ":"
+      }
+     ],
+     [],
+     [
+      {
+       "t": "Soy médica veterinaria zootecnista ("
+      },
+      {
+       "t": "Universidad, País",
+       "ph": true
+      },
+      {
+       "t": ") con "
+      },
+      {
+       "t": "N",
+       "ph": true
+      },
+      {
+       "t": " años de experiencia en "
+      },
+      {
+       "t": "clínica / campo",
+       "ph": true
+      },
+      {
+       "t": ", y me interesa realizar un "
+      },
+      {
+       "t": "posgrado",
+       "ph": true
+      },
+      {
+       "t": " bajo su dirección."
+      }
+     ],
+     [],
+     [
+      {
+       "t": "Leí su artículo de "
+      },
+      {
+       "t": "año",
+       "ph": true
+      },
+      {
+       "t": " sobre "
+      },
+      {
+       "t": "tema",
+       "ph": true
+      },
+      {
+       "t": ", y "
+      },
+      {
+       "t": "una frase concreta sobre lo que te interesó o la pregunta que te dejó",
+       "ph": true
+      },
+      {
+       "t": "."
+      }
+     ],
+     [],
+     [
+      {
+       "t": "En "
+      },
+      {
+       "t": "clínica / proyecto",
+       "ph": true
+      },
+      {
+       "t": " "
+      },
+      {
+       "t": "un logro concreto con número",
+       "ph": true
+      },
+      {
+       "t": ". Me gustaría continuar esa línea estudiando "
+      },
+      {
+       "t": "pregunta de investigación en una línea",
+       "ph": true
+      },
+      {
+       "t": "."
+      }
+     ],
+     [],
+     [
+      {
+       "t": "¿Tiene previsto recibir estudiantes para el ingreso de "
+      },
+      {
+       "t": "fecha",
+       "ph": true
+      },
+      {
+       "t": "? Si es así, le agradecería una llamada breve o una orientación sobre el proceso de admisión. Planeo solicitar la beca "
+      },
+      {
+       "t": "nombre",
+       "ph": true
+      },
+      {
+       "t": " para financiar mis estudios."
+      }
+     ],
+     [],
+     [
+      {
+       "t": "Adjunto mi CV. Muchas gracias por su tiempo."
+      }
+     ],
+     [],
+     [
+      {
+       "t": "Saludos cordiales,"
+      }
+     ],
+     [
+      {
+       "t": "Nombre completo",
+       "ph": true
+      },
+      {
+       "t": ", MVZ"
+      }
+     ],
+     [
+      {
+       "t": "ORCID",
+       "ph": true
+      },
+      {
+       "t": " · "
+      },
+      {
+       "t": "teléfono",
+       "ph": true
+      }
+     ]
+    ]
+   },
+   {
+    "head": [
+     "Seguimiento · 10 a 14 días después",
+     "Respóndelo en el mismo hilo"
+    ],
+    "lines": [
+     [
+      {
+       "t": "Dear Prof. "
+      },
+      {
+       "t": "Last name",
+       "ph": true
+      },
+      {
+       "t": ","
+      }
+     ],
+     [],
+     [
+      {
+       "t": "I am following up on my message below about a possible "
+      },
+      {
+       "t": "PhD / MSc",
+       "ph": true
+      },
+      {
+       "t": " position in your group for "
+      },
+      {
+       "t": "intake",
+       "ph": true
+      },
+      {
+       "t": ". I understand you are very busy, so a short reply on whether you are taking students would already help me plan my applications."
+      }
+     ],
+     [],
+     [
+      {
+       "t": "Kind regards,"
+      }
+     ],
+     [
+      {
+       "t": "Full name",
+       "ph": true
+      }
+     ]
+    ]
+   }
+  ]
+ },
+ "documentos": {
+  "lead": "Una lista general para palomear. No todos los programas piden todo: marca lo que pide tu convocatoria y olvida el resto.",
+  "lists": [
+   {
+    "t": "Identidad",
+    "items": [
+     [
+      {
+       "t": "Pasaporte vigente. Revisa cuánto tiempo de vigencia pide el país al que vas."
+      }
+     ],
+     [
+      {
+       "t": "Identificación oficial (en México, INE o pasaporte)."
+      }
+     ],
+     [
+      {
+       "t": "Acta de nacimiento (y CURP en México)."
+      }
+     ],
+     [
+      {
+       "t": "Actas de tus dependientes, si viajan contigo."
+      }
+     ]
+    ]
+   },
+   {
+    "t": "Escuela",
+    "items": [
+     [
+      {
+       "t": "Título de licenciatura (y cédula profesional en México)."
+      }
+     ],
+     [
+      {
+       "t": "Certificado de calificaciones con tu promedio."
+      }
+     ],
+     [
+      {
+       "t": "Constancia de promedio, si tu certificado no lo trae."
+      }
+     ],
+     [
+      {
+       "t": "Título y calificaciones de maestría, si vas a doctorado."
+      }
+     ]
+    ]
+   },
+   {
+    "t": "Idioma",
+    "items": [
+     [
+      {
+       "t": "Certificado vigente (IELTS, TOEFL u otro). Revisa el puntaje que pide tu programa."
+      }
+     ],
+     [
+      {
+       "t": "Revisa también cuánto tiempo aceptan tu resultado."
+      }
+     ]
+    ]
+   },
+   {
+    "t": "Lo que escribes tú",
+    "items": [
+     [
+      {
+       "t": "CV académico."
+      }
+     ],
+     [
+      {
+       "t": "Carta de motivación."
+      }
+     ],
+     [
+      {
+       "t": "Propuesta de investigación, si la piden."
+      }
+     ],
+     [
+      {
+       "t": "Lista de publicaciones, si tienes."
+      }
+     ]
+    ]
+   },
+   {
+    "t": "Cartas",
+    "items": [
+     [
+      {
+       "t": "Cartas de recomendación. Cuántas, lo decide cada programa."
+      }
+     ],
+     [
+      {
+       "t": "Carta de aceptación del programa o del asesor."
+      }
+     ],
+     [
+      {
+       "t": "Carta de invitación, si es una estancia."
+      }
+     ]
+    ]
+   },
+   {
+    "t": "Beca SECIHTI (México)",
+    "items": [
+     [
+      {
+       "t": "Tu perfil al día en "
+      },
+      {
+       "t": "rizoma.secihti.mx"
+      },
+      {
+       "t": "."
+      }
+     ],
+     [
+      {
+       "t": "Cuenta bancaria mexicana a tu nombre."
+      }
+     ],
+     [
+      {
+       "t": "Si ya tuviste beca antes, haber cerrado ese trámite."
+      }
+     ]
+    ]
+   }
+  ],
+  "notes": [
+   {
+    "label": "Apostilla y traducciones",
+    "p": [
+     {
+      "t": "La apostilla es el sello que hace válido un documento oficial en otro país. Revisa si tu país está en el convenio en la "
+     },
+     {
+      "t": "tabla oficial"
+     },
+     {
+      "t": ". No siempre la piden al aplicar: muchas veces basta con copias simples y te piden lo apostillado hasta que te aceptan. Lee tu convocatoria antes de pagar trámites."
+     }
+    ]
+   }
+  ]
+ },
+ "cartas": {
+  "lead": "Quien te recomienda escribe mejor si le das material. Ayúdale con hechos, no con adjetivos.",
+  "steps": [
+   {
+    "t": "Pídela con cuatro a seis semanas de tiempo",
+    "d": "Dile la fecha límite, el programa, cómo se envía y mándale tu CV."
+   },
+   {
+    "t": "Mándale una hoja con tus logros",
+    "d": "Tres a cinco cosas concretas que hiciste, con números, y qué quieres investigar."
+   },
+   {
+    "t": "Recuérdale una semana antes",
+    "d": "Un mensaje corto y amable. Ojo con la zona horaria del cierre."
+   }
+  ]
+ }
+}

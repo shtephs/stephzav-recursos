@@ -10,7 +10,7 @@ const K = JSON.parse(fs.readFileSync(path.join(__dirname, 'kit.json'), 'utf8')).
 const txt = (segs) => segs.map((s) => s.t).join('').replace(/\s+/g, ' ').trim()
   .replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
-const html = `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Checklist de documentos</title><style>
+const html = `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Guía de documentos generales</title><style>
 @page { size: Letter; margin: 0.55in 0.75in 0.6in; }
 * { margin: 0; padding: 0; box-sizing: border-box; }
 :root { --brown: #000; --burg: #000; --soft: #fff; --rule: #bfbfbf;
@@ -35,8 +35,8 @@ h1 { margin-top: 28pt; font-family: var(--sans); font-size: 32pt; font-weight: 4
 .foot b { color: var(--brown); font-size: 8pt; }
 </style></head><body>
 <div class="top"><span>Kit para aplicar · Plantilla (06) de 06</span><span>Imprímela y palomea lo que ya tienes</span></div>
-<h1>Checklist de documentos</h1>
-<p class="lead">${K.lead}</p>
+<h1>Guía de documentos generales</h1>
+<p class="lead"><b>No aplica para todos.</b> Es una lista general: cada programa y cada beca piden cosas distintas. Marca solo lo que pide tu convocatoria y olvida el resto.</p>
 <div class="meta"><div>Programa</div><div>Fecha límite</div></div>
 <div class="cols">
 ${K.lists.map((l, i) => `<div class="g"><h2>${l.t}</h2><ul>${l.items.map((i) => `<li><span>${txt(i)}</span></li>`).join('')}</ul></div>`).join('')}

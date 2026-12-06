@@ -19,9 +19,9 @@
   --blue-soft: #ebf4f6;   /* sky tint */
   --stone: #e3eef1;       /* pale blue-grey (butter yellow retired) */
   --stone-soft: #f3f8f9;  /* pale blue tint */
-  --brown: #2d120d;       /* main accent: deep brown (Steph palette) */
-  --burgundy: #6b0b0c;    /* secondary accent, small details only */
-  --cocoa: #2d120d;
+  --brown: #000000;       /* main accent: black (Steph palette, Dec 6 2026) */
+  --burgundy: #8fb9c3;    /* small details: deeper sky blue */
+  --cocoa: #333333;
 
   /* Type */
   --font: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display",
@@ -355,10 +355,10 @@ footer:not(.site-footer) { font-size: 12px; color: var(--ink-2); text-align: lef
   --folder-blue: #cde3e8;
   --folder-blue-back: #b6d2d9;
   --folder-stone: #cde3e8;
-  --folder-stone-back: #2d120d;
-  --folder-light: #6b0b0c;
+  --folder-stone-back: #000000;
+  --folder-light: #8fb9c3;
   --folder-light-back: #4e0809;
-  --folder-dark: #2d120d;
+  --folder-dark: #000000;
   --folder-dark-back: #1c0b08;
 }
 
@@ -555,7 +555,7 @@ details.drawer > summary::before { width: 120px; }
 .folder .back::before { background: var(--burgundy); }
 .folder .sheet { background: var(--stone); }
 .folder .sheet + .sheet { background: #ffffff; }
-.folder .sheet::after { background: repeating-linear-gradient(transparent 0 9px, rgba(45,18,13,.12) 9px 10px); }
+.folder .sheet::after { background: repeating-linear-gradient(transparent 0 9px, rgba(0,0,0,.12) 9px 10px); }
 .folder .front::after { /* burgundy label strip */
   content: ""; position: absolute; left: 18px; top: 0; width: 36px; height: 3px; background: var(--burgundy);
 }
@@ -587,7 +587,7 @@ details.drawer > summary { grid-template-columns: 1fr; }
 .timeline-v p { color: var(--ink-2); max-width: 36em; }
 @media (max-width: 600px) { .timeline-v li { grid-template-columns: 1fr; gap: 2px; } }
 .dates { list-style: none; margin-top: 8px; }
-.dates li { display: grid; grid-template-columns: 200px 1fr; gap: 4px 20px; padding: 10px 0; border-bottom: 1px solid rgba(45,18,13,.1); font-size: 15px; }
+.dates li { display: grid; grid-template-columns: 200px 1fr; gap: 4px 20px; padding: 10px 0; border-bottom: 1px solid rgba(0,0,0,.1); font-size: 15px; }
 .dates li:last-child { border-bottom: 0; }
 .dates b { font-weight: 500; color: var(--brown); }
 @media (max-width: 600px) { .dates li { grid-template-columns: 1fr; } }
@@ -606,10 +606,48 @@ details.drawer > summary { grid-template-columns: 1fr; }
 
 /* PDF preview inside a folder */
 .pdf-card { display: grid; grid-template-columns: 220px 1fr; gap: 32px; align-items: center; padding: 24px 0 32px; margin-bottom: 24px; border-bottom: 1px solid var(--rule); }
-.pdf-thumb { display: block; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.12), 0 10px 28px rgba(45,18,13,.14); transition: transform .2s ease; }
+.pdf-thumb { display: block; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.12), 0 10px 28px rgba(0,0,0,.14); transition: transform .2s ease; }
 .pdf-thumb:hover { transform: translateY(-3px); }
 .pdf-thumb img { display: block; width: 100%; height: auto; }
 .pdf-info h3 { font-size: 24px; font-weight: 400; letter-spacing: -0.02em; margin: 6px 0 4px; }
 .pdf-info p { color: var(--ink-2); font-size: 14px; }
 .pdf-info .actions { margin-top: 20px; }
 @media (max-width: 600px) { .pdf-card { grid-template-columns: 1fr; } .pdf-thumb { max-width: 240px; } }
+.pdf-info .how { margin: 14px 0 0; padding: 0; list-style: none; font-size: 14px; color: var(--ink-2); }
+.pdf-info .how li { padding: 6px 0; border-top: 1px solid var(--rule); }
+.pdf-info .how-label { display: block; margin-top: 18px; font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--ink); }
+
+/* v6 (Dec 6 2026): icy blue #BDE2FF, black and white only.
+   Folders and their opened windows are blue; buttons are white with black text and outline. */
+:root { --blue: #bde2ff; --blue-soft: #e4f2ff; --stone: #e4f2ff; --stone-soft: #f2f9ff; --burgundy: #000000; --folder-blue: #bde2ff; --folder-stone: #bde2ff; }
+.folder, .folder.stone, .folder.light, .folder.dark { --c: #bde2ff; --cb: #a3d4fa; }
+.folder .back::before { background: #a3d4fa; }
+.folder .sheet { background: #ffffff; }
+.folder .front::after { background: #000000; }
+.folder-panel { background: #bde2ff; border-top: 0; border-radius: 6px; padding: 32px; }
+.folder-panel .contents, .folder-panel .contents li { border-color: rgba(0,0,0,.18); }
+details.drawer, details.drawer:nth-of-type(even) { --c: #bde2ff; --soft: #e4f2ff; }
+details.drawer > summary { box-shadow: none; }
+details.drawer > summary::before { background: #bde2ff; }
+details.drawer > summary::after { background: #000000; }
+details.drawer > .drawer-body { background: #bde2ff; border-color: #bde2ff; }
+details.drawer > .drawer-body .pdf-card, details.drawer > .drawer-body .pdf-info .how li { border-color: rgba(0,0,0,.18); }
+.btn, .btn.ghost { background: #ffffff; color: #000000; box-shadow: inset 0 0 0 1px #000000; }
+.btn:hover, .btn.ghost:hover { background: #000000; color: #ffffff; box-shadow: inset 0 0 0 1px #000000; }
+details.drawer .beca-detail, details.drawer .ph { background: #ffffff; }
+
+/* v7 (Dec 6 2026): folders blue on a black back; boxes and buttons are never filled.
+   Boxes: white background with a blue outline. No black label strips. */
+.folder, .folder.stone, .folder.light, .folder.dark { --c: #bde2ff; --cb: #000000; }
+.folder .back::before { background: #000000; }
+.folder .front::after, details.drawer > summary::after { content: none; }
+.folder-panel { background: #ffffff; border: 1px solid #bde2ff; }
+.folder-panel .contents, .folder-panel .contents li { border-color: var(--rule); }
+details.drawer > .drawer-body { background: #ffffff; border: 1px solid #bde2ff; border-top: 0; }
+details.drawer > .drawer-body .pdf-card, details.drawer > .drawer-body .pdf-info .how li { border-color: var(--rule); }
+details.drawer .beca-detail, details.drawer .ph { background: #ffffff; box-shadow: inset 0 0 0 1px #bde2ff; }
+.btn, .btn.ghost, .btn:hover, .btn.ghost:hover { background: #ffffff; color: #000000; box-shadow: inset 0 0 0 1px #000000; }
+.btn:hover, .btn.ghost:hover { box-shadow: inset 0 0 0 2px #000000; }
+/* v7b: white background always; the folder back is blue too, never black. */
+.folder, .folder.stone, .folder.light, .folder.dark { --cb: #bde2ff; }
+.folder .back::before { background: #bde2ff; }

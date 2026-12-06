@@ -1,4 +1,4 @@
-// Builds the printable checklist PDF (and its preview) from tools/kit/kit.json.
+// Builds the printable checklist PDF (and its preview) from tools/kit/content.js.
 // Run from the repo root: node tools/kit/checklist.js
 const { chromium } = require('playwright');
 const { execFileSync } = require('child_process');
@@ -6,11 +6,10 @@ const fs = require('fs');
 const path = require('path');
 
 const root = path.resolve(__dirname, '../..');
-const K = JSON.parse(fs.readFileSync(path.join(__dirname, 'kit.json'), 'utf8')).documentos;
-const txt = (segs) => segs.map((s) => s.t).join('').replace(/\s+/g, ' ').trim()
-  .replace(/&/g, '&amp;').replace(/</g, '&lt;');
+const C = require('./content.js');
+const txt = (t) => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 
-const html = `<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Guía de documentos generales</title><style>
+const html = (lang, K) => `<!DOCTYPE html><html lang="${lang}"><head><meta charset="utf-8"><title>${K.title}</title><style>
 @page { size: Letter; margin: 0.55in 0.75in 0.6in; }
 * { margin: 0; padding: 0; box-sizing: border-box; }
 :root { --brown: #000; --burg: #000; --soft: #fff; --rule: #bfbfbf;
@@ -34,24 +33,28 @@ h1 { margin-top: 28pt; font-family: var(--sans); font-size: 32pt; font-weight: 4
 .foot { position: fixed; bottom: 0; left: 0; right: 0; display: flex; justify-content: space-between; font-family: var(--mono); font-size: 6.5pt; color: #555; border-top: 1px solid var(--brown); padding-top: 4pt; }
 .foot b { color: var(--brown); font-size: 8pt; }
 </style></head><body>
-<div class="top"><span>Kit para aplicar · Plantilla (06) de 06</span><span>Imprímela y palomea lo que ya tienes</span></div>
-<h1>Guía de documentos generales</h1>
-<p class="lead"><b>No aplica para todos.</b> Es una lista general: cada programa y cada beca piden cosas distintas. Marca solo lo que pide tu convocatoria y olvida el resto.</p>
-<div class="meta"><div>Programa</div><div>Fecha límite</div></div>
+<div class="top"><span>${K.top[0]}</span><span>${K.top[1]}</span></div>
+<h1>${K.title}</h1>
+<p class="lead">${K.lead}</p>
+<div class="meta"><div>${K.meta[0]}</div><div>${K.meta[1]}</div></div>
 <div class="cols">
-${K.lists.map((l, i) => `<div class="g"><h2>${l.t}</h2><ul>${l.items.map((i) => `<li><span>${txt(i)}</span></li>`).join('')}</ul></div>`).join('')}
-${K.notes.map((n) => `<div class="note"><b>${n.label}</b>${txt(n.p)}</div>`).join('')}
+${K.lists.map((l) => `<div class="g"><h2>${l.t}</h2><ul>${l.items.map((i) => `<li><span>${txt(i)}</span></li>`).join('')}</ul></div>`).join('')}
+<div class="note"><b>${K.note[0]}</b>${txt(K.note[1])}</div>
 </div>
-<div class="foot"><span>Plantilla de Stephanie Zavala · Kit para aplicar</span><b>1</b></div>
+<div class="foot"><span>${K.foot}</span><b>1</b></div>
 </body></html>`;
 
 (async () => {
   const b = await chromium.launch();
-  const p = await b.newPage();
-  await p.setContent(html);
-  const pdf = path.join(root, 'assets/kit/checklist-documentos.pdf');
-  await p.pdf({ path: pdf, format: 'Letter', printBackground: true, preferCSSPageSize: true });
+  for (const lang of Object.keys(C)) {
+    const T = C[lang], K = T.docs;
+    const p = await b.newPage();
+    await p.setContent(html(lang, K));
+    const pdf = path.join(root, 'assets/kit', T.dir, K.file + '.pdf');
+    await p.pdf({ path: pdf, format: 'Letter', printBackground: true, preferCSSPageSize: true });
+    await p.close();
+    execFileSync('pdftoppm', ['-png', '-r', '110', '-f', '1', '-l', '1', '-singlefile', pdf, pdf.replace(/\.pdf$/, '')]);
+    console.log('wrote', T.dir + '/' + K.file + '.pdf', execFileSync('pdfinfo', [pdf]).toString().match(/Pages:\s+\d+/)[0]);
+  }
   await b.close();
-  execFileSync('pdftoppm', ['-png', '-r', '110', '-f', '1', '-l', '1', '-singlefile', pdf, pdf.replace(/\.pdf$/, '')]);
-  console.log('wrote checklist-documentos.pdf', execFileSync('pdfinfo', [pdf]).toString().match(/Pages:\s+\d+/)[0]);
 })();

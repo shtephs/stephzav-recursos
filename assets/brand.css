@@ -598,3 +598,8 @@ details.drawer > summary { grid-template-columns: 1fr; }
 /* no butter yellow: paper sheets white, chevrons blue */
 .folder .sheet { background: #f6f6f4; }
 .folder .front { justify-content: flex-end; }
+
+/* Download buttons */
+.actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
+.btn.ghost { background: none; color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.btn.ghost:hover { background: var(--brown); color: #fff; box-shadow: none; }

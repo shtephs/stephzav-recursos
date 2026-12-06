@@ -174,8 +174,8 @@ function cv() {
 
 // ---------- (02) Motivation letter --------------------------------------------------
 function motivos() {
-  const instr = instructionsPage('02', 'Carta de motivos',
-    'La carta de motivos cuenta por qué quieres este programa y por qué tiene sentido para ti. Antes de escribirla, contesta estas preguntas en una hoja aparte. Cada respuesta se vuelve un párrafo de la carta.',
+  const instr = instructionsPage('02', 'Carta de motivación',
+    'La carta de motivación cuenta por qué quieres este programa y por qué tiene sentido para ti. Antes de escribirla, contesta estas preguntas en una hoja aparte. Cada respuesta se vuelve un párrafo de la carta.',
     [{ t: 'Qué escribir, paso a paso', steps: [
       ['Lee la convocatoria completa', 'Subraya la extensión, el idioma y cualquier pregunta que pidan contestar. Si hacen preguntas concretas, respóndelas en ese orden.'],
       ['¿Por qué este programa?', 'Anota dos cosas concretas: una línea de investigación, un profesor o grupo, un curso, un laboratorio. Nada que sirva para cualquier universidad.'],
@@ -193,7 +193,7 @@ function motivos() {
     ['Después', 'Al terminar, quiero [meta concreta: dónde te ves y qué harás]. Agradezco su tiempo y quedo a sus órdenes para cualquier información adicional.'],
   ];
   const main = [
-    ...titleBlock('Carta de motivos', 'Solicitud de ingreso a [nombre del programa], [universidad].', ['[NOMBRE APELLIDO]', '[CIUDAD], [DÍA DE MES DE AÑO]', 'INGRESO [FECHA]']),
+    ...titleBlock('Carta de motivación', 'Solicitud de ingreso a [nombre del programa], [universidad].', ['[NOMBRE APELLIDO]', '[CIUDAD], [DÍA DE MES DE AÑO]', 'INGRESO [FECHA]']),
     P(sans('Comité de admisión', { size: 20, bold: true }), { after: 0 }),
     P(R('[Nombre del programa], [Universidad]', { size: 20 }), { after: 360 }),
     P(R('Estimado comité:', { size: 21 }), { after: 200 }),
@@ -202,8 +202,8 @@ function motivos() {
     P(sans('[Nombre Apellido]', { size: 20, bold: true }), { after: 0 }),
     P(R('Médica Veterinaria Zootecnista · [correo@dominio.com]', { size: 18, color: '333333' }), { after: 0 }),
   ];
-  return { file: 'carta-motivos', doc: makeDoc({ title: 'Carta de motivos', instr, main,
-    head: runningHead('CARTA DE MOTIVOS', '[NOMBRE DEL PROGRAMA] · [UNIVERSIDAD]'), foot: runningFoot('[Nombre Apellido] · Carta de motivos') }) };
+  return { file: 'carta-motivacion', doc: makeDoc({ title: 'Carta de motivación', instr, main,
+    head: runningHead('CARTA DE MOTIVACIÓN', '[NOMBRE DEL PROGRAMA] · [UNIVERSIDAD]'), foot: runningFoot('[Nombre Apellido] · Carta de motivación') }) };
 }
 
 // ---------- (03) Emails ------------------------------------------------------------

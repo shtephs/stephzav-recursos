@@ -635,3 +635,19 @@ details.drawer > .drawer-body .pdf-card, details.drawer > .drawer-body .pdf-info
 .btn, .btn.ghost { background: #ffffff; color: #000000; box-shadow: inset 0 0 0 1px #000000; }
 .btn:hover, .btn.ghost:hover { background: #000000; color: #ffffff; box-shadow: inset 0 0 0 1px #000000; }
 details.drawer .beca-detail, details.drawer .ph { background: #ffffff; }
+
+/* v7 (Dec 6 2026): folders blue on a black back; boxes and buttons are never filled.
+   Boxes: white background with a blue outline. No black label strips. */
+.folder, .folder.stone, .folder.light, .folder.dark { --c: #bde2ff; --cb: #000000; }
+.folder .back::before { background: #000000; }
+.folder .front::after, details.drawer > summary::after { content: none; }
+.folder-panel { background: #ffffff; border: 1px solid #bde2ff; }
+.folder-panel .contents, .folder-panel .contents li { border-color: var(--rule); }
+details.drawer > .drawer-body { background: #ffffff; border: 1px solid #bde2ff; border-top: 0; }
+details.drawer > .drawer-body .pdf-card, details.drawer > .drawer-body .pdf-info .how li { border-color: var(--rule); }
+details.drawer .beca-detail, details.drawer .ph { background: #ffffff; box-shadow: inset 0 0 0 1px #bde2ff; }
+.btn, .btn.ghost, .btn:hover, .btn.ghost:hover { background: #ffffff; color: #000000; box-shadow: inset 0 0 0 1px #000000; }
+.btn:hover, .btn.ghost:hover { box-shadow: inset 0 0 0 2px #000000; }
+/* v7b: white background always; the folder back is blue too, never black. */
+.folder, .folder.stone, .folder.light, .folder.dark { --cb: #bde2ff; }
+.folder .back::before { background: #bde2ff; }

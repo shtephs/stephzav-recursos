@@ -152,7 +152,7 @@ function cv() {
       marginRow('[20XX]', entry('[Diplomado o curso relevante]', '[Institución], [N] horas')),
     ]),
     ...sec('Investigación', [marginRow('[20XX] – [20XX]', entry('[Rol]', '[Laboratorio o proyecto], [Institución]', ['[Qué hiciste, con qué método y cuántos datos o muestras.]', '[Resultado concreto: presentación, reporte o base de datos.]']))]),
-    ...sec('Experiencia clínica', [marginRow('[20XX] – [20XX]', entry('Médica Veterinaria', '[Clínica o empresa], [Ciudad]', ['Registré y organicé datos de [N] pacientes en [programa].', 'Tomé y envié [N] muestras para diagnóstico de [patógeno].']))]),
+    ...sec('Experiencia relevante', [marginRow('[20XX] – [20XX]', entry('[Puesto relevante a tu campo]', '[Institución, clínica o empresa], [Ciudad]', ['Registré y organicé datos de [N] pacientes en [programa].', 'Tomé y envié [N] muestras para diagnóstico de [patógeno].']))]),
     ...sec('Publicaciones y presentaciones', [marginRow('[Año]', [P(R('[Apellido N], [Coautores]. [Título]. ', { size: 19 }).concat(R('[Revista o congreso]', { size: 19, italics: true }), R('. [DOI]', { size: 19 })), { after: 0 })])]),
     ...sec('Becas y premios', [marginRow('[Año]', [P(R('[Nombre], [Institución que lo otorga]', { size: 19 }), { after: 0 })])]),
     ...sec('Habilidades e idiomas', [

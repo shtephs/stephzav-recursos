@@ -651,3 +651,28 @@ details.drawer .beca-detail, details.drawer .ph { background: #ffffff; box-shado
 /* v7b: white background always; the folder back is blue too, never black. */
 .folder, .folder.stone, .folder.light, .folder.dark { --cb: #bde2ff; }
 .folder .back::before { background: #bde2ff; }
+
+/* v8 (Dec 10 2026): "Trabajo fuera de la clínica" guide.
+   Same drawers and lists as the other guides; code boxes are white with a blue outline. */
+.drawer-intro { max-width: var(--measure); font-size: 15px; margin: 0 0 24px; }
+.drawer-note { max-width: var(--measure); font-size: 14px; color: var(--ink-2); margin-top: 20px; }
+.req-desc { font-size: 14px; color: var(--ink-2); padding: 10px 0 4px; }
+.req-desc.after { padding-top: 16px; }
+.req-title.spaced { margin-top: 32px; }
+.req-grid.three { grid-template-columns: repeat(3, 1fr); gap: 24px 32px; margin: 8px 0 28px; }
+@media (max-width: 860px) { .req-grid.three { grid-template-columns: 1fr; } }
+.terms-label { margin: 20px 0 0; color: var(--ink-2); }
+.req-list.terms li { padding: 8px 0; }
+.link-list .note { display: block; font-size: 13px; color: var(--ink-2); margin-top: 3px; }
+.search-strings { list-style: none; display: grid; gap: 10px; margin: 4px 0 8px; }
+.search-strings code {
+  display: block; font-family: var(--font-mono); font-size: 13px; line-height: 1.5;
+  padding: 14px 16px; background: #ffffff; box-shadow: inset 0 0 0 1px #bde2ff; border-radius: var(--radius);
+  overflow-wrap: anywhere; user-select: all;
+}
+details.drawer details.sub > summary { padding-left: 0; padding-right: 0; }
+/* four menu links: on phones the links go on their own line under the name */
+@media (max-width: 600px) {
+  .site-nav { flex-wrap: wrap; row-gap: 10px; }
+  .site-nav ul { flex-wrap: wrap; gap: 6px 18px; width: 100%; font-size: 15px; }
+}

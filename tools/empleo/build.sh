@@ -20,3 +20,4 @@ for f in assets/empleo/es/*.docx assets/empleo/en/*.docx assets/empleo/es/*.xlsx
   esac
 done
 node tools/empleo/pages.js
+python3 tools/i18n/build.py

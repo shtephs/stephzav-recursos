@@ -471,6 +471,7 @@ footer:not(.site-footer) { font-size: 12px; color: var(--ink-2); text-align: lef
 .drawer-bar a b { font-family: var(--font-mono); font-weight: 400; font-size: 11px; color: var(--ink-2); margin-right: 6px; }
 .drawer-tools { display: flex; justify-content: space-between; align-items: baseline; margin: -16px 0 16px; font-size: 13px; color: var(--ink-2); }
 .drawer-tools button { font: inherit; color: var(--ink); background: none; border: 0; border-bottom: 1px solid var(--ink); cursor: pointer; padding: 0 0 1px; }
+.drawer-tools button + button { margin-left: 12px; }
 
 details.drawer { --c: var(--folder-blue); --soft: var(--blue-soft); margin-top: 22px; position: relative; scroll-margin-top: 24px; }
 details.drawer:nth-of-type(even) { --c: var(--folder-stone); --soft: var(--stone-soft); }
@@ -675,4 +676,14 @@ details.drawer details.sub > summary { padding-left: 0; padding-right: 0; }
 @media (max-width: 600px) {
   .site-nav { flex-wrap: wrap; row-gap: 10px; }
   .site-nav ul { flex-wrap: wrap; gap: 6px 18px; width: 100%; font-size: 15px; }
+}
+
+/* --- Language switch (ES / EN) in the top menu ----------------------------- */
+.site-nav .lang-switch { display: flex; gap: 2px; padding-left: 20px; border-left: 1px solid var(--rule); }
+.site-nav .lang-switch > * { padding: 0 4px; }
+.site-nav .lang-switch span { color: var(--ink); font-weight: 600; }
+.site-nav .lang-switch a { color: var(--ink-2); }
+.site-nav .lang-switch a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 600px) {
+  .site-nav .lang-switch { margin-left: auto; }
 }

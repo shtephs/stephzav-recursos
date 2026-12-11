@@ -1,11 +1,12 @@
 // Email before download: asks for an email before any template download, with an optional box for Steph's emails.
-// Every email goes to the Brevo list "Descargas"; emails with the box checked also go to the list "Novedades".
-// Only "Novedades" may receive newsletters. After the first download this browser remembers the visitor.
+// Every email goes to the Brevo list "Descargas". The contact attribute NOVEDADES records the box:
+// only contacts with NOVEDADES = yes may receive marketing emails. After the first download this browser remembers the visitor.
 (function () {
   // Brevo sign-up form addresses: Brevo > Marketing > Forms > the form > Share > HTML code,
   // the action="..." of the <form>. While FORM_ALL is empty, downloads work with no email step.
   var FORM_ALL = 'https://bc8c9810.sibforms.com/serve/MUIFAI9dtv4figKoxswvzM72kZgWDSWYulGSsRIIGoe9yNwFIb5ixTf_hisPACWP7iA6PWSkD0-p2qT4DoOpLLRsMv4VDcmtc2EPVXBdoU0GmmUmwpwIxwQOKBysa_4cquPxEuFQm3h0-Qtn9tbJqXBcWuYXgFp6tqhUqZxksO1jt7Wgtw72KiHgT3bIKsMiAIvgqjeOtgponzWk-g==';   // form that adds to the list "Descargas" (everyone who downloads)
-  var FORM_NEWS = '';  // form that adds to the list "Novedades" (only people who checked the box)
+  var CONSENT_FIELD = 'NOVEDADES';  // Brevo boolean attribute, added to the form as a field
+  var CONSENT_VALUE = 'true';
   var KEY = 'sz-email-ok';
 
   var preview = /[?&]descarga=prueba\b/.test(location.search);
@@ -99,15 +100,12 @@
     err.textContent = '';
     go.disabled = true;
     go.textContent = T.sending;
-    function post(url) {
-      var data = new FormData();
-      data.append('EMAIL', email.value.trim());
-      data.append('OPT_IN', '1');
-      data.append('email_address_check', '');
-      data.append('locale', en ? 'en' : 'es');
-      return fetch(url, { method: 'POST', mode: 'no-cors', body: data });
-    }
-    var sent = preview ? Promise.resolve() : Promise.all([post(FORM_ALL), box.checked && FORM_NEWS ? post(FORM_NEWS) : null]);
+    var data = new FormData();
+    data.append('EMAIL', email.value.trim());
+    if (box.checked) data.append(CONSENT_FIELD, CONSENT_VALUE);
+    data.append('email_address_check', '');
+    data.append('locale', en ? 'en' : 'es');
+    var sent = preview ? Promise.resolve() : fetch(FORM_ALL, { method: 'POST', mode: 'no-cors', body: data });
     sent.then(remember, function () {}).then(function () {
       dlg.close();
       if (pending) download(pending);

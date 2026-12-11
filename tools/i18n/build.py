@@ -30,6 +30,9 @@ PAGES = [
     dict(es='plantillas-posgrado.html', en='application-kit.html', translate=True,
          desc_es='Plantillas gratuitas para aplicar a un posgrado: CV académico, carta de motivación, correo a un posible asesor, cartas de recomendación y guía de documentos. En español e inglés.',
          desc_en='Free templates to apply to grad school: academic CV, statement of purpose, email to a possible advisor, recommendation letters, and a documents guide. In English and Spanish.'),
+    dict(es='privacidad.html', en='privacy.html', translate=True,
+         desc_es='Aviso de privacidad: qué datos pide este sitio, para qué los usa y cómo ejercer tus derechos.',
+         desc_en='Privacy notice: what data this site asks for, what it is used for, and how to exercise your rights.'),
     dict(es='trabajo-fuera-de-la-clinica.html', en='jobs-beyond-the-clinic.html', translate=False),
 ]
 LINKS = {p['es']: p['en'] for p in PAGES}

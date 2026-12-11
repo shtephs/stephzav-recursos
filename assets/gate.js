@@ -4,7 +4,7 @@
 (function () {
   // Brevo sign-up form addresses: Brevo > Marketing > Forms > the form > Share > HTML code,
   // the action="..." of the <form>. While FORM_ALL is empty, downloads work with no email step.
-  var FORM_ALL = '';   // form that adds to the list "Descargas" (everyone who downloads)
+  var FORM_ALL = 'https://bc8c9810.sibforms.com/serve/MUIFAI9dtv4figKoxswvzM72kZgWDSWYulGSsRIIGoe9yNwFIb5ixTf_hisPACWP7iA6PWSkD0-p2qT4DoOpLLRsMv4VDcmtc2EPVXBdoU0GmmUmwpwIxwQOKBysa_4cquPxEuFQm3h0-Qtn9tbJqXBcWuYXgFp6tqhUqZxksO1jt7Wgtw72KiHgT3bIKsMiAIvgqjeOtgponzWk-g==';   // form that adds to the list "Descargas" (everyone who downloads)
   var FORM_NEWS = '';  // form that adds to the list "Novedades" (only people who checked the box)
   var KEY = 'sz-email-ok';
 

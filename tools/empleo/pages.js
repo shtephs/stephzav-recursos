@@ -103,8 +103,10 @@ ${[terms, how, countries, companies, orgs, tele, scams, kit].join('\n')}
 <footer class="site-footer">
 <span>© 2026 Stephanie Zavala</span>
 <span>${esc(T.footer)}</span>
+<span><a href="${T.dir === 'en' ? 'privacy.html' : 'privacidad.html'}">${T.dir === 'en' ? 'Privacy notice' : 'Aviso de privacidad'}</a></span>
 </footer>
 <script src="${pre}assets/folders.js"></script>
+<script src="${pre}assets/gate.js"></script>
 </body>
 </html>
 `;

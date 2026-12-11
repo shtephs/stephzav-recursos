@@ -687,3 +687,25 @@ details.drawer details.sub > summary { padding-left: 0; padding-right: 0; }
 @media (max-width: 600px) {
   .site-nav .lang-switch { margin-left: auto; }
 }
+
+/* Email before download (Dec 2026): white window with an icy blue outline */
+dialog.gate { margin: auto; position: fixed; inset: 0; height: fit-content; max-height: calc(100dvh - 32px); overflow: auto; border: 1px solid #bde2ff; border-radius: var(--radius); background: #ffffff; color: #000000;
+  padding: 32px; width: min(460px, calc(100vw - 32px)); box-shadow: none; }
+dialog.gate::backdrop { background: rgba(255, 255, 255, 0.85); }
+.gate h2 { font-size: 24px; margin: 0 0 8px; }
+.gate-lead { margin: 0 0 20px; }
+.gate-label { display: block; font-weight: 600; margin-bottom: 6px; }
+.gate input[type=email] { width: 100%; box-sizing: border-box; font: inherit; padding: 12px 14px; color: #000000;
+  background: #ffffff; border: 1px solid #000000; border-radius: var(--radius); }
+.gate input[type=email]:focus { outline: 2px solid #bde2ff; outline-offset: 1px; }
+.gate-check { margin: 18px 0 0; font-size: 15px; line-height: 1.45; }
+.gate-check input { margin-top: 3px; width: 18px; height: 18px; flex: none; accent-color: #000000; }
+.gate-privacy { margin: 6px 0 0; font-size: 15px; }
+.gate-privacy a { color: #000000; }
+.gate-error { min-height: 0; margin: 8px 0 0; font-size: 15px; font-weight: 600; }
+.gate .actions { margin-top: 12px; }
+.gate .btn { font-family: inherit; border: 0; cursor: pointer; }
+.gate .btn[disabled] { cursor: default; }
+.legal h2 { font-size: 26px; margin: 44px 0 10px; }
+.legal h2:first-of-type { margin-top: 0; }
+.legal p + p { margin-top: 12px; }

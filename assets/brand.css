@@ -698,9 +698,9 @@ dialog.gate::backdrop { background: rgba(255, 255, 255, 0.85); }
 .gate input[type=email] { width: 100%; box-sizing: border-box; font: inherit; padding: 12px 14px; color: #000000;
   background: #ffffff; border: 1px solid #000000; border-radius: var(--radius); }
 .gate input[type=email]:focus { outline: 2px solid #bde2ff; outline-offset: 1px; }
-.gate-check { display: flex; gap: 10px; align-items: flex-start; margin-top: 18px; font-size: 15px; line-height: 1.45; }
+.gate-check { margin: 18px 0 0; font-size: 15px; line-height: 1.45; }
 .gate-check input { margin-top: 3px; width: 18px; height: 18px; flex: none; accent-color: #000000; }
-.gate-privacy { margin: 10px 0 0 28px; font-size: 15px; }
+.gate-privacy { margin: 6px 0 0; font-size: 15px; }
 .gate-privacy a { color: #000000; }
 .gate-error { min-height: 0; margin: 8px 0 0; font-size: 15px; font-weight: 600; }
 .gate .actions { margin-top: 12px; }

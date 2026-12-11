@@ -1,12 +1,9 @@
-// Email before download: asks for an email before any template download, with an optional box for Steph's emails.
-// Every email goes to the Brevo list "Descargas". The contact attribute NOVEDADES records the box:
-// only contacts with NOVEDADES = yes may receive marketing emails. After the first download this browser remembers the visitor.
+// Email before download: asks for an email before any template download.
+// Every email goes to Steph's Brevo list "Descargas". The window says that downloading means agreeing to her emails. After the first download this browser remembers the visitor.
 (function () {
   // Brevo sign-up form addresses: Brevo > Marketing > Forms > the form > Share > HTML code,
   // the action="..." of the <form>. While FORM_ALL is empty, downloads work with no email step.
   var FORM_ALL = 'https://bc8c9810.sibforms.com/serve/MUIFAI9dtv4figKoxswvzM72kZgWDSWYulGSsRIIGoe9yNwFIb5ixTf_hisPACWP7iA6PWSkD0-p2qT4DoOpLLRsMv4VDcmtc2EPVXBdoU0GmmUmwpwIxwQOKBysa_4cquPxEuFQm3h0-Qtn9tbJqXBcWuYXgFp6tqhUqZxksO1jt7Wgtw72KiHgT3bIKsMiAIvgqjeOtgponzWk-g==';   // form that adds to the list "Descargas" (everyone who downloads)
-  var CONSENT_FIELD = 'NOVEDADES';  // Brevo boolean attribute, added to the form as a field
-  var CONSENT_VALUE = 'true';
   var KEY = 'sz-email-ok';
 
   var preview = /[?&]descarga=prueba\b/.test(location.search);
@@ -17,7 +14,7 @@
     title: 'Before you download',
     lead: 'Type your email to download the template.',
     email: 'Your email',
-    consent: 'I want to receive emails from Stephanie Zavala with new resources and news. I can unsubscribe at any time.',
+    consent: 'By downloading, you agree to receive emails from Stephanie Zavala with new resources and news. You can unsubscribe at any time.',
     privacy: 'Privacy notice', privacyHref: 'privacy.html',
     go: 'Download', cancel: 'Cancel',
     badEmail: 'Type a valid email.', sending: 'Sending…'
@@ -25,7 +22,7 @@
     title: 'Antes de descargar',
     lead: 'Escribe tu correo para descargar la plantilla.',
     email: 'Tu correo',
-    consent: 'Quiero recibir correos de Stephanie Zavala con recursos nuevos y novedades. Puedo darme de baja cuando quiera.',
+    consent: 'Al descargar aceptas recibir correos de Stephanie Zavala con recursos nuevos y novedades. Puedes darte de baja cuando quieras.',
     privacy: 'Aviso de privacidad', privacyHref: 'privacidad.html',
     go: 'Descargar', cancel: 'Cancelar',
     badEmail: 'Escribe un correo válido.', sending: 'Enviando…'
@@ -46,7 +43,7 @@
     '<h2 id="gate-title"></h2><p class="gate-lead"></p>' +
     '<label class="gate-label" for="gate-email"></label>' +
     '<input id="gate-email" name="EMAIL" type="email" autocomplete="email" required>' +
-    '<label class="gate-check"><input type="checkbox" name="OPT_IN" value="1"> <span></span></label>' +
+    '<p class="gate-check"><span></span></p>' +
     '<p class="gate-privacy"><a target="_blank" rel="noopener"></a></p>' +
     '<p class="gate-error" role="alert" aria-live="polite"></p>' +
     '<p class="actions"><button class="btn" type="submit"></button><button class="btn ghost" type="button" value="cancel"></button></p>' +
@@ -66,7 +63,6 @@
 
   var form = dlg.querySelector('form');
   var email = form.querySelector('#gate-email');
-  var box = form.querySelector('input[type=checkbox]');
   var err = form.querySelector('.gate-error');
   var pending = null;
 
@@ -102,7 +98,6 @@
     go.textContent = T.sending;
     var data = new FormData();
     data.append('EMAIL', email.value.trim());
-    if (box.checked) data.append(CONSENT_FIELD, CONSENT_VALUE);
     data.append('email_address_check', '');
     data.append('locale', en ? 'en' : 'es');
     var sent = preview ? Promise.resolve() : fetch(FORM_ALL, { method: 'POST', mode: 'no-cors', body: data });

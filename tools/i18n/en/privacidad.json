@@ -11,7 +11,6 @@
  "Quién es responsable de tus datos": "Who is responsible for your data",
  "Stephanie Zavala, con domicilio en DOMICILIO_PENDIENTE. Para cualquier tema sobre tus datos escribe a": "Stephanie Zavala, address: DOMICILIO_PENDIENTE. For anything about your data, write to",
  "Qué datos pido": "What data I ask for",
- "Solo tu correo electrónico, cuando descargas una plantilla de este sitio. No pido datos sensibles.": "Only your email address, when you download a template from this site. I don't ask for sensitive data.",
  "Para qué los uso": "What I use it for",
  "Para enviarte correos con recursos, plantillas nuevas y novedades de mi trabajo, incluidos servicios o productos que ofrezca. Lo hago solo con tu consentimiento, que das al marcar la casilla antes de descargar.": "To send you emails with resources, new templates, and news about my work, including services or products I offer. I do this only with your consent, which you give by checking the box before you download.",
  "Quién más los ve": "Who else sees it",
@@ -26,5 +25,6 @@
  "Si cambio este aviso, publico la nueva versión en esta página con su fecha.": "If I change this notice, I post the new version on this page with its date.",
  "CORREO_PENDIENTE": "CORREO_PENDIENTE",
  "© 2026 Stephanie Zavala": "© 2026 Stephanie Zavala",
- "Stephanie Zavala": "Stephanie Zavala"
+ "Stephanie Zavala": "Stephanie Zavala",
+ "Solo tu correo electrónico, cuando descargas una plantilla de este sitio. No pido datos sensibles. Si no marcas la casilla para recibir correos, tu correo no se guarda en ningún lado.": "Only your email address, when you download a template from this site. I don't ask for sensitive data. If you don't check the box to receive emails, your email isn't stored anywhere."
 }

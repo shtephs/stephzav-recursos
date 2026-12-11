@@ -1,14 +1,15 @@
-// Email before download: asks for an email before any template download, with an optional box to join Steph's list.
-// Only emails with the box checked go to her Brevo list, through the Brevo sign-up form below.
-// After that this browser remembers the visitor: for good if they joined, for the visit if they didn't.
+// Email before download: asks for an email before any template download, with an optional box for Steph's emails.
+// Every email goes to the Brevo list "Descargas"; emails with the box checked also go to the list "Novedades".
+// Only "Novedades" may receive newsletters. After the first download this browser remembers the visitor.
 (function () {
-  // Brevo sign-up form address: Brevo > Marketing > Forms > your form > Share > HTML code,
-  // the action="..." of the <form>. While it is empty, downloads work with no email step.
-  var FORM_URL = '';
+  // Brevo sign-up form addresses: Brevo > Marketing > Forms > the form > Share > HTML code,
+  // the action="..." of the <form>. While FORM_ALL is empty, downloads work with no email step.
+  var FORM_ALL = '';   // form that adds to the list "Descargas" (everyone who downloads)
+  var FORM_NEWS = '';  // form that adds to the list "Novedades" (only people who checked the box)
   var KEY = 'sz-email-ok';
 
   var preview = /[?&]descarga=prueba\b/.test(location.search);
-  if (!FORM_URL && !preview) return;
+  if (!FORM_ALL && !preview) return;
 
   var en = (document.documentElement.lang || '').slice(0, 2) === 'en';
   var T = en ? {
@@ -30,10 +31,10 @@
   };
 
   function remembered() {
-    try { return !preview && (localStorage.getItem(KEY) === '1' || sessionStorage.getItem(KEY) === '1'); } catch (e) { return false; }
+    try { return !preview && localStorage.getItem(KEY) === '1'; } catch (e) { return false; }
   }
-  function remember(joined) {
-    try { (joined ? localStorage : sessionStorage).setItem(KEY, '1'); } catch (e) {}
+  function remember() {
+    try { localStorage.setItem(KEY, '1'); } catch (e) {}
   }
 
   var dlg = document.createElement('dialog');
@@ -98,14 +99,16 @@
     err.textContent = '';
     go.disabled = true;
     go.textContent = T.sending;
-    var data = new FormData();
-    data.append('EMAIL', email.value.trim());
-    data.append('OPT_IN', '1');
-    data.append('email_address_check', '');
-    data.append('locale', en ? 'en' : 'es');
-    var joined = box.checked;
-    var sent = (preview || !joined) ? Promise.resolve() : fetch(FORM_URL, { method: 'POST', mode: 'no-cors', body: data });
-    sent.then(function () { remember(joined); }, function () {}).then(function () {
+    function post(url) {
+      var data = new FormData();
+      data.append('EMAIL', email.value.trim());
+      data.append('OPT_IN', '1');
+      data.append('email_address_check', '');
+      data.append('locale', en ? 'en' : 'es');
+      return fetch(url, { method: 'POST', mode: 'no-cors', body: data });
+    }
+    var sent = preview ? Promise.resolve() : Promise.all([post(FORM_ALL), box.checked && FORM_NEWS ? post(FORM_NEWS) : null]);
+    sent.then(remember, function () {}).then(function () {
       dlg.close();
       if (pending) download(pending);
       pending = null;

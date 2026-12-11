@@ -12,11 +12,9 @@
  "Stephanie Zavala, con domicilio en DOMICILIO_PENDIENTE. Para cualquier tema sobre tus datos escribe a": "Stephanie Zavala, address: DOMICILIO_PENDIENTE. For anything about your data, write to",
  "Qué datos pido": "What data I ask for",
  "Para qué los uso": "What I use it for",
- "Para enviarte correos con recursos, plantillas nuevas y novedades de mi trabajo, incluidos servicios o productos que ofrezca. Lo hago solo con tu consentimiento, que das al marcar la casilla antes de descargar.": "To send you emails with resources, new templates, and news about my work, including services or products I offer. I do this only with your consent, which you give by checking the box before you download.",
  "Quién más los ve": "Who else sees it",
  "Uso Brevo, una empresa francesa, para guardar la lista de correos y enviarlos. Brevo guarda los datos en servidores de la Unión Europea y solo los usa para darme ese servicio. No vendo ni comparto tu correo con nadie más.": "I use Brevo, a French company, to keep the email list and send the emails. Brevo stores the data on servers in the European Union and uses it only to provide that service to me. I don't sell or share your email with anyone else.",
  "Cuánto tiempo los guardo": "How long I keep it",
- "Hasta que te des de baja. Después borro tu correo de la lista.": "Until you unsubscribe. After that I delete your email from the list.",
  "Tus derechos": "Your rights",
  "Puedes pedir acceso a tus datos, corregirlos, borrarlos u oponerte a su uso, y puedes retirar tu consentimiento cuando quieras. Cada correo trae un enlace para darte de baja con un clic. Para todo lo demás escribe a": "You can ask to see your data, correct it, delete it, or object to its use, and you can withdraw your consent at any time. Every email has a link to unsubscribe in one click. For anything else, write to",
  "y te respondo en un máximo de 20 días hábiles.": "and I will reply within 20 business days.",
@@ -26,5 +24,8 @@
  "CORREO_PENDIENTE": "CORREO_PENDIENTE",
  "© 2026 Stephanie Zavala": "© 2026 Stephanie Zavala",
  "Stephanie Zavala": "Stephanie Zavala",
- "Solo tu correo electrónico, cuando descargas una plantilla de este sitio. No pido datos sensibles. Si no marcas la casilla para recibir correos, tu correo no se guarda en ningún lado.": "Only your email address, when you download a template from this site. I don't ask for sensitive data. If you don't check the box to receive emails, your email isn't stored anywhere."
+ "Solo tu correo electrónico, cuando descargas una plantilla de este sitio. No pido datos sensibles.": "Only your email address, when you download a template from this site. I don't ask for sensitive data.",
+ "Si marcaste la casilla, hasta que te des de baja. Si no la marcaste, un máximo de 12 meses desde tu última descarga. Después borro tu correo.": "If you checked the box, until you unsubscribe. If you didn't, for up to 12 months after your last download. After that I delete your email.",
+ "Guardo el correo de todas las personas que descargan una plantilla, para saber quién usa mis recursos y avisarte si una plantilla que descargaste tiene un error o se actualiza.": "I keep the email of everyone who downloads a template, to know who uses my resources and to let you know if a template you downloaded has an error or is updated.",
+ "Si además marcas la casilla, también te envío correos con recursos nuevos, plantillas y novedades de mi trabajo, incluidos servicios o productos que ofrezca. Si no la marcas, no te envío esos correos.": "If you also check the box, I send you emails with new resources, templates, and news about my work, including services or products I offer. If you don't check it, I don't send you those emails."
 }
